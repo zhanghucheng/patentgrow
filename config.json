@@ -1,0 +1,26 @@
+{
+  "brand_name": "PatentGrow",
+  "siteName": "PatentGrow",
+  "cname": "patentgrow.meloza.app",
+  "domain": "patentgrow.meloza.app",
+  "github_repo": "zhanghucheng/patentgrow",
+  "private_desktop_repo": "zhanghucheng/patentgrow-desktop",
+  "indexnow_key": "8c4f1e9a2b7d5c3e0f6a9b2d4e8c1a7f",
+  "version": "0.5.0",
+  "products": {
+    "pro_monthly": {
+      "id": "prod_3PtNu6GlDdUBUUAtAKs8IT",
+      "name": "PatentGrow Pro — Monthly Subscription",
+      "price_usd": 19,
+      "billing": "every-month",
+      "checkout_url": "https://www.creem.io/product/prod_3PtNu6GlDdUBUUAtAKs8IT"
+    },
+    "pro_annual": {
+      "id": "prod_2veyBtBsNh2J8F1tVlSgrv",
+      "name": "PatentGrow Pro — Annual Subscription (Save 35%)",
+      "price_usd": 149,
+      "billing": "every-year",
+      "checkout_url": "https://www.creem.io/product/prod_2veyBtBsNh2J8F1tVlSgrv"
+    }
+  }
+}

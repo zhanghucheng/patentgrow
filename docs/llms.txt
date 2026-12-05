@@ -1,14 +1,13 @@
 # PatentGrow (https://patentgrow.meloza.app)
 
-> PatentGrow v0.5.0 is a local-first desktop R&D invention mining, keyless prior-art search, 7-chapter DOCX technical disclosure, and offline Draw.io/SVG patent figure workbench for macOS (.dmg) and Windows (.exe/.msi), built with Tauri 2, Rust, and embedded PI Agent.
+> PatentGrow v0.6.0 is a local-first desktop R&D invention mining, keyless prior-art search, 7-chapter DOCX technical disclosure, and offline Draw.io/SVG patent figure workbench for macOS (.dmg) and Windows (.exe), built with Tauri 2, Rust, and embedded PI Agent.
 
 ## Downloads & Zero-Install Demo
 - **Official Website (EN / 中文)**: https://patentgrow.meloza.app/
 - **Zero-Install Interactive Web Workbench**: https://patentgrow.meloza.app/web-demo/index.html
-- **macOS Apple Silicon (.dmg)**: https://github.com/zhanghucheng/patentgrow/releases/download/v0.5.0/PatentGrow-0.5.0-macOS-arm64.dmg
-- **macOS Intel (.dmg)**: https://github.com/zhanghucheng/patentgrow/releases/download/v0.5.0/PatentGrow-0.5.0-macOS-x64.dmg
-- **Windows x64 Installer (.exe)**: https://github.com/zhanghucheng/patentgrow/releases/download/v0.5.0/PatentGrow-0.5.0-Windows-x64-setup.exe
-- **Windows x64 MSI (.msi)**: https://github.com/zhanghucheng/patentgrow/releases/download/v0.5.0/PatentGrow-0.5.0-Windows-x64.msi
+- **macOS Apple Silicon (.dmg)**: https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg
+- **macOS Intel (.dmg)**: https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-x64.dmg
+- **Windows x64 Installer (.exe)**: https://github.com/zhanghucheng/patentgrow/releases/tag/v0.6.0
 - **Homebrew Cask**: `brew tap zhanghucheng/patentgrow https://github.com/zhanghucheng/patentgrow && brew install --cask patentgrow`
 - **Public Distribution & CLI Repo**: https://github.com/zhanghucheng/patentgrow
 
@@ -18,11 +17,11 @@
 - **PatentGrow Pro Annual ($149/yr — Save 35%)**: https://www.creem.io/product/prod_2veyBtBsNh2J8F1tVlSgrv
 
 ## Core Guides & Comparisons
-- [Best Local-First AI Patent Drafting & Invention Disclosure Software (2026) — PatentGrow v0.5.0](https://patentgrow.meloza.app/ai-patent-drafting-software-local-first.html): Compare cloud AI patent drafting tools ($300+/mo) vs PatentGrow: local-first Tauri + Rust R&D repo scanner, keyless prior-art search, 7-chapter DOCX invention disclosures, and offline Draw.io figures.
+- [Best Local-First AI Patent Drafting & Invention Disclosure Software (2026) — PatentGrow v0.6.0](https://patentgrow.meloza.app/ai-patent-drafting-software-local-first.html): Compare cloud AI patent drafting tools ($300+/mo) vs PatentGrow: local-first Tauri + Rust R&D repo scanner, keyless prior-art search, 7-chapter DOCX invention disclosures, and offline Draw.io figures.
 - [Lightweight Local-First PatSnap & Questel Orbit Alternative for R&D Teams — PatentGrow](https://patentgrow.meloza.app/patsnap-orbit-prior-art-search-alternative.html): Need a practical PatSnap or Orbit alternative for engineering teams? PatentGrow runs keyless Google Patents & public patent retrieval, builds feature comparison matrices, and exports 7-section search reports.
 - [Invention Disclosure Form (IDF) & 7-Chapter DOCX Generator from Source Code — PatentGrow](https://patentgrow.meloza.app/invention-disclosure-template-docx-generator.html): Stop staring at blank Invention Disclosure Forms. Point PatentGrow at your local project folder to extract technical problems, step-by-step embodiments (S101/S102), and export styled DOCX files.
 - [Offline AI Patent Drawing & Block Diagram Generator (Draw.io + SVG) — PatentGrow](https://patentgrow.meloza.app/patent-drawing-generator-drawio-svg.html): Automatically generate compliant black-and-white system architecture diagrams and method flowcharts from your invention disclosure, edit nodes/edges locally, and export .drawio & .svg.
-- [专利技术交底书 AI 自动生成与本地代码挖掘软件（七章标准 Word 导出）— PatentGrow v0.5.0](https://patentgrow.meloza.app/zhuanli-jiaodishu-ai-shengcheng.html): 面向国内研发工程师、专精特新企业与高校课题组的本地专利自生长桌面客户端：Rust 只读解析代码/PDF/Word，内置 DeepSeek/GLM/Kimi/通义千问与免 Key 查新，直出代理师交接级 DOCX 与黑白专利附图。
+- [专利技术交底书 AI 自动生成与本地代码挖掘软件（七章标准 Word 导出）— PatentGrow v0.6.0](https://patentgrow.meloza.app/zhuanli-jiaodishu-ai-shengcheng.html): 面向国内研发工程师、专精特新企业与高校课题组的本地专利自生长桌面客户端：Rust 只读解析代码/PDF/Word，内置 DeepSeek/GLM/Kimi/通义千问与免 Key 查新，直出代理师交接级 DOCX 与黑白专利附图。
 - [100% Air-Gapped Local Ollama Patent Disclosure & R&D Mining Client — PatentGrow](https://patentgrow.meloza.app/ollama-airgapped-patent-copilot.html): Defense, semiconductor, biotech, and deep-tech teams cannot send R&D specs to cloud LLM APIs. Run PatentGrow v0.5.0 with local Ollama (Qwen 2.5, DeepSeek-R1, Llama) on macOS & Windows.
 
 ## Sister Meloza Products

@@ -15,12 +15,12 @@ SRC_ASSETS = ROOT.parent.parent / "clients" / "patentgrow-desktop" / "marketing"
 
 SITE_URL = "https://patentgrow.meloza.app"
 INDEXNOW_KEY = "8c4f1e9a2b7d5c3e0f6a9b2d4e8c1a7f"
-VERSION = "0.5.0"
+CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+VERSION = CONFIG["version"]
 
 DMG_ARM64 = f"https://github.com/zhanghucheng/patentgrow/releases/download/v{VERSION}/PatentGrow-{VERSION}-macOS-arm64.dmg"
 DMG_X64 = f"https://github.com/zhanghucheng/patentgrow/releases/download/v{VERSION}/PatentGrow-{VERSION}-macOS-x64.dmg"
-WIN_EXE = f"https://github.com/zhanghucheng/patentgrow/releases/download/v{VERSION}/PatentGrow-{VERSION}-Windows-x64-setup.exe"
-WIN_MSI = f"https://github.com/zhanghucheng/patentgrow/releases/download/v{VERSION}/PatentGrow-{VERSION}-Windows-x64.msi"
+WIN_EXE = f"https://github.com/zhanghucheng/patentgrow/releases/tag/v{VERSION}"
 RELEASES_URL = f"https://github.com/zhanghucheng/patentgrow/releases/tag/v{VERSION}"
 
 CREEM_MONTHLY = "https://www.creem.io/product/prod_3PtNu6GlDdUBUUAtAKs8IT"
@@ -217,282 +217,28 @@ function toggleSiteLang() {
 
 
 def build_index_page() -> str:
-    schema = [
-        {
-            "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            "name": "PatentGrow",
-            "softwareVersion": VERSION,
-            "operatingSystem": "macOS 11+, Windows 10/11",
-            "applicationCategory": "DeveloperApplication",
-            "description": "Local-first desktop workbench (Tauri 2 + Rust + PI Agent) that scans R&D source code and engineering docs read-only to mine patentable inventions, run prior-art searches, draft 7-chapter DOCX technical disclosures, and edit Draw.io/SVG patent figures.",
-            "url": SITE_URL,
-            "downloadUrl": DMG_ARM64,
-            "offers": [
-                {"@type": "Offer", "name": "Free Community Edition", "price": "0.00", "priceCurrency": "USD"},
-                {"@type": "Offer", "name": "PatentGrow Pro Monthly", "price": "19.00", "priceCurrency": "USD", "url": CREEM_MONTHLY},
-                {"@type": "Offer", "name": "PatentGrow Pro Annual", "price": "149.00", "priceCurrency": "USD", "url": CREEM_ANNUAL},
-            ],
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "Does PatentGrow upload my proprietary R&D source code to a vendor SaaS server?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "No. PatentGrow is a native Tauri + Rust desktop client. All folder scanning, SHA-256 evidence indexing, and vault storage stay 100% on your local disk. You connect your own LLM API key (OpenAI, Claude, DeepSeek, Qwen, GLM, Kimi) or run 100% air-gapped offline with local Ollama.",
-                    },
-                },
-                {
-                    "@type": "Question",
-                    "name": "What can I do on the Free Edition vs PatentGrow Pro?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "The Free Edition works out-of-the-box with zero activation required: explore the full interactive demo vault, manage 1 active local R&D project, run prior-art comparisons, and export DOCX disclosures and SVG figures (with a subtle PatentGrow footer). Pro ($19/mo or $149/yr) unlocks unlimited R&D projects and 100% watermark-free attorney-ready exports.",
-                    },
-                },
-            ],
-        },
-    ]
-    return f"""<!DOCTYPE html>
-<html lang="en" data-lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PatentGrow v{VERSION} — Local-First R&amp;D Invention Disclosure &amp; Patent Drafting Workbench (macOS &amp; Windows)</title>
-  <meta name="description" content="Turn local source code, specs, and lab reports into patentable invention candidates, prior-art comparison matrices, attorney-ready 7-chapter DOCX disclosures, and Draw.io/SVG patent figures. $0 Free or $19/mo Pro." />
-  <link rel="canonical" href="{SITE_URL}/" />
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="PatentGrow v{VERSION} — Turn R&amp;D Code &amp; Docs into Patent Disclosures Locally" />
-  <meta property="og:description" content="Read-only Rust R&amp;D vault + embedded PI Agent + keyless Google Patents prior-art search + DOCX &amp; Draw.io/SVG export. Zero SaaS lock-in." />
-  <meta property="og:url" content="{SITE_URL}/" />
-  <meta property="og:image" content="{SITE_URL}/assets/social-preview.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
-  <style>{CSS}</style>
-</head>
-<body>
-  <div class="wrap">
-    {nav_html(True)}
-
-    <section class="hero">
-      <div class="eyebrow">
-        <span class="en-only">LOCAL-FIRST TAURI 2 + RUST + PI AGENT · ZERO CLOUD LOCK-IN</span>
-        <span class="zh-only">本地优先 TAURI 2 + RUST + 内置 PI 智能体 · 研发源码零上传第三方云平台</span>
-      </div>
-      <h1>
-        <span class="en-only">Turn Your Local R&amp;D Repo &amp; Specs into Attorney-Ready Patent Disclosures.</span>
-        <span class="zh-only">让本机研发代码与技术文档，直接长成可交接代理师的专利交底书。</span>
-      </h1>
-      <p class="sub">
-        <span class="en-only">Stop paying $300+/seat/month to upload unpublished source code into black-box legal clouds. <strong>PatentGrow v{VERSION}</strong> scans your local R&amp;D folder read-only, mines structured <code>PAT-*</code> invention candidates, runs keyless Google Patents &amp; prior-art feature comparisons, and exports clean 7-chapter <code>.docx</code> disclosures + editable <code>.drawio</code> / <code>.svg</code> block diagrams.</span>
-        <span class="zh-only">无需配置 Node/Python 环境，不把未公开核心代码上传至高价 SaaS 黑盒。<strong>PatentGrow v{VERSION}</strong> 本地只读解析代码、PDF 与设计文档，自动挖掘候选发明点、执行免 Key 公开专利查新与特征对比矩阵，一键导出标准七章 Word 技术交底书（<code>.docx</code>）与可编辑黑白专利附图（<code>.drawio</code> / <code>.svg</code>）。</span>
-      </p>
-
-      <div class="btn-row">
-        <a class="btn pri" href="{DMG_ARM64}">
-           <span class="en-only">Download macOS (Apple Silicon .dmg)</span><span class="zh-only">下载 macOS 版 (Apple Silicon .dmg)</span>
-        </a>
-        <a class="btn" href="{WIN_EXE}">
-          ⊞ <span class="en-only">Windows x64 Installer (.exe)</span><span class="zh-only">下载 Windows 安装包 (.exe)</span>
-        </a>
-        <a class="btn" href="{DMG_X64}">
-           <span class="en-only">macOS Intel (.dmg)</span><span class="zh-only">macOS Intel 版 (.dmg)</span>
-        </a>
-        <a class="btn dark" href="./web-demo/index.html">
-          ⚡ <span class="en-only">Try Live Web Workbench (Zero Install)</span><span class="zh-only">浏览器免安装体验工作台</span>
-        </a>
-      </div>
-
-      <div class="brew-box">
-        <span>$ brew tap zhanghucheng/patentgrow https://github.com/zhanghucheng/patentgrow &amp;&amp; brew install --cask patentgrow</span>
-        <button type="button" onclick="navigator.clipboard.writeText('brew tap zhanghucheng/patentgrow https://github.com/zhanghucheng/patentgrow && brew install --cask patentgrow');this.textContent='✓ Copied'">Copy</button>
-      </div>
-
-      <div class="trust-row">
-        <span>✓ <span class="en-only">$0 Free Tier (No Key Needed to Start)</span><span class="zh-only">$0 开箱即用（免激活直接体验）</span></span>
-        <span>✓ <span class="en-only">BYOK: OpenAI / Claude / DeepSeek / Qwen / Local Ollama</span><span class="zh-only">自选模型：DeepSeek / GLM / Kimi / Qwen / OpenAI / 本机离线 Ollama</span></span>
-        <span>✓ <span class="en-only">Read-Only SHA-256 Evidence Traceability</span><span class="zh-only">原文件 100% 只读 + SHA-256 证据链溯源</span></span>
-      </div>
-    </section>
-
-    <section class="section" id="workflow">
-      <h2>
-        <span class="en-only">One Native Workbench Across the Entire R&amp;D-to-Patent Pipeline</span>
-        <span class="zh-only">一个桌面工作台，贯通「代码挖掘 → 查新对比 → 七章交底书 → 黑白专利附图」</span>
-      </h2>
-      <p style="color:var(--muted);font-size:0.95rem;">
-        <span class="en-only">Click each stage below to inspect the real PatentGrow v{VERSION} desktop interface, or <a href="./web-demo/index.html">launch the interactive Web Demo</a> right now.</span>
-        <span class="zh-only">点击下方页签查看真实客户端界面，或直接打开 <a href="./web-demo/index.html">免安装在线演示工作台</a> 动手编辑与导出。</span>
-      </p>
-
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" type="button" onclick="switchShot(0, this)">01 · <span class="en-only">Invention Mining</span><span class="zh-only">发明点提取工作台</span></button>
-        <button class="tab-btn" type="button" onclick="switchShot(1, this)">02 · <span class="en-only">7-Chapter Disclosure DOCX</span><span class="zh-only">七章技术交底书撰写</span></button>
-        <button class="tab-btn" type="button" onclick="switchShot(2, this)">03 · <span class="en-only">Draw.io &amp; SVG Patent Figures</span><span class="zh-only">内置黑白专利附图编辑器</span></button>
-        <button class="tab-btn" type="button" onclick="switchShot(3, this)">04 · <span class="en-only">Local R&amp;D Vault Ingestion</span><span class="zh-only">本地只读工程资料库</span></button>
-      </div>
-
-      <div class="shot-frame">
-        <img id="showcase-img" src="./assets/inventions.png" alt="PatentGrow Desktop Workbench Preview" />
-      </div>
-
-      <div id="demo-video-wrap" style="margin-top:20px;">
-        <h3 style="font-size:1.05rem;margin-bottom:8px;">
-          <span class="en-only">30-Second Real End-to-End Walkthrough</span>
-          <span class="zh-only">30 秒真实工作流实机演示</span>
-        </h3>
-        <div class="shot-frame">
-          <video controls muted playsinline preload="metadata" poster="./assets/disclosure.png" src="./patentgrow-demo-16x9.mp4"></video>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>
-        <span class="en-only">Why R&amp;D Leads &amp; Indie Inventors Switch to PatentGrow</span>
-        <span class="zh-only">为什么研发团队、高校课题组与独立发明人选择 PatentGrow？</span>
-      </h2>
-      <table>
-        <thead>
-          <tr>
-            <th><span class="en-only">Dimension</span><span class="zh-only">核心对比维度</span></th>
-            <th>PatentGrow v{VERSION}</th>
-            <th><span class="en-only">Cloud Legal Patent SaaS ($300+/mo)</span><span class="zh-only">云端专利 AI SaaS（¥2,000+/月）</span></th>
-            <th><span class="en-only">Generic ChatGPT + Word Copy-Paste</span><span class="zh-only">通用网页聊天框 + 手工排 Word</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong><span class="en-only">Unpublished Code Privacy</span><span class="zh-only">未公开研发代码保密性</span></strong></td>
-            <td class="win"><span class="en-only">100% Local Vault + Air-Gapped Ollama Option</span><span class="zh-only">本机只读解析 + 支持 Ollama 纯离线免密钥</span></td>
-            <td><span class="en-only">Uploads trade secrets to vendor cloud</span><span class="zh-only">强制上传源码文档至外部服务器</span></td>
-            <td><span class="en-only">Manual file uploads &amp; context loss</span><span class="zh-only">手动粘贴易泄密且丢失上下文</span></td>
-          </tr>
-          <tr>
-            <td><strong><span class="en-only">Evidence Traceability</span><span class="zh-only">技术事实与防幻觉机制</span></strong></td>
-            <td class="win"><span class="en-only">SHA-256 file hashes + strict no-fabrication audit</span><span class="zh-only">SHA-256 来源指纹 + 缺失数据明确标注待补</span></td>
-            <td><span class="en-only">Opaque black-box generation</span><span class="zh-only">容易虚构实验参数，代理师返工重</span></td>
-            <td><span class="en-only">Hallucinates patent IDs &amp; metrics</span><span class="zh-only">频繁编造现有专利号与虚假指标</span></td>
-          </tr>
-          <tr>
-            <td><strong><span class="en-only">Prior-Art Search</span><span class="zh-only">专利查新与特征对比矩阵</span></strong></td>
-            <td class="win"><span class="en-only">Built-in keyless Google Patents + 7-part report</span><span class="zh-only">免 Key 直连公开专利检索 + 七章查新报告</span></td>
-            <td><span class="en-only">Locked behind enterprise add-ons</span><span class="zh-only">需额外购买高价数据库席位</span></td>
-            <td><span class="en-only">Cannot verify full patent claims</span><span class="zh-only">无法核验真实公开号全文</span></td>
-          </tr>
-          <tr>
-            <td><strong><span class="en-only">Patent Drawings</span><span class="zh-only">专利说明书附图</span></strong></td>
-            <td class="win"><span class="en-only">Built-in offline B&amp;W Draw.io + SVG editor</span><span class="zh-only">内置离线黑白模块图编辑器（直出 .drawio/.svg）</span></td>
-            <td><span class="en-only">Text-only or static raster images</span><span class="zh-only">仅文字或不可编辑位图</span></td>
-            <td><span class="en-only">Manual Visio / Draw.io redrawing</span><span class="zh-only">需手工从头画框连线</span></td>
-          </tr>
-          <tr>
-            <td><strong><span class="en-only">Pricing</span><span class="zh-only">成本结构</span></strong></td>
-            <td class="win"><strong>$0 Free / $19 mo ($12.4/mo billed yearly)</strong></td>
-            <td>$299 – $650 / seat / month</td>
-            <td>$20/mo + 10+ hrs formatting per filing</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="section" id="pricing">
-      <h2>
-        <span class="en-only">Simple, Self-Serve Licensing — Instant Activation 24/7</span>
-        <span class="zh-only">透明自助授权 — 免费开箱即用，付款秒发激活码（零人工等待）</span>
-      </h2>
-      <div class="grid3">
-        <div class="card">
-          <div>
-            <h3><span class="en-only">Community Free</span><span class="zh-only">免费体验版（开箱即用）</span></h3>
-            <div class="price-big">$0 <span>/ forever</span></div>
-            <p><span class="en-only">Download and start mining your first R&amp;D repo immediately — no credit card or license key required.</span><span class="zh-only">下载安装直接进入工作台，无需申请试用或等待人工审核。</span></p>
-            <ul>
-              <li><span class="en-only">1 active local R&amp;D project + unlimited Demo Vault</span><span class="zh-only">支持 1 个真实本地研发项目 + 完整演示项目</span></li>
-              <li><span class="en-only">Full 17 PI patent skills &amp; keyless prior-art search</span><span class="zh-only">完整 17 项专利技能、免 Key 查新与配图编辑器</span></li>
-              <li><span class="en-only">DOCX, Markdown &amp; SVG export (with PatentGrow footer)</span><span class="zh-only">支持导出 DOCX 交底书与 SVG 附图（带轻量品牌注脚）</span></li>
-            </ul>
-          </div>
-          <a class="btn" style="justify-content:center;" href="{DMG_ARM64}">
-            <span class="en-only">Download Free App</span><span class="zh-only">免费下载体验</span>
-          </a>
-        </div>
-
-        <div class="card">
-          <div>
-            <h3><span class="en-only">PatentGrow Pro Monthly</span><span class="zh-only">Pro 专业版 · 月度订阅</span></h3>
-            <div class="price-big">$19 <span>/ month</span></div>
-            <p><span class="en-only">Ideal for active patent sprints and R&amp;D engineers preparing disclosures for counsel.</span><span class="zh-only">适合正在集中冲刺专利申报季的工程师与研发小组。</span></p>
-            <ul>
-              <li><strong><span class="en-only">Unlimited local R&amp;D project vaults</span><span class="zh-only">无限量本地研发项目与资料库</span></strong></li>
-              <li><strong><span class="en-only">100% watermark-free DOCX, Markdown, CSV &amp; SVG exports</span><span class="zh-only">100% 去除全部导出品牌注脚，直交专利代理师</span></strong></li>
-              <li><span class="en-only">Instant <code>PGPRO1-MONTHLY</code> key after checkout</span><span class="zh-only">结账后自动跳转秒领 <code>PGPRO1</code> 激活码</span></li>
-            </ul>
-          </div>
-          <a class="btn pri" style="justify-content:center;" href="{CREEM_MONTHLY}">
-            <span class="en-only">Subscribe Monthly ($19/mo)</span><span class="zh-only">立即开通月付 Pro ($19/月)</span>
-          </a>
-        </div>
-
-        <div class="card featured">
-          <div>
-            <div class="eyebrow" style="margin-bottom:8px;"><span class="en-only">BEST VALUE · SAVE 35%</span><span class="zh-only">最受欢迎 · 立省 35%</span></div>
-            <h3><span class="en-only">PatentGrow Pro Annual</span><span class="zh-only">Pro 专业版 · 年度订阅</span></h3>
-            <div class="price-big">$149 <span>/ year ($12.4/mo)</span></div>
-            <p><span class="en-only">Continuous patent portfolio building across macOS &amp; Windows workstations.</span><span class="zh-only">折合每月仅 $12.4，覆盖全年研发迭代挖掘、查新与交底书沉淀。</span></p>
-            <ul>
-              <li><strong><span class="en-only">Everything in Pro Monthly + multi-device activation</span><span class="zh-only">包含月付全部权益 + 支持 Mac/Windows 多设备激活</span></strong></li>
-              <li><strong><span class="en-only">Clean attorney-handoff DOCX + Draw.io figure packs</span><span class="zh-only">纯净版七章交底书 + Draw.io/SVG 附图源文件导出</span></strong></li>
-              <li><span class="en-only">Priority v0.6–v1.0 continuous desktop updates</span><span class="zh-only">包含后续 USPTO/EPO 英文模板与 Git 增量雷达全部更新</span></li>
-            </ul>
-          </div>
-          <a class="btn pri" style="justify-content:center;" href="{CREEM_ANNUAL}">
-            <span class="en-only">Get Annual Pro ($149/yr)</span><span class="zh-only">开通年付 Pro ($149/年 · 省35%)</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="faq">
-      <h2><span class="en-only">Frequently Asked Questions</span><span class="zh-only">常见问题解答</span></h2>
-      <div class="faq-item">
-        <h3><span class="en-only">Do I need to install Python, Node.js, or configure CLI tools?</span><span class="zh-only">电脑上需要提前安装 Python、Node.js 或命令行工具吗？</span></h3>
-        <p><span class="en-only">Zero setup. Both the macOS <code>.dmg</code> and Windows <code>.exe</code>/<code>.msi</code> bundle the complete embedded PI Agent runtime and standalone vault helpers out-of-the-box.</span><span class="zh-only">完全不需要。macOS <code>.dmg</code> 与 Windows <code>.exe</code> 安装包均已内置独立运行时与辅助引擎，双击安装即可直接运行。</span></p>
-      </div>
-      <div class="faq-item">
-        <h3><span class="en-only">How does offline / air-gapped confidentiality work?</span><span class="zh-only">研发代码保密性如何保障？支持纯内网本机大模型吗？</span></h3>
-        <p><span class="en-only">Your source folder is scanned strictly read-only (skipping <code>.env</code>, keys, and symlinks). In Settings → Add Model, select <strong>Ollama (Local Air-Gapped)</strong> to keep 100% of inference on your own workstation, or connect your enterprise DeepSeek / OpenAI / Anthropic / Qwen endpoint.</span><span class="zh-only">客户端采用 Rust 只读扫描（自动跳过 <code>.env</code> 与密钥文件），绝不修改原始工程。在「设置 → 添加模型」选择 <strong>Ollama（本机离线免密钥）</strong> 即可实现数据 100% 不出本机；也可配置企业自有 DeepSeek、GLM、Kimi、通义千问或 OpenAI/Claude API Key。</span></p>
-      </div>
-      <div class="faq-item">
-        <h3><span class="en-only">How do I receive my Pro activation key after subscribing?</span><span class="zh-only">付款后如何获取激活码？现有企业 PG1 离线设备码还能用吗？</span></h3>
-        <p><span class="en-only">Immediately upon checkout via Creem (supports global cards, Apple Pay &amp; Alipay), your browser redirects to <code>patentgrow.meloza.app/activate.html</code> and displays your <code>PGPRO1-...</code> activation key instantly. Enterprise device-bound <code>PG1.</code> Ed25519 keys remain 100% supported.</span><span class="zh-only">通过 Creem 完成订阅后将自动跳转至激活页秒发 <code>PGPRO1-</code> 激活码，粘贴至客户端顶部「输入激活码」即可秒级解锁；原有企业级 <code>PG1.</code> 离线设备绑定授权码同样 100% 兼容保留。</span></p>
-      </div>
-    </section>
-
-    {footer_html()}
-  </div>
-  <script>
-    var SHOTS = [
-      "./assets/inventions.png",
-      "./assets/disclosure.png",
-      "./assets/figures.png",
-      "./assets/projects.png"
-    ];
-    function switchShot(idx, btn) {{
-      document.getElementById("showcase-img").src = SHOTS[idx];
-      document.querySelectorAll(".tab-btn").forEach(function(b) {{ b.classList.remove("active"); }});
-      btn.classList.add("active");
-    }}
-  </script>
-  {LANG_SCRIPT}
-</body>
-</html>
-"""
+    """Render the approved editorial landing page from its maintained template."""
+    schema = {
+        "@context": "https://schema.org", "@type": "SoftwareApplication",
+        "name": "PatentGrow", "softwareVersion": VERSION,
+        "operatingSystem": "macOS 11+, Windows 10/11",
+        "applicationCategory": "DeveloperApplication",
+        "description": "Local-first invention mining, prior-art research and patent disclosure drafting.",
+        "url": SITE_URL, "downloadUrl": DMG_ARM64,
+        "offers": [
+            {"@type": "Offer", "name": "Free Edition", "price": "0", "priceCurrency": "USD"},
+            {"@type": "Offer", "name": "Pro Monthly", "price": "19", "priceCurrency": "USD", "url": CREEM_MONTHLY},
+            {"@type": "Offer", "name": "Pro Annual", "price": "149", "priceCurrency": "USD", "url": CREEM_ANNUAL},
+        ],
+    }
+    page = (ROOT / "templates" / "home.html").read_text(encoding="utf-8")
+    for key, value in {
+        "VERSION": VERSION, "WIN_URL": RELEASES_URL,
+        "CREEM_MONTHLY": CREEM_MONTHLY, "CREEM_ANNUAL": CREEM_ANNUAL,
+        "SCHEMA": json.dumps(schema, ensure_ascii=False),
+    }.items():
+        page = page.replace("{{" + key + "}}", value)
+    return page
 
 
 def build_activate_page() -> str:
@@ -825,7 +571,7 @@ def main() -> None:
     (DOCS / "llms.txt").write_text(
         f"""# PatentGrow ({SITE_URL})
 
-> PatentGrow v{VERSION} is a local-first desktop R&D invention mining, keyless prior-art search, 7-chapter DOCX technical disclosure, and offline Draw.io/SVG patent figure workbench for macOS (.dmg) and Windows (.exe/.msi), built with Tauri 2, Rust, and embedded PI Agent.
+> PatentGrow v{VERSION} is a local-first desktop R&D invention mining, keyless prior-art search, 7-chapter DOCX technical disclosure, and offline Draw.io/SVG patent figure workbench for macOS (.dmg) and Windows (.exe), built with Tauri 2, Rust, and embedded PI Agent.
 
 ## Downloads & Zero-Install Demo
 - **Official Website (EN / 中文)**: {SITE_URL}/
@@ -833,7 +579,6 @@ def main() -> None:
 - **macOS Apple Silicon (.dmg)**: {DMG_ARM64}
 - **macOS Intel (.dmg)**: {DMG_X64}
 - **Windows x64 Installer (.exe)**: {WIN_EXE}
-- **Windows x64 MSI (.msi)**: {WIN_MSI}
 - **Homebrew Cask**: `brew tap zhanghucheng/patentgrow https://github.com/zhanghucheng/patentgrow && brew install --cask patentgrow`
 - **Public Distribution & CLI Repo**: https://github.com/zhanghucheng/patentgrow
 

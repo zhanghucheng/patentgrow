@@ -1,406 +1,997 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PatentGrow v0.5.0 — Local-First R&amp;D Invention Disclosure &amp; Patent Drafting Workbench (macOS &amp; Windows)</title>
-  <meta name="description" content="Turn local source code, specs, and lab reports into patentable invention candidates, prior-art comparison matrices, attorney-ready 7-chapter DOCX disclosures, and Draw.io/SVG patent figures. $0 Free or $19/mo Pro." />
-  <link rel="canonical" href="https://patentgrow.meloza.app/" />
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="PatentGrow v0.5.0 — Turn R&amp;D Code &amp; Docs into Patent Disclosures Locally" />
-  <meta property="og:description" content="Read-only Rust R&amp;D vault + embedded PI Agent + keyless Google Patents prior-art search + DOCX &amp; Draw.io/SVG export. Zero SaaS lock-in." />
-  <meta property="og:url" content="https://patentgrow.meloza.app/" />
-  <meta property="og:image" content="https://patentgrow.meloza.app/assets/social-preview.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PatentGrow", "softwareVersion": "0.5.0", "operatingSystem": "macOS 11+, Windows 10/11", "applicationCategory": "DeveloperApplication", "description": "Local-first desktop workbench (Tauri 2 + Rust + PI Agent) that scans R&D source code and engineering docs read-only to mine patentable inventions, run prior-art searches, draft 7-chapter DOCX technical disclosures, and edit Draw.io/SVG patent figures.", "url": "https://patentgrow.meloza.app", "downloadUrl": "https://github.com/zhanghucheng/patentgrow/releases/download/v0.5.0/PatentGrow-0.5.0-macOS-arm64.dmg", "offers": [{"@type": "Offer", "name": "Free Community Edition", "price": "0.00", "priceCurrency": "USD"}, {"@type": "Offer", "name": "PatentGrow Pro Monthly", "price": "19.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_3PtNu6GlDdUBUUAtAKs8IT"}, {"@type": "Offer", "name": "PatentGrow Pro Annual", "price": "149.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_2veyBtBsNh2J8F1tVlSgrv"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does PatentGrow upload my proprietary R&D source code to a vendor SaaS server?", "acceptedAnswer": {"@type": "Answer", "text": "No. PatentGrow is a native Tauri + Rust desktop client. All folder scanning, SHA-256 evidence indexing, and vault storage stay 100% on your local disk. You connect your own LLM API key (OpenAI, Claude, DeepSeek, Qwen, GLM, Kimi) or run 100% air-gapped offline with local Ollama."}}, {"@type": "Question", "name": "What can I do on the Free Edition vs PatentGrow Pro?", "acceptedAnswer": {"@type": "Answer", "text": "The Free Edition works out-of-the-box with zero activation required: explore the full interactive demo vault, manage 1 active local R&D project, run prior-art comparisons, and export DOCX disclosures and SVG figures (with a subtle PatentGrow footer). Pro ($19/mo or $149/yr) unlocks unlimited R&D projects and 100% watermark-free attorney-ready exports."}}]}]</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PatentGrow | Local-First Patent Engineering Workbench</title>
+  <meta name="description" content="Mine invention candidates from local engineering files, compare prior art, and draft editable patent disclosures and figures. Free desktop edition for macOS and Windows.">
+  <link rel="canonical" href="https://patentgrow.meloza.app/">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PatentGrow — Local-first patent engineering">
+  <meta property="og:description" content="From R&amp;D evidence to structured patent disclosures and editable figures.">
+  <meta property="og:url" content="https://patentgrow.meloza.app/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PatentGrow", "softwareVersion": "0.6.0", "operatingSystem": "macOS 11+, Windows 10/11", "applicationCategory": "DeveloperApplication", "description": "Local-first invention mining, prior-art research and patent disclosure drafting.", "url": "https://patentgrow.meloza.app", "downloadUrl": "https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg", "offers": [{"@type": "Offer", "name": "Free Edition", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro Monthly", "price": "19", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_3PtNu6GlDdUBUUAtAKs8IT"}, {"@type": "Offer", "name": "Pro Annual", "price": "149", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_2veyBtBsNh2J8F1tVlSgrv"}]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-:root {
-  --bg: #F4F5F2;
-  --panel: #FFFFFF;
-  --recess: #EAECE6;
-  --ink: #111613;
-  --muted: #4C5650;
-  --border: #C9CFC8;
-  --accent: #184E36;
-  --accent-h: #103826;
-  --accent-soft: #E8F2EC;
-  --amber: #B45309;
-  --mono: "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 20px 20px 80px; }
-header.topbar {
-  display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
-  padding: 14px 20px; background: var(--panel); border: 1px solid var(--ink); margin-bottom: 28px;
-}
-.brand {
-  display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem;
-  color: var(--ink); letter-spacing: -0.02em;
-}
-.brand:hover { text-decoration: none; }
-.badge-ver {
-  font-family: var(--mono); font-size: 0.72rem; font-weight: 700; padding: 2px 7px;
-  border: 1px solid var(--border); background: var(--recess); color: var(--muted);
-}
-nav.navlinks { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; font-size: 0.9rem; font-weight: 600; }
-nav.navlinks a { color: var(--muted); }
-nav.navlinks a:hover { color: var(--ink); text-decoration: none; }
-.lang-btn {
-  font-family: var(--mono); font-size: 0.78rem; font-weight: 700; padding: 6px 11px;
-  border: 1px solid var(--ink); background: var(--recess); color: var(--ink); cursor: pointer;
-}
-.hero {
-  background: var(--panel); border: 1px solid var(--ink); padding: 40px 34px; margin-bottom: 26px;
-}
-.eyebrow {
-  display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 700;
-  letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 10px;
-  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); margin-bottom: 14px;
-}
-h1 {
-  font-size: clamp(1.95rem, 3.9vw, 2.95rem); line-height: 1.13; letter-spacing: -0.028em;
-  margin-bottom: 14px; max-width: 880px;
-}
-.sub { color: var(--muted); font-size: 1.06rem; max-width: 820px; margin-bottom: 24px; }
-.btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
-.btn {
-  display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px;
-  font-weight: 700; font-size: 0.93rem; border: 1px solid var(--ink);
-  background: var(--panel); color: var(--ink); cursor: pointer; border-radius: 3px;
-}
-.btn:hover { background: var(--recess); text-decoration: none; }
-.btn.pri { background: var(--accent); color: #fff; border-color: var(--ink); }
-.btn.pri:hover { background: var(--accent-h); }
-.btn.dark { background: var(--ink); color: #fff; }
-.brew-box {
-  font-family: var(--mono); font-size: 0.82rem; background: #131715; color: #D9F2E4;
-  padding: 11px 14px; border-radius: 3px; display: inline-flex; align-items: center; gap: 12px;
-  flex-wrap: wrap; max-width: 100%; overflow-x: auto; margin-top: 6px;
-}
-.brew-box button {
-  font-family: var(--mono); font-size: 0.75rem; padding: 4px 9px; background: #26332C;
-  color: #fff; border: 1px solid #455B4E; cursor: pointer;
-}
-.trust-row {
-  display: flex; gap: 18px; flex-wrap: wrap; margin-top: 16px; font-size: 0.86rem; color: var(--muted); font-weight: 600;
-}
-.section { background: var(--panel); border: 1px solid var(--border); padding: 30px; margin-bottom: 24px; }
-.section h2 { font-size: 1.45rem; letter-spacing: -0.02em; margin-bottom: 12px; }
-.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
-.tab-btn {
-  padding: 9px 15px; border: 1px solid var(--border); background: var(--recess);
-  font-weight: 700; font-size: 0.88rem; cursor: pointer; color: var(--ink);
-}
-.tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-.shot-frame {
-  border: 1px solid var(--ink); background: #fff; overflow: hidden; border-radius: 3px;
-}
-.shot-frame img, .shot-frame video { width: 100%; height: auto; display: block; }
-.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 18px; }
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; margin-top: 18px; }
-.card { background: var(--bg); border: 1px solid var(--border); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
-.card.featured { background: #fff; border: 2px solid var(--accent); position: relative; }
-.card h3 { font-size: 1.12rem; margin-bottom: 8px; }
-.card p, .card li { font-size: 0.92rem; color: var(--muted); }
-.card ul { padding-left: 18px; margin: 12px 0 18px; display: flex; flex-direction: column; gap: 6px; }
-.price-big { font-size: 2.15rem; font-weight: 800; color: var(--ink); margin: 6px 0; }
-.price-big span { font-size: 0.92rem; font-weight: 600; color: var(--muted); }
-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-top: 12px; }
-th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
-th { font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; background: var(--recess); }
-.win { color: var(--accent); font-weight: 700; }
-.faq-item { border-top: 1px solid var(--border); padding: 15px 0; }
-.faq-item h3 { font-size: 1.02rem; margin-bottom: 6px; }
-.faq-item p { color: var(--muted); font-size: 0.93rem; }
-footer {
-  margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--border);
-  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px;
-  font-size: 0.85rem; color: var(--muted);
-}
-[data-lang="zh"] .en-only { display: none !important; }
-[data-lang="en"] .zh-only { display: none !important; }
-</style>
+    :root {
+      --bg-canvas: #FFFFFF; --bg-paper: #F7F8F7; --bg-tint: #EAF1EE; --bg-slate: #162420; --bg-slate-bar: #1E312B;
+      --ink-primary: #111615; --ink-secondary: #434E4B; --ink-on-dark: #F4F7F5; --ink-muted-dark: #C2D0CA;
+      --rule: #DCE2DF; --rule-strong: #BCC6C1; --rule-dark: #2B423B; --accent: #184E3B; --accent-hover: #113A2B;
+      --tbd-bg: #FDF3E7; --tbd-ink: #7A4108; --tbd-border: #E6C7A2; --max-w: 1280px;
+      --font-serif: 'Newsreader', 'Noto Serif SC', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; overflow-x: hidden; background: var(--bg-canvas); }
+    body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; color: var(--ink-primary); background: var(--bg-canvas); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    code, pre, .mono { font-family: var(--font-mono); font-size: 0.9375rem; }
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; }
+
+    /* Masthead */
+    .masthead { position: sticky; top: 0; z-index: 50; background: #FFFFFF; border-bottom: 1px solid var(--rule); }
+    .masthead-inner { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; }
+    .brand-mark { width: 32px; height: 32px; flex-shrink: 0; color: var(--ink-primary); }
+    .brand-name { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink-primary); }
+    .version-tag { font-size: 0.9375rem; font-weight: 500; color: var(--ink-secondary); background: var(--bg-paper); border: 1px solid var(--rule); padding: 2px 8px; border-radius: 3px; }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 0.9375rem; font-weight: 500; color: var(--ink-secondary); border-radius: 4px; transition: color 0.15s, background 0.15s; }
+    .nav-link:hover { color: var(--ink-primary); background: var(--bg-paper); }
+    .lang-switch { display: inline-flex; align-items: center; background: var(--bg-paper); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 2px; flex-shrink: 0; }
+    .lang-btn { min-height: 40px; min-width: 48px; padding: 0 12px; font-size: 0.875rem; font-weight: 600; color: var(--ink-secondary); border-radius: 3px; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+    .lang-btn.active { background: var(--accent); color: #FFFFFF; }
+    .masthead-inner { min-height: 64px; }
+
+    /* Grid Overflow & Wrapping Guards */
+    .hero-grid > *, .sec-head-grid > *, .vault-layout > *, .disclosure-split > *, .fig-layout > *, .model-console > *, .pricing-ledger > *, .jurisdiction-ledger > *, .inspector-card, .route-inspector, .wb-stage, .slate-mat, .wb-pane, .extraction-box, .file-list, .file-item { min-width: 0; max-width: 100%; }
+    #ev-hash-display, .code-excerpt, .route-endpoint-box, .brew-cmd, .file-name, .file-meta { overflow-wrap: anywhere; word-break: break-word; white-space: pre-wrap; }
+
+    /* Screen 1: Asymmetric Hero */
+    .hero-section { padding: 36px 0 28px; border-bottom: 1px solid var(--rule); }
+    .hero-grid { display: grid; grid-template-columns: 1.62fr 1fr; gap: 44px; align-items: end; }
+    .hero-left { padding-right: 24px; border-right: 1px solid var(--rule); }
+    .provenance-line { display: inline-flex; align-items: center; gap: 10px; font-size: 0.9375rem; font-weight: 500; color: var(--ink-secondary); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+    .provenance-dot { width: 8px; height: 8px; background: var(--accent); display: inline-block; flex-shrink: 0; }
+    .hero-h1 { font-family: var(--font-serif); font-size: clamp(2.35rem, 4.1vw, 3.85rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.022em; color: var(--ink-primary); }
+    .hero-right { display: flex; flex-direction: column; gap: 16px; }
+    .hero-lead { font-size: 1.02rem; line-height: 1.56; color: var(--ink-secondary); }
+    .cta-primary { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 24px; background: var(--accent); color: #FFFFFF; font-size: 1rem; font-weight: 600; border-radius: 4px; width: 100%; transition: background 0.15s; }
+    .cta-primary:hover { background: var(--accent-hover); }
+    .cta-icon { width: 18px; height: 18px; filter: brightness(0) invert(1); flex-shrink: 0; }
+    .secondary-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; border-top: 1px solid var(--rule); padding-top: 10px; margin-top: 10px; }
+    .quiet-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; font-weight: 500; color: var(--ink-secondary); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--rule-strong); }
+    .quiet-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+    /* Screen 2: Framed Live Workbench */
+    .workbench-section { padding: 24px 0 60px; background: var(--bg-paper); border-bottom: 1px solid var(--rule); }
+    .slate-mat { background: var(--bg-slate); padding: 20px; border-radius: 6px; box-shadow: 0 24px 48px rgba(17, 22, 21, 0.14); }
+    .wb-chrome { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; background: var(--bg-slate-bar); border: 1px solid var(--rule-dark); border-bottom: none; border-radius: 4px 4px 0 0; color: var(--ink-on-dark); }
+    .wb-title-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .window-dots { display: inline-flex; gap: 6px; }
+    .window-dots span { width: 10px; height: 10px; border-radius: 50%; background: #476359; }
+    .wb-path { color: var(--ink-on-dark); }
+    .wb-badge { background: #274038; color: var(--ink-on-dark); border: 1px solid #3C5E53; padding: 3px 10px; border-radius: 3px; font-size: 0.9375rem; }
+    .std-switch { display: inline-flex; align-items: center; background: var(--bg-slate); border: 1px solid #3C5E53; border-radius: 4px; padding: 2px; }
+    .std-btn { min-height: 44px; padding: 0 14px; font-size: 0.875rem; font-weight: 600; color: var(--ink-muted-dark); border-radius: 3px; transition: background 0.15s, color 0.15s; }
+    .std-btn.active { background: #FFFFFF; color: var(--ink-primary); }
+    .wb-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #EEF2F0; border-left: 1px solid var(--rule-dark); border-right: 1px solid var(--rule-dark); border-bottom: 1px solid var(--rule); }
+    .wb-tab { min-height: 46px; padding: 8px 14px; font-size: 0.9375rem; font-weight: 600; color: var(--ink-secondary); text-align: left; border-right: 1px solid var(--rule); border-bottom: 2px solid transparent; background: #EEF2F0; transition: background 0.15s, color 0.15s; }
+    .wb-tab:last-child { border-right: none; }
+    .wb-tab:hover { background: var(--bg-paper); color: var(--ink-primary); }
+    .wb-tab.active { background: #FFFFFF; color: var(--accent); border-bottom-color: var(--accent); }
+    .wb-stage { background: #FFFFFF; color: var(--ink-primary); border: 1px solid var(--rule-dark); border-top: none; border-radius: 0 0 4px 4px; min-height: 360px; }
+    .wb-pane { display: none; padding: 20px; }
+    .wb-pane.active { display: block; }
+
+    /* Workbench Stages — Harvey Dark Rail + Ivory Paper */
+    .vault-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: stretch; }
+    .file-list { display: flex; flex-direction: column; gap: 8px; background: #1B2D28; color: #E7EFEA; padding: 12px; border-radius: 4px; border: 1px solid #2B423B; }
+    .file-item { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 12px 14px; min-height: 58px; background: #223831; color: #E7EFEA; border: 1px solid #355249; border-radius: 4px; transition: border-color 0.15s, background 0.15s; }
+    .file-item:hover { border-color: #639685; background: #274139; }
+    .file-item.active { background: #2C4B41; border-color: #8CD4B9; box-shadow: inset 3px 0 0 #8CD4B9; }
+    .file-name { font-weight: 600; color: #F4F8F6; }
+    .file-meta { font-size: 0.875rem; color: #C5D7D0; }
+    .file-item.active .file-name { color: #FFFFFF; }
+    .file-item.active .file-meta { color: #E2EFEA; }
+    .inspector-card { border: 1px solid var(--rule-strong); border-radius: 4px; background: #FAFBF9; display: flex; flex-direction: column; justify-content: space-between; }
+    .inspector-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 16px; background: #F0F3F1; border-bottom: 1px solid var(--rule); }
+    .status-pill { display: inline-flex; align-items: center; padding: 4px 10px; font-size: 0.9375rem; font-weight: 600; background: var(--bg-tint); color: var(--accent); border-radius: 3px; }
+    .code-excerpt { padding: 12px 16px; background: #FAFBF9; border-bottom: 1px solid var(--rule); line-height: 1.48; color: var(--ink-primary); overflow-x: auto; }
+    .extraction-box { padding: 14px 16px; background: #FAFBF9; display: flex; flex-direction: column; gap: 10px; }
+    .prov-svg { width: 100%; height: auto; display: block; }
+    .tbd-callout { padding: 10px 14px; background: var(--tbd-bg); color: var(--tbd-ink); border: 1px solid var(--tbd-border); border-radius: 4px; font-size: 0.9375rem; font-weight: 500; }
+
+    .table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 4px; }
+    .matrix-table { width: 100%; border-collapse: collapse; min-width: 680px; text-align: left; }
+    .matrix-table th, .matrix-table td { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); font-size: 0.9375rem; vertical-align: top; }
+    .matrix-table th:last-child, .matrix-table td:last-child { border-right: none; }
+    .matrix-table tr:last-child td { border-bottom: none; }
+    .matrix-table th { background: var(--bg-paper); font-weight: 600; color: var(--ink-primary); }
+    .matrix-ours { background: #F2F7F5; font-weight: 500; color: var(--ink-primary); }
+    .registry-bar { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--rule); }
+    .registry-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .reg-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule-strong); border-radius: 4px; font-size: 0.875rem; font-weight: 600; color: var(--ink-primary); background: var(--bg-paper); }
+    .reg-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    .disclosure-split { display: grid; grid-template-columns: 1.65fr 1fr; gap: 24px; }
+    .doc-sheet { border: 1px solid var(--rule-strong); padding: 24px; border-radius: 4px; background: #FFFFFF; }
+    .doc-sheet-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 2px solid var(--ink-primary); }
+    .doc-sheet-title { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 600; }
+    .sec-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .sec-item { padding: 12px; background: var(--bg-paper); border: 1px solid var(--rule); border-radius: 3px; }
+    .sec-item-title { font-weight: 600; font-size: 0.9375rem; margin-bottom: 4px; color: var(--ink-primary); }
+    .sec-item-desc { font-size: 0.875rem; color: var(--ink-secondary); line-height: 1.45; }
+    .audit-panel { background: var(--bg-paper); border: 1px solid var(--rule); border-radius: 4px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+    .audit-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .audit-list li { padding: 10px 12px; background: #FFFFFF; border: 1px solid var(--rule); border-radius: 3px; font-size: 0.875rem; color: var(--ink-secondary); }
+    .audit-list li.mono { font-size: 0.9375rem; color: var(--ink-primary); }
+
+    .fig-layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 24px; align-items: start; }
+    .fig-canvas-wrap { border: 1px solid var(--ink-primary); background: #FFFFFF; padding: 18px; border-radius: 3px; overflow-x: auto; }
+    .fig-svg { width: 100%; min-width: 540px; height: auto; display: block; }
+    .fig-node { cursor: pointer; }
+    .fig-node rect { fill: #FFFFFF; stroke: #111615; stroke-width: 1.75; transition: fill 0.15s, stroke-width 0.15s; }
+    .fig-node.active rect { fill: #EAF1EE; stroke: #184E3B; stroke-width: 2.6; }
+    .numeral-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .num-btn { min-height: 44px; min-width: 58px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: 4px; font-family: var(--font-mono); font-size: 0.9375rem; font-weight: 500; background: var(--bg-paper); color: var(--ink-primary); }
+    .num-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .fig-detail-box { border: 1px solid var(--rule); background: var(--bg-paper); padding: 20px; border-radius: 4px; display: flex; flex-direction: column; gap: 12px; }
+
+    /* Shared Editorial Sections */
+    .editorial-section { padding: 64px 0; border-bottom: 1px solid var(--rule); }
+    .editorial-section.alt-bg { background: var(--bg-paper); }
+    .sec-head-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; margin-bottom: 32px; }
+    .sec-h2 { font-family: var(--font-serif); font-size: clamp(2rem, 3.1vw, 2.85rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.018em; color: var(--ink-primary); }
+    .sec-sub { font-size: 1.0625rem; color: var(--ink-secondary); line-height: 1.6; }
+
+    /* Screen 3: Standards & Isolation Flow */
+    .pipeline-frame { border: 1px solid var(--rule-strong); background: var(--bg-paper); padding: 28px; border-radius: 4px; margin-bottom: 28px; }
+    .pipeline-grid { display: grid; grid-template-columns: 1fr 84px 1.25fr; gap: 16px; align-items: center; }
+    .pipe-box { background: #FFFFFF; border: 1px solid var(--rule-strong); padding: 20px; border-radius: 4px; }
+    .pipe-box-accent { border-left: 4px solid var(--accent); }
+    .pipe-outputs { display: flex; flex-direction: column; gap: 14px; }
+    .pipe-connector { display: flex; justify-content: center; align-items: center; }
+    .pipe-title { font-weight: 700; font-size: 1.0625rem; margin-bottom: 6px; color: var(--ink-primary); }
+    .pipe-desc { font-size: 0.9375rem; color: var(--ink-secondary); }
+    .jurisdiction-ledger { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule-strong); border-radius: 4px; background: #FFFFFF; }
+    .jur-col { padding: 28px; }
+    .jur-col:first-child { border-right: 1px solid var(--rule); }
+    .jur-specimen-svg { width: 100%; max-width: 280px; height: auto; display: block; margin-bottom: 14px; }
+    .jur-title { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; margin-bottom: 10px; color: var(--ink-primary); }
+    .jur-list { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .jur-list li { padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.9375rem; color: var(--ink-secondary); }
+    .jur-list li strong { color: var(--ink-primary); font-weight: 600; }
+
+    /* Screen 4: BYOK & Air-Gapped Model Matrix */
+    .model-console { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: stretch; }
+    .model-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .model-card { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 16px 18px; min-height: 104px; text-align: left; background: #FFFFFF; border: 1px solid var(--rule-strong); border-radius: 4px; transition: border-color 0.15s, background 0.15s; }
+    .model-card:hover { border-color: var(--accent); }
+    .model-card.active { border-color: var(--accent); background: var(--bg-tint); box-shadow: inset 0 0 0 1px var(--accent); }
+    .model-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .logo-tile { width: 40px; height: 40px; border-radius: 4px; background: #FFFFFF; border: 1px solid var(--rule); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo-tile img { width: 22px; height: 22px; object-fit: contain; }
+    .model-tag { font-size: 0.8125rem; font-weight: 600; padding: 3px 8px; border-radius: 3px; background: var(--bg-paper); color: var(--ink-secondary); border: 1px solid var(--rule); }
+    .model-name { font-weight: 700; font-size: 1rem; color: var(--ink-primary); }
+    .model-sub { font-size: 0.875rem; color: var(--ink-secondary); }
+    .route-inspector { background: var(--bg-slate); color: var(--ink-on-dark); border-radius: 6px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .runtime-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid var(--rule-dark); }
+    .runtime-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: var(--bg-slate-bar); border: 1px solid #3C5E53; border-radius: 4px; font-size: 0.875rem; color: var(--ink-on-dark); }
+    .runtime-chip img { width: 16px; height: 16px; background: #FFFFFF; border-radius: 2px; padding: 1px; }
+    .route-diagram-wrap { overflow-x: auto; border: 1px solid #3C5E53; border-radius: 4px; background: var(--bg-slate-bar); padding: 12px; }
+    .route-svg { width: 100%; min-width: 460px; height: auto; display: block; }
+    .route-endpoint-box { background: var(--bg-slate-bar); border: 1px solid #3C5E53; padding: 14px 16px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap; line-height: 1.5; }
+    .route-policy { font-size: 0.9375rem; color: var(--ink-muted-dark); line-height: 1.58; }
+
+    /* Screen 5: Pricing Ledger & Homebrew */
+    .pricing-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; }
+    .billing-toggle { display: inline-flex; background: var(--bg-paper); border: 1px solid var(--rule-strong); padding: 3px; border-radius: 4px; }
+    .bill-btn { min-height: 44px; padding: 0 18px; font-size: 0.9375rem; font-weight: 600; color: var(--ink-secondary); border-radius: 3px; }
+    .bill-btn.active { background: var(--accent); color: #FFFFFF; }
+    .pricing-ledger { display: grid; grid-template-columns: 1fr 1.12fr; border: 1px solid var(--rule-strong); border-radius: 4px; background: #FFFFFF; overflow: hidden; }
+    .plan-col { padding: 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+    .plan-col-pro { background: var(--bg-paper); border-left: 1px solid var(--rule-strong); }
+    .plan-name { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; color: var(--ink-primary); }
+    .plan-price-row { display: flex; align-items: baseline; gap: 10px; margin: 14px 0 8px; }
+    .plan-price { font-family: var(--font-serif); font-size: 3rem; font-weight: 600; line-height: 1; color: var(--ink-primary); }
+    .plan-period { font-size: 0.9375rem; color: var(--ink-secondary); font-weight: 500; }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+    .plan-features li { padding-left: 20px; position: relative; font-size: 0.9375rem; color: var(--ink-secondary); }
+    .plan-features li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border: 1.5px solid var(--accent); background: var(--bg-tint); }
+    .cta-outline { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border: 1.5px solid var(--ink-primary); color: var(--ink-primary); background: #FFFFFF; font-size: 1rem; font-weight: 600; border-radius: 4px; width: 100%; transition: background 0.15s, color 0.15s; }
+    .cta-outline:hover { background: var(--ink-primary); color: #FFFFFF; }
+    .brew-bar { margin-top: 28px; background: var(--bg-slate); color: var(--ink-on-dark); padding: 18px 24px; border-radius: 4px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .brew-cmd { color: var(--ink-on-dark); overflow-x: auto; max-width: 100%; }
+    .copy-btn { min-height: 44px; padding: 0 18px; background: #FFFFFF; color: var(--ink-primary); font-size: 0.875rem; font-weight: 600; border-radius: 3px; flex-shrink: 0; }
+    .copy-btn:hover { background: var(--bg-tint); }
+    .site-footer { padding: 44px 0; background: #FFFFFF; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-note { font-size: 0.9375rem; color: var(--ink-secondary); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .sec-head-grid, .vault-layout, .disclosure-split, .fig-layout, .model-console, .pricing-ledger, .jurisdiction-ledger, .pipeline-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero-left { padding-right: 0; border-right: none; border-bottom: 1px solid var(--rule); padding-bottom: 24px; }
+      .jur-col:first-child { border-right: none; border-bottom: 1px solid var(--rule); }
+      .plan-col-pro { border-left: none; border-top: 1px solid var(--rule-strong); }
+      .wb-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pipe-connector { transform: rotate(90deg); padding: 8px 0; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 18px; }
+      .nav-links, .version-tag { display: none; }
+      .lang-btn { white-space: nowrap; min-width: 44px; padding: 0 10px; }
+      .slate-mat { padding: 12px; }
+      .wb-tabs, .sec-list, .model-grid { grid-template-columns: minmax(0, 1fr); }
+      .wb-pane { padding: 14px; }
+      .plan-col, .jur-col, .pipeline-frame { padding: 20px; }
+      .route-svg, .fig-svg { min-width: 0; width: 100%; }
+      .brew-bar { flex-direction: column; align-items: stretch; }
+      .copy-btn { width: 100%; }
+    }
+  </style>
 </head>
 <body>
-  <div class="wrap">
-    
-    <header class="topbar">
-      <a class="brand" href="./index.html">
-        <img src="./assets/favicon.svg" width="26" height="26" alt="PatentGrow" />
-        <span>PatentGrow</span>
-        <span class="badge-ver">v0.5.0</span>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a href="#" class="brand" aria-label="PatentGrow Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M9 5H5V27H9M23 5H27V27H23" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
+          <rect x="11" y="7.5" width="10" height="6.5" stroke="#184E3B" stroke-width="2"/>
+          <rect x="11" y="18" width="10" height="6.5" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 14V18" stroke="#184E3B" stroke-width="2"/>
+        </svg>
+        <span class="brand-name">PatentGrow</span>
+        <span class="version-tag mono">v0.6.0</span>
       </a>
-      <nav class="navlinks">
-        <a href="./web-demo/index.html"><span class="en-only">Live Web Demo</span><span class="zh-only">在线交互工作台</span></a>
-        <a href="./index.html#workflow"><span class="en-only">Workflow</span><span class="zh-only">四步流程</span></a>
-        <a href="./ai-patent-drafting-software-local-first.html"><span class="en-only">vs Cloud AI SaaS</span><span class="zh-only">对比云端AI专利</span></a>
-        <a href="./zhuanli-jiaodishu-ai-shengcheng.html"><span class="en-only">CN Disclosure Guide</span><span class="zh-only">七章交底书指南</span></a>
-        <a href="./index.html#pricing"><span class="en-only">Pricing ($19/mo)</span><span class="zh-only">订阅授权 ($19/月)</span></a>
-        <a class="btn pri" style="padding:7px 13px;font-size:0.84rem;" href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.5.0/PatentGrow-0.5.0-macOS-arm64.dmg">
-          <span class="en-only">Download Free</span><span class="zh-only">免费下载客户端</span>
-        </a>
-        <button type="button" class="lang-btn" id="lang-toggle" onclick="toggleSiteLang()">中文 / EN</button>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#workbench" class="nav-link" data-i18n="nav_wb">Workbench</a>
+        <a href="#standards" class="nav-link" data-i18n="nav_std">Standards</a>
+        <a href="#models" class="nav-link" data-i18n="nav_mod">Models</a>
+        <a href="#pricing" class="nav-link" data-i18n="nav_pri">Pricing</a>
       </nav>
-    </header>
-    
-
-    <section class="hero">
-      <div class="eyebrow">
-        <span class="en-only">LOCAL-FIRST TAURI 2 + RUST + PI AGENT · ZERO CLOUD LOCK-IN</span>
-        <span class="zh-only">本地优先 TAURI 2 + RUST + 内置 PI 智能体 · 研发源码零上传第三方云平台</span>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" id="btn-lang-en" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" id="btn-lang-zh" onclick="setLang('zh')">中文</button>
       </div>
-      <h1>
-        <span class="en-only">Turn Your Local R&amp;D Repo &amp; Specs into Attorney-Ready Patent Disclosures.</span>
-        <span class="zh-only">让本机研发代码与技术文档，直接长成可交接代理师的专利交底书。</span>
-      </h1>
-      <p class="sub">
-        <span class="en-only">Stop paying $300+/seat/month to upload unpublished source code into black-box legal clouds. <strong>PatentGrow v0.5.0</strong> scans your local R&amp;D folder read-only, mines structured <code>PAT-*</code> invention candidates, runs keyless Google Patents &amp; prior-art feature comparisons, and exports clean 7-chapter <code>.docx</code> disclosures + editable <code>.drawio</code> / <code>.svg</code> block diagrams.</span>
-        <span class="zh-only">无需配置 Node/Python 环境，不把未公开核心代码上传至高价 SaaS 黑盒。<strong>PatentGrow v0.5.0</strong> 本地只读解析代码、PDF 与设计文档，自动挖掘候选发明点、执行免 Key 公开专利查新与特征对比矩阵，一键导出标准七章 Word 技术交底书（<code>.docx</code>）与可编辑黑白专利附图（<code>.drawio</code> / <code>.svg</code>）。</span>
-      </p>
+    </div>
+  </header>
 
-      <div class="btn-row">
-        <a class="btn pri" href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.5.0/PatentGrow-0.5.0-macOS-arm64.dmg">
-           <span class="en-only">Download macOS (Apple Silicon .dmg)</span><span class="zh-only">下载 macOS 版 (Apple Silicon .dmg)</span>
-        </a>
-        <a class="btn" href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.5.0/PatentGrow-0.5.0-Windows-x64-setup.exe">
-          ⊞ <span class="en-only">Windows x64 Installer (.exe)</span><span class="zh-only">下载 Windows 安装包 (.exe)</span>
-        </a>
-        <a class="btn" href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.5.0/PatentGrow-0.5.0-macOS-x64.dmg">
-           <span class="en-only">macOS Intel (.dmg)</span><span class="zh-only">macOS Intel 版 (.dmg)</span>
-        </a>
-        <a class="btn dark" href="./web-demo/index.html">
-          ⚡ <span class="en-only">Try Live Web Workbench (Zero Install)</span><span class="zh-only">浏览器免安装体验工作台</span>
-        </a>
-      </div>
-
-      <div class="brew-box">
-        <span>$ brew tap zhanghucheng/patentgrow https://github.com/zhanghucheng/patentgrow &amp;&amp; brew install --cask patentgrow</span>
-        <button type="button" onclick="navigator.clipboard.writeText('brew tap zhanghucheng/patentgrow https://github.com/zhanghucheng/patentgrow && brew install --cask patentgrow');this.textContent='✓ Copied'">Copy</button>
-      </div>
-
-      <div class="trust-row">
-        <span>✓ <span class="en-only">$0 Free Tier (No Key Needed to Start)</span><span class="zh-only">$0 开箱即用（免激活直接体验）</span></span>
-        <span>✓ <span class="en-only">BYOK: OpenAI / Claude / DeepSeek / Qwen / Local Ollama</span><span class="zh-only">自选模型：DeepSeek / GLM / Kimi / Qwen / OpenAI / 本机离线 Ollama</span></span>
-        <span>✓ <span class="en-only">Read-Only SHA-256 Evidence Traceability</span><span class="zh-only">原文件 100% 只读 + SHA-256 证据链溯源</span></span>
-      </div>
-    </section>
-
-    <section class="section" id="workflow">
-      <h2>
-        <span class="en-only">One Native Workbench Across the Entire R&amp;D-to-Patent Pipeline</span>
-        <span class="zh-only">一个桌面工作台，贯通「代码挖掘 → 查新对比 → 七章交底书 → 黑白专利附图」</span>
-      </h2>
-      <p style="color:var(--muted);font-size:0.95rem;">
-        <span class="en-only">Click each stage below to inspect the real PatentGrow v0.5.0 desktop interface, or <a href="./web-demo/index.html">launch the interactive Web Demo</a> right now.</span>
-        <span class="zh-only">点击下方页签查看真实客户端界面，或直接打开 <a href="./web-demo/index.html">免安装在线演示工作台</a> 动手编辑与导出。</span>
-      </p>
-
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" type="button" onclick="switchShot(0, this)">01 · <span class="en-only">Invention Mining</span><span class="zh-only">发明点提取工作台</span></button>
-        <button class="tab-btn" type="button" onclick="switchShot(1, this)">02 · <span class="en-only">7-Chapter Disclosure DOCX</span><span class="zh-only">七章技术交底书撰写</span></button>
-        <button class="tab-btn" type="button" onclick="switchShot(2, this)">03 · <span class="en-only">Draw.io &amp; SVG Patent Figures</span><span class="zh-only">内置黑白专利附图编辑器</span></button>
-        <button class="tab-btn" type="button" onclick="switchShot(3, this)">04 · <span class="en-only">Local R&amp;D Vault Ingestion</span><span class="zh-only">本地只读工程资料库</span></button>
-      </div>
-
-      <div class="shot-frame">
-        <img id="showcase-img" src="./assets/inventions.png" alt="PatentGrow Desktop Workbench Preview" />
-      </div>
-
-      <div id="demo-video-wrap" style="margin-top:20px;">
-        <h3 style="font-size:1.05rem;margin-bottom:8px;">
-          <span class="en-only">30-Second Real End-to-End Walkthrough</span>
-          <span class="zh-only">30 秒真实工作流实机演示</span>
-        </h3>
-        <div class="shot-frame">
-          <video controls muted playsinline preload="metadata" poster="./assets/disclosure.png" src="./patentgrow-demo-16x9.mp4"></video>
+  <main>
+    <!-- Screen 1: Asymmetric Masthead Hero -->
+    <section class="hero-section">
+      <div class="wrap hero-grid">
+        <div class="hero-left">
+          <p class="provenance-line">
+            <span class="provenance-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_kicker">Local-First Patent Prosecution Workbench / Tauri 2 &amp; Rust Native</span>
+          </p>
+          <h1 class="hero-h1" data-i18n="hero_h1">Turn verified engineering repositories into counsel-ready patent disclosures.</h1>
+        </div>
+        <div class="hero-right">
+          <p class="hero-lead" data-i18n="hero_lead">PatentGrow indexes local codebases and lab reports in strict read-only mode with SHA-256 provenance. Mine candidate inventions, benchmark live prior art, and export clean USPTO, EPO, WIPO, or CNIPA 7-section disclosures without fabricating unbuilt parameters.</p>
+          <div>
+            <a id="primary-download-btn" href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg" class="cta-primary">
+              <img id="primary-os-icon" class="cta-icon" data-logo="apple" src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDAwMDAwIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QXBwbGU8L3RpdGxlPjxwYXRoIGQ9Ik0xMi4xNTIgNi44OTZjLS45NDggMC0yLjQxNS0xLjA3OC0zLjk2LTEuMDQtMi4wNC4wMjctMy45MSAxLjE4My00Ljk2MSAzLjAxNC0yLjExNyAzLjY3NS0uNTQ2IDkuMTAzIDEuNTE5IDEyLjA5IDEuMDEzIDEuNDU0IDIuMjA4IDMuMDkgMy43OTIgMy4wMzkgMS41Mi0uMDY1IDIuMDktLjk4NyAzLjkzNS0uOTg3IDEuODMxIDAgMi4zNS45ODcgMy45Ni45NDggMS42MzctLjAyNiAyLjY3Ni0xLjQ4IDMuNjc2LTIuOTQ4IDEuMTU2LTEuNjg4IDEuNjM2LTMuMzI1IDEuNjYyLTMuNDE1LS4wMzktLjAxMy0zLjE4Mi0xLjIyMS0zLjIyLTQuODU3LS4wMjYtMy4wNCAyLjQ4LTQuNDk0IDIuNTk3LTQuNTU5LTEuNDI5LTIuMDktMy42MjMtMi4zMjQtNC4zOS0yLjM3Ni0yLS4xNTYtMy42NzUgMS4wOS00LjYxIDEuMDl6TTE1LjUzIDMuODNjLjg0My0xLjAxMiAxLjQtMi40MjcgMS4yNDUtMy44My0xLjIwNy4wNTItMi42NjIuODA1LTMuNTMyIDEuODE4LS43OC44OTYtMS40NTQgMi4zMzgtMS4yNzMgMy43MTQgMS4zMzguMTA0IDIuNzE1LS42ODggMy41NTktMS43MDEiLz48L3N2Zz4=" alt="">
+              <span id="primary-download-label">Download for macOS (Apple Silicon)</span>
+            </a>
+            <div class="secondary-links">
+              <a href="https://github.com/zhanghucheng/patentgrow/releases/tag/v0.6.0" class="quiet-link" data-i18n="dl_win">Windows x64 downloads</a>
+              <a href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-x64.dmg" class="quiet-link" data-i18n="dl_intel">macOS Intel (.dmg)</a>
+              <a href="https://patentgrow.meloza.app/web-demo/" target="_blank" rel="noopener" class="quiet-link" data-i18n="dl_demo">Interactive Web Demo</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <h2>
-        <span class="en-only">Why R&amp;D Leads &amp; Indie Inventors Switch to PatentGrow</span>
-        <span class="zh-only">为什么研发团队、高校课题组与独立发明人选择 PatentGrow？</span>
-      </h2>
-      <table>
-        <thead>
-          <tr>
-            <th><span class="en-only">Dimension</span><span class="zh-only">核心对比维度</span></th>
-            <th>PatentGrow v0.5.0</th>
-            <th><span class="en-only">Cloud Legal Patent SaaS ($300+/mo)</span><span class="zh-only">云端专利 AI SaaS（¥2,000+/月）</span></th>
-            <th><span class="en-only">Generic ChatGPT + Word Copy-Paste</span><span class="zh-only">通用网页聊天框 + 手工排 Word</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong><span class="en-only">Unpublished Code Privacy</span><span class="zh-only">未公开研发代码保密性</span></strong></td>
-            <td class="win"><span class="en-only">100% Local Vault + Air-Gapped Ollama Option</span><span class="zh-only">本机只读解析 + 支持 Ollama 纯离线免密钥</span></td>
-            <td><span class="en-only">Uploads trade secrets to vendor cloud</span><span class="zh-only">强制上传源码文档至外部服务器</span></td>
-            <td><span class="en-only">Manual file uploads &amp; context loss</span><span class="zh-only">手动粘贴易泄密且丢失上下文</span></td>
-          </tr>
-          <tr>
-            <td><strong><span class="en-only">Evidence Traceability</span><span class="zh-only">技术事实与防幻觉机制</span></strong></td>
-            <td class="win"><span class="en-only">SHA-256 file hashes + strict no-fabrication audit</span><span class="zh-only">SHA-256 来源指纹 + 缺失数据明确标注待补</span></td>
-            <td><span class="en-only">Opaque black-box generation</span><span class="zh-only">容易虚构实验参数，代理师返工重</span></td>
-            <td><span class="en-only">Hallucinates patent IDs &amp; metrics</span><span class="zh-only">频繁编造现有专利号与虚假指标</span></td>
-          </tr>
-          <tr>
-            <td><strong><span class="en-only">Prior-Art Search</span><span class="zh-only">专利查新与特征对比矩阵</span></strong></td>
-            <td class="win"><span class="en-only">Built-in keyless Google Patents + 7-part report</span><span class="zh-only">免 Key 直连公开专利检索 + 七章查新报告</span></td>
-            <td><span class="en-only">Locked behind enterprise add-ons</span><span class="zh-only">需额外购买高价数据库席位</span></td>
-            <td><span class="en-only">Cannot verify full patent claims</span><span class="zh-only">无法核验真实公开号全文</span></td>
-          </tr>
-          <tr>
-            <td><strong><span class="en-only">Patent Drawings</span><span class="zh-only">专利说明书附图</span></strong></td>
-            <td class="win"><span class="en-only">Built-in offline B&amp;W Draw.io + SVG editor</span><span class="zh-only">内置离线黑白模块图编辑器（直出 .drawio/.svg）</span></td>
-            <td><span class="en-only">Text-only or static raster images</span><span class="zh-only">仅文字或不可编辑位图</span></td>
-            <td><span class="en-only">Manual Visio / Draw.io redrawing</span><span class="zh-only">需手工从头画框连线</span></td>
-          </tr>
-          <tr>
-            <td><strong><span class="en-only">Pricing</span><span class="zh-only">成本结构</span></strong></td>
-            <td class="win"><strong>$0 Free / $19 mo ($12.4/mo billed yearly)</strong></td>
-            <td>$299 – $650 / seat / month</td>
-            <td>$20/mo + 10+ hrs formatting per filing</td>
-          </tr>
-        </tbody>
-      </table>
+    <!-- Screen 2: Deep Forest Mineral Slate Framed Live 4-Tab Workbench -->
+    <section id="workbench" class="workbench-section"><div id="workflow"></div>
+      <div class="wrap">
+        <p class="pipe-desc" style="margin:0 0 12px" data-i18n="demo_note">Interactive illustration · synthetic example data, not actual search or benchmark results.</p>
+        <div class="slate-mat">
+          <div class="wb-chrome">
+            <div class="wb-title-group">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="wb-path mono">PatentGrow v0.6.0 / robotics-vision-sync</span>
+              <span class="wb-badge mono">PAT-2026-0012</span>
+              <span class="wb-badge" data-i18n="wb_readonly">Read-Only SHA-256 Vault</span>
+            </div>
+            <div class="std-switch" role="group" aria-label="Jurisdiction standard preview">
+              <button type="button" class="std-btn active" id="std-en-btn" onclick="setStandard('intl')" data-i18n="std_btn_intl">USPTO / EPO (EN)</button>
+              <button type="button" class="std-btn" id="std-zh-btn" onclick="setStandard('cnipa')" data-i18n="std_btn_cn">CNIPA (ZH)</button>
+            </div>
+          </div>
+
+          <div class="wb-tabs" role="tablist">
+            <button type="button" class="wb-tab active" role="tab" id="tab-btn-0" onclick="selectTab(0)" data-i18n="tab_1">1. R&amp;D Evidence Vault</button>
+            <button type="button" class="wb-tab" role="tab" id="tab-btn-1" onclick="selectTab(1)" data-i18n="tab_2">2. Prior-Art Matrix</button>
+            <button type="button" class="wb-tab" role="tab" id="tab-btn-2" onclick="selectTab(2)" data-i18n="tab_3">3. 7-Section Disclosure</button>
+            <button type="button" class="wb-tab" role="tab" id="tab-btn-3" onclick="selectTab(3)" data-i18n="tab_4">4. FIG. 1 Patent Schematic</button>
+          </div>
+
+          <div class="wb-stage">
+            <div class="wb-pane active" id="tab-pane-0">
+              <div class="vault-layout">
+                <div class="file-list">
+                  <button type="button" class="file-item active" id="ev-btn-0" onclick="selectEvidence(0)">
+                    <span class="file-name mono">Dual_Buffer_Sync_Report.md</span>
+                    <span class="file-meta" data-i18n="ev0_meta">Lab Benchmark / SHA-256: 3a71d90b...e82c41</span>
+                  </button>
+                  <button type="button" class="file-item" id="ev-btn-1" onclick="selectEvidence(1)">
+                    <span class="file-name mono">Pipeline_Core_V3.rs</span>
+                    <span class="file-meta" data-i18n="ev1_meta">Rust Source / SHA-256: 9f84c2e1...4b18a0</span>
+                  </button>
+                  <button type="button" class="file-item" id="ev-btn-2" onclick="selectEvidence(2)">
+                    <span class="file-name mono">Camera_Sync_Benchmark.csv</span>
+                    <span class="file-meta" data-i18n="ev2_meta">1,200-Frame Telemetry / SHA-256: 7c09b54e...19fd03</span>
+                  </button>
+                </div>
+                <div class="inspector-card">
+                  <div class="inspector-head">
+                    <span class="mono" id="ev-hash-display">SHA-256: 3a71d90bc4428f01a92e771b5029c64fe82c41</span>
+                    <span class="status-pill" data-i18n="ev_verified_badge">Original File Untouched (Read-Only)</span>
+                  </div>
+                  <pre class="code-excerpt mono" id="ev-code-display"></pre>
+                  <div class="extraction-box">
+                    <p id="ev-feature-display"></p>
+                    <svg id="prov-svg" class="prov-svg" viewBox="0 0 520 58" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Evidence to disclosure provenance">
+                      <g id="prov-desk">
+                        <rect x="2" y="7" width="152" height="44" rx="3" fill="#FFFFFF" stroke="#BCC6C1" stroke-width="1.3"/>
+                        <text x="78" y="34" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#111615" id="prov-d1">Read-Only SHA-256</text>
+                        <path d="M154 29 H176" stroke="#184E3B" stroke-width="1.8"/><polygon points="182,29 175,24.5 175,33.5" fill="#184E3B"/>
+                        <rect x="184" y="7" width="134" height="44" rx="3" fill="#FFFFFF" stroke="#BCC6C1" stroke-width="1.3"/>
+                        <text x="251" y="34" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#111615" id="prov-d2">Feature [102/106]</text>
+                        <path d="M318 29 H340" stroke="#184E3B" stroke-width="1.8"/><polygon points="346,29 339,24.5 339,33.5" fill="#184E3B"/>
+                        <rect x="348" y="7" width="170" height="44" rx="3" fill="#EAF1EE" stroke="#184E3B" stroke-width="1.5"/>
+                        <text x="433" y="34" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#184E3B" id="prov-d3">Clean DOCX + Audit</text>
+                      </g>
+                      <g id="prov-mob" style="display:none">
+                        <rect x="4" y="4" width="252" height="36" rx="3" fill="#FFFFFF" stroke="#BCC6C1" stroke-width="1.3"/>
+                        <text x="130" y="27" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#111615" id="prov-m1">Read-Only Source SHA-256</text>
+                        <path d="M130 40 V52" stroke="#184E3B" stroke-width="1.8"/><polygon points="130,56 125.5,50 134.5,50" fill="#184E3B"/>
+                        <rect x="4" y="58" width="252" height="36" rx="3" fill="#FFFFFF" stroke="#BCC6C1" stroke-width="1.3"/>
+                        <text x="130" y="81" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="600" fill="#111615" id="prov-m2">Feature [102/106]</text>
+                        <path d="M130 94 V106" stroke="#184E3B" stroke-width="1.8"/><polygon points="130,110 125.5,104 134.5,104" fill="#184E3B"/>
+                        <rect x="4" y="112" width="252" height="36" rx="3" fill="#EAF1EE" stroke="#184E3B" stroke-width="1.5"/>
+                        <text x="130" y="135" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="13.5" font-weight="700" fill="#184E3B" id="prov-m3">Clean Counsel DOCX + Audit</text>
+                      </g>
+                    </svg>
+                    <div class="tbd-callout" id="ev-tbd-display"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="wb-pane" id="tab-pane-1">
+              <div class="table-scroll">
+                <table class="matrix-table">
+                  <thead><tr><th data-i18n="mx_col_feat">Distinguishing Technical Feature</th><th class="matrix-ours">PAT-2026-0012 (PatentGrow)</th><th>US 2024/0182910 A1</th><th>EP 4102844 A1</th><th>CN 115422575 A</th></tr></thead>
+                  <tbody>
+                    <tr><td data-i18n="mx_r1_f">Hardware-latched FPGA monotonic epoch counter (102)</td><td class="matrix-ours" data-i18n="mx_r1_ours">Grounded in Pipeline_Core_V3.rs (Lines 118-144)</td><td data-i18n="mx_r1_us">Software NTP host polling (+/- 2.4 ms drift)</td><td data-i18n="mx_r1_ep">External GPIO cable trigger only</td><td data-i18n="mx_r1_cn">OS kernel arrival timestamp</td></tr>
+                    <tr><td data-i18n="mx_r2_f">Lock-free dual-ring frame alignment queue (106)</td><td class="matrix-ours" data-i18n="mx_r2_ours">Verified 0.14 ms p99 jitter across 1,200 frames</td><td data-i18n="mx_r2_us">Single mutex-locked frame buffer</td><td data-i18n="mx_r2_ep">Blocking FIFO queue</td><td data-i18n="mx_r2_cn">Not disclosed</td></tr>
+                    <tr><td data-i18n="mx_r3_f">Ambient thermal crystal drift LUT calibration</td><td class="matrix-ours" data-i18n="mx_r3_ours">Marked [TBD] for inventor sign-off; pending verification</td><td data-i18n="mx_r3_us">Static factory offset</td><td data-i18n="mx_r3_ep">Not disclosed</td><td data-i18n="mx_r3_cn">Not disclosed</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="registry-bar">
+                <span class="footer-note" id="mx-std-note"></span>
+                <div class="registry-links" id="mx-reg-links"></div>
+              </div>
+            </div>
+
+            <div class="wb-pane" id="tab-pane-2">
+              <div class="disclosure-split">
+                <div class="doc-sheet">
+                  <div class="doc-sheet-header">
+                    <h3 class="doc-sheet-title" id="disc-doc-title"></h3>
+                    <span class="status-pill mono" id="disc-doc-format"></span>
+                  </div>
+                  <div class="sec-list" id="disc-sec-grid"></div>
+                </div>
+                <div class="audit-panel">
+                  <div class="pipe-title" data-i18n="audit_panel_title">Separate Internal Trace (85_证据审计/)</div>
+                  <p class="pipe-desc" data-i18n="audit_panel_desc">Kept strictly out of the counsel DOCX so prior-art patent numbers and internal repo paths never leak into Background Art.</p>
+                  <ul class="audit-list">
+                    <li class="mono">PAT-2026-0012_trace.md</li>
+                    <li data-i18n="audit_item_1">SHA-256 links to Pipeline_Core_V3.rs &amp; CSV telemetry</li>
+                    <li data-i18n="audit_item_2">Prior-art IDs (US 2024/0182910 A1, CN115422575A) isolated for attorney reference</li>
+                    <li data-i18n="audit_item_3">2 open [TBD] hardware tolerances queued for inventor Q&amp;A</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="wb-pane" id="tab-pane-3">
+              <div class="numeral-bar" role="group" aria-label="Reference numerals">
+                <button type="button" class="num-btn active" onclick="selectNumeral('101')" id="num-btn-101">101</button>
+                <button type="button" class="num-btn" onclick="selectNumeral('102')" id="num-btn-102">102</button>
+                <button type="button" class="num-btn" onclick="selectNumeral('103')" id="num-btn-103">103</button>
+                <button type="button" class="num-btn" onclick="selectNumeral('104')" id="num-btn-104">104</button>
+                <button type="button" class="num-btn" onclick="selectNumeral('105')" id="num-btn-105">105</button>
+                <button type="button" class="num-btn" onclick="selectNumeral('106')" id="num-btn-106">106</button>
+              </div>
+              <div class="fig-layout">
+                <div class="fig-canvas-wrap">
+                  <svg class="fig-svg" viewBox="0 0 580 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FIG. 1 Monochrome Patent Block Diagram">
+                    <defs>
+                      <marker id="pat-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111615"/>
+                      </marker>
+                    </defs>
+                    <text x="290" y="24" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#111615" id="svg-fig-caption">FIG. 1 — Dual-Buffer Deterministic Frame Sync Architecture</text>
+                    <g class="fig-node active" id="svg-node-101" onclick="selectNumeral('101')"><rect x="20" y="96" width="132" height="64"/><text x="86" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600" fill="#111615">101</text><text x="86" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="15" fill="#111615" id="svg-lbl-101">Unified Clock</text></g>
+                    <g class="fig-node" id="svg-node-102" onclick="selectNumeral('102')"><rect x="184" y="96" width="136" height="64"/><text x="252" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600" fill="#111615">102</text><text x="252" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="15" fill="#111615" id="svg-lbl-102">FPGA Counter</text></g>
+                    <g class="fig-node" id="svg-node-103" onclick="selectNumeral('103')"><rect x="184" y="36" width="136" height="44"/><text x="252" y="63" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="15" fill="#111615" id="svg-lbl-103">103 Optical Latch</text></g>
+                    <g class="fig-node" id="svg-node-104" onclick="selectNumeral('104')"><rect x="184" y="176" width="136" height="44"/><text x="252" y="203" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="15" fill="#111615" id="svg-lbl-104">104 IMU Stream</text></g>
+                    <g class="fig-node" id="svg-node-105" onclick="selectNumeral('105')"><rect x="352" y="96" width="96" height="64"/><text x="400" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600" fill="#111615">105</text><text x="400" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="15" fill="#111615" id="svg-lbl-105">Aligner</text></g>
+                    <g class="fig-node" id="svg-node-106" onclick="selectNumeral('106')"><rect x="476" y="84" width="92" height="88"/><text x="522" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600" fill="#111615">106</text><text x="522" y="142" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="15" fill="#111615" id="svg-lbl-106">Dual Ring</text></g>
+                    <path d="M152 128 H180" stroke="#111615" stroke-width="1.75" marker-end="url(#pat-arrow)"/>
+                    <path d="M320 128 H348" stroke="#111615" stroke-width="1.75" marker-end="url(#pat-arrow)"/>
+                    <path d="M320 58 H400 V92" stroke="#111615" stroke-width="1.75" fill="none" marker-end="url(#pat-arrow)"/>
+                    <path d="M320 198 H400 V164" stroke="#111615" stroke-width="1.75" fill="none" marker-end="url(#pat-arrow)"/>
+                    <path d="M448 128 H472" stroke="#111615" stroke-width="1.75" marker-end="url(#pat-arrow)"/>
+                  </svg>
+                </div>
+                <div class="fig-detail-box">
+                  <span class="status-pill mono" id="fig-num-tag">Reference Numeral 101</span>
+                  <h4 class="pipe-title" id="fig-num-title"></h4>
+                  <p class="pipe-desc" id="fig-num-desc"></p>
+                  <p class="footer-note mono" id="fig-export-note">Exports native .drawio XML + monochrome .svg</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="section" id="pricing">
-      <h2>
-        <span class="en-only">Simple, Self-Serve Licensing — Instant Activation 24/7</span>
-        <span class="zh-only">透明自助授权 — 免费开箱即用，付款秒发激活码（零人工等待）</span>
-      </h2>
-      <div class="grid3">
-        <div class="card">
-          <div>
-            <h3><span class="en-only">Community Free</span><span class="zh-only">免费体验版（开箱即用）</span></h3>
-            <div class="price-big">$0 <span>/ forever</span></div>
-            <p><span class="en-only">Download and start mining your first R&amp;D repo immediately — no credit card or license key required.</span><span class="zh-only">下载安装直接进入工作台，无需申请试用或等待人工审核。</span></p>
-            <ul>
-              <li><span class="en-only">1 active local R&amp;D project + unlimited Demo Vault</span><span class="zh-only">支持 1 个真实本地研发项目 + 完整演示项目</span></li>
-              <li><span class="en-only">Full 17 PI patent skills &amp; keyless prior-art search</span><span class="zh-only">完整 17 项专利技能、免 Key 查新与配图编辑器</span></li>
-              <li><span class="en-only">DOCX, Markdown &amp; SVG export (with PatentGrow footer)</span><span class="zh-only">支持导出 DOCX 交底书与 SVG 附图（带轻量品牌注脚）</span></li>
+    <!-- Screen 3: Dual-Jurisdiction Engineering & Legal Standard Split + SVG Flow -->
+    <section id="standards" class="editorial-section">
+      <div class="wrap">
+        <div class="sec-head-grid">
+          <h2 class="sec-h2" data-i18n="std_h2">One local source of truth, cleanly bifurcated for patent counsel.</h2>
+          <p class="sec-sub" data-i18n="std_sub">Patent attorneys spend hours scrubbing LLM-hallucinated metrics and leaked prior-art citations out of engineering drafts. PatentGrow separates external prosecution deliverables from internal SHA-256 audit trails at export time.</p>
+        </div>
+
+        <div class="pipeline-frame">
+          <div class="pipeline-grid">
+            <div class="pipe-box">
+              <div class="pipe-title" data-i18n="pipe_in_title">Read-Only R&amp;D Folder</div>
+              <p class="pipe-desc" data-i18n="pipe_in_desc">Indexes .rs, .py, .ts, .cpp, .go, .md, .docx, .pdf, and .csv locally with SHA-256 fingerprints. Never mutates engineering files.</p>
+            </div>
+            <div class="pipe-connector" aria-hidden="true">
+              <svg width="72" height="96" viewBox="0 0 72 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 48 H32 M32 48 V18 H64 M32 48 V78 H64" stroke="#184E3B" stroke-width="2"/>
+                <polygon points="70,18 61,13 61,23" fill="#184E3B"/>
+                <polygon points="70,78 61,73 61,83" fill="#184E3B"/>
+              </svg>
+            </div>
+            <div class="pipe-outputs">
+              <div class="pipe-box pipe-box-accent">
+                <div class="pipe-title" data-i18n="pipe_out1_title">Clean Counsel Disclosure (.docx)</div>
+                <p class="pipe-desc" data-i18n="pipe_out1_desc">7-section USPTO/EPO/WIPO or CNIPA document with zero prior-art number leakage in Background Art and explicit [TBD] flags instead of guessed tolerances.</p>
+              </div>
+              <div class="pipe-box">
+                <div class="pipe-title" data-i18n="pipe_out2_title">Separate Internal Audit File (85_证据审计/*.md)</div>
+                <p class="pipe-desc" data-i18n="pipe_out2_desc">Preserves exact SHA-256 file hashes, source code line anchors, prior-art comparison IDs, and inventor Q&amp;A verification logs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="jurisdiction-ledger">
+          <div class="jur-col">
+            <svg class="jur-specimen-svg" viewBox="0 0 260 56" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="USPTO EPO 7-section specification header">
+              <rect x="1" y="1" width="258" height="54" rx="2" fill="#F7F8F7" stroke="#111615" stroke-width="1.2"/>
+              <line x1="12" y1="12" x2="248" y2="12" stroke="#111615" stroke-width="1.6"/>
+              <text x="12" y="31" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#111615" id="jur-svg-intl">[0001] USPTO/EPO · 7 sections</text>
+              <line x1="12" y1="41" x2="216" y2="41" stroke="#8C9893" stroke-width="1.4"/><line x1="12" y1="47" x2="174" y2="47" stroke="#8C9893" stroke-width="1.4"/>
+            </svg>
+            <h3 class="jur-title" data-i18n="jur_intl_title">Global Filing Readiness (USPTO / EPO / WIPO)</h3>
+            <p class="pipe-desc" data-i18n="jur_intl_desc">Structured English prosecution format engineered for US provisional/non-provisional, European, and PCT international filings.</p>
+            <ul class="jur-list">
+              <li data-i18n="jur_intl_1"><strong>7-Section DOCX Structure:</strong> Title, Technical Field, Background Art, Summary, Detailed Embodiments, Brief Description of Drawings, Technical Effects.</li>
+              <li data-i18n="jur_intl_2"><strong>Registry Handoff:</strong> One-click query handoff to Google Patents, USPTO Public Search, EPO Espacenet, and WIPO PATENTSCOPE.</li>
+              <li data-i18n="jur_intl_3"><strong>Reference Numeral Discipline:</strong> Enforces consistent 101-106 callouts across Detailed Embodiments and monochrome SVG/Draw.io figures.</li>
             </ul>
           </div>
-          <a class="btn" style="justify-content:center;" href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.5.0/PatentGrow-0.5.0-macOS-arm64.dmg">
-            <span class="en-only">Download Free App</span><span class="zh-only">免费下载体验</span>
-          </a>
-        </div>
-
-        <div class="card">
-          <div>
-            <h3><span class="en-only">PatentGrow Pro Monthly</span><span class="zh-only">Pro 专业版 · 月度订阅</span></h3>
-            <div class="price-big">$19 <span>/ month</span></div>
-            <p><span class="en-only">Ideal for active patent sprints and R&amp;D engineers preparing disclosures for counsel.</span><span class="zh-only">适合正在集中冲刺专利申报季的工程师与研发小组。</span></p>
-            <ul>
-              <li><strong><span class="en-only">Unlimited local R&amp;D project vaults</span><span class="zh-only">无限量本地研发项目与资料库</span></strong></li>
-              <li><strong><span class="en-only">100% watermark-free DOCX, Markdown, CSV &amp; SVG exports</span><span class="zh-only">100% 去除全部导出品牌注脚，直交专利代理师</span></strong></li>
-              <li><span class="en-only">Instant <code>PGPRO1-MONTHLY</code> key after checkout</span><span class="zh-only">结账后自动跳转秒领 <code>PGPRO1</code> 激活码</span></li>
+          <div class="jur-col">
+            <svg class="jur-specimen-svg" viewBox="0 0 260 56" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CNIPA 7-chapter disclosure header">
+              <rect x="1" y="1" width="258" height="54" rx="2" fill="#F7F8F7" stroke="#111615" stroke-width="1.2"/>
+              <line x1="12" y1="12" x2="248" y2="12" stroke="#184E3B" stroke-width="1.6"/>
+              <text x="12" y="31" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#111615" id="jur-svg-cn">CNIPA 七段式交底书 (.docx)</text>
+              <line x1="12" y1="41" x2="220" y2="41" stroke="#8C9893" stroke-width="1.4"/><line x1="12" y1="47" x2="180" y2="47" stroke="#8C9893" stroke-width="1.4"/>
+            </svg>
+            <h3 class="jur-title" data-i18n="jur_cn_title">China Domestic Standard (CNIPA 7-Chapter <span style="white-space:nowrap">技术交底书)</span></h3>
+            <p class="pipe-desc" data-i18n="jur_cn_desc">Native Chinese patent agency format adhering to CNIPA examination guidelines and domestic typography conventions.</p>
+            <ul class="jur-list">
+              <li data-i18n="jur_cn_1"><strong>Songti / Heiti OOXML (.docx):</strong> Native 7-chapter 技术交底书 covering 发明名称、技术领域、背景技术、发明内容、附图说明、具体实施方式、有益效果.</li>
+              <li data-i18n="jur_cn_2"><strong>Domestic Prior-Art Channels:</strong> Out-of-the-box 360 CN Patent Index, CNIPA Publication / PSS handoff, and optional Bocha / SerpApi keys.</li>
+              <li data-i18n="jur_cn_3"><strong>Strict 【待补充】 Markers:</strong> Flags unmeasured experimental parameters clearly for domestic patent engineers prior to claim drafting.</li>
             </ul>
           </div>
-          <a class="btn pri" style="justify-content:center;" href="https://www.creem.io/product/prod_3PtNu6GlDdUBUUAtAKs8IT">
-            <span class="en-only">Subscribe Monthly ($19/mo)</span><span class="zh-only">立即开通月付 Pro ($19/月)</span>
-          </a>
-        </div>
-
-        <div class="card featured">
-          <div>
-            <div class="eyebrow" style="margin-bottom:8px;"><span class="en-only">BEST VALUE · SAVE 35%</span><span class="zh-only">最受欢迎 · 立省 35%</span></div>
-            <h3><span class="en-only">PatentGrow Pro Annual</span><span class="zh-only">Pro 专业版 · 年度订阅</span></h3>
-            <div class="price-big">$149 <span>/ year ($12.4/mo)</span></div>
-            <p><span class="en-only">Continuous patent portfolio building across macOS &amp; Windows workstations.</span><span class="zh-only">折合每月仅 $12.4，覆盖全年研发迭代挖掘、查新与交底书沉淀。</span></p>
-            <ul>
-              <li><strong><span class="en-only">Everything in Pro Monthly + multi-device activation</span><span class="zh-only">包含月付全部权益 + 支持 Mac/Windows 多设备激活</span></strong></li>
-              <li><strong><span class="en-only">Clean attorney-handoff DOCX + Draw.io figure packs</span><span class="zh-only">纯净版七章交底书 + Draw.io/SVG 附图源文件导出</span></strong></li>
-              <li><span class="en-only">Priority v0.6–v1.0 continuous desktop updates</span><span class="zh-only">包含后续 USPTO/EPO 英文模板与 Git 增量雷达全部更新</span></li>
-            </ul>
-          </div>
-          <a class="btn pri" style="justify-content:center;" href="https://www.creem.io/product/prod_2veyBtBsNh2J8F1tVlSgrv">
-            <span class="en-only">Get Annual Pro ($149/yr)</span><span class="zh-only">开通年付 Pro ($149/年 · 省35%)</span>
-          </a>
         </div>
       </div>
     </section>
 
-    <section class="section" id="faq">
-      <h2><span class="en-only">Frequently Asked Questions</span><span class="zh-only">常见问题解答</span></h2>
-      <div class="faq-item">
-        <h3><span class="en-only">Do I need to install Python, Node.js, or configure CLI tools?</span><span class="zh-only">电脑上需要提前安装 Python、Node.js 或命令行工具吗？</span></h3>
-        <p><span class="en-only">Zero setup. Both the macOS <code>.dmg</code> and Windows <code>.exe</code>/<code>.msi</code> bundle the complete embedded PI Agent runtime and standalone vault helpers out-of-the-box.</span><span class="zh-only">完全不需要。macOS <code>.dmg</code> 与 Windows <code>.exe</code> 安装包均已内置独立运行时与辅助引擎，双击安装即可直接运行。</span></p>
-      </div>
-      <div class="faq-item">
-        <h3><span class="en-only">How does offline / air-gapped confidentiality work?</span><span class="zh-only">研发代码保密性如何保障？支持纯内网本机大模型吗？</span></h3>
-        <p><span class="en-only">Your source folder is scanned strictly read-only (skipping <code>.env</code>, keys, and symlinks). In Settings → Add Model, select <strong>Ollama (Local Air-Gapped)</strong> to keep 100% of inference on your own workstation, or connect your enterprise DeepSeek / OpenAI / Anthropic / Qwen endpoint.</span><span class="zh-only">客户端采用 Rust 只读扫描（自动跳过 <code>.env</code> 与密钥文件），绝不修改原始工程。在「设置 → 添加模型」选择 <strong>Ollama（本机离线免密钥）</strong> 即可实现数据 100% 不出本机；也可配置企业自有 DeepSeek、GLM、Kimi、通义千问或 OpenAI/Claude API Key。</span></p>
-      </div>
-      <div class="faq-item">
-        <h3><span class="en-only">How do I receive my Pro activation key after subscribing?</span><span class="zh-only">付款后如何获取激活码？现有企业 PG1 离线设备码还能用吗？</span></h3>
-        <p><span class="en-only">Immediately upon checkout via Creem (supports global cards, Apple Pay &amp; Alipay), your browser redirects to <code>patentgrow.meloza.app/activate.html</code> and displays your <code>PGPRO1-...</code> activation key instantly. Enterprise device-bound <code>PG1.</code> Ed25519 keys remain 100% supported.</span><span class="zh-only">通过 Creem 完成订阅后将自动跳转至激活页秒发 <code>PGPRO1-</code> 激活码，粘贴至客户端顶部「输入激活码」即可秒级解锁；原有企业级 <code>PG1.</code> 离线设备绑定授权码同样 100% 兼容保留。</span></p>
+    <!-- Screen 4: BYOK Global & Air-Gapped Model Matrix -->
+    <section id="models" class="editorial-section alt-bg">
+      <div class="wrap">
+        <div class="sec-head-grid">
+          <h2 class="sec-h2" data-i18n="mod_h2">Air-gapped local Ollama or direct BYOK cloud models.</h2>
+          <p class="sec-sub" data-i18n="mod_sub">Unpublished R&amp;D repositories belong on your hardware. Run 100% offline inside air-gapped labs via local Ollama, or connect your enterprise API keys directly from the Tauri 2 + Rust client with zero intermediate proxy.</p>
+        </div>
+
+        <div class="model-console">
+          <div class="model-grid">
+            <button type="button" class="model-card active" id="mod-btn-ollama" onclick="selectModel('ollama')">
+              <div class="model-card-top">
+                <span class="logo-tile"><img data-logo="ollama" src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDAwMDAwIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+T2xsYW1hPC90aXRsZT48cGF0aCBkPSJNMTYuMzYxIDEwLjI2YS44OTQuODk0IDAgMCAwLS41NTguNDdsLS4wNzIuMTQ4LjAwMS4yMDdjMCAuMTkzLjAwNC4yMTcuMDU5LjM1My4wNzYuMTkzLjE1Mi4zMTIuMjkxLjQ0OC4yNC4yMzguNTEuMy44NzIuMjA1YS44Ni44NiAwIDAgMCAuNTE3LS40MzYuNzUyLjc1MiAwIDAgMCAuMDgtLjQ5OGMtLjA2NC0uNDUzLS4zMy0uNzgyLS43MjQtLjg5N2ExLjA2IDEuMDYgMCAwIDAtLjQ2NiAwem0tOS4yMDMuMDA1Yy0uMzA1LjA5Ni0uNTMzLjMyLS42NS42MzlhMS4xODcgMS4xODcgMCAwIDAtLjA2LjUyYy4wNTcuMzA5LjMxLjU5LjU5OC42NjcuMzYyLjA5NS42MzIuMDMzLjg3Mi0uMjA1LjE0LS4xMzYuMjE1LS4yNTUuMjkxLS40NDguMDU1LS4xMzYuMDU5LS4xNi4wNTktLjM1M2wuMDAxLS4yMDctLjA3Mi0uMTQ4YS44OTQuODk0IDAgMCAwLS41NjUtLjQ3MiAxLjAyIDEuMDIgMCAwIDAtLjQ3NC4wMDdabTQuMTg0IDJjLS4xMzEuMDcxLS4yMjMuMjUtLjE5NS4zODMuMDMxLjE0My4xNTcuMjg4LjM1My40MDcuMTA1LjA2My4xMTIuMDcyLjExNy4xMzYuMDA0LjAzOC0uMDEuMTQ2LS4wMjkuMjQzLS4wMi4wOTQtLjAzNi4xOTQtLjAzNi4yMjIuMDAyLjA3NC4wNy4xOTUuMTQzLjI1My4wNjQuMDUyLjA3Ni4wNTQuMjU1LjA1OS4xNjQuMDA1LjE5OC4wMDEuMjY0LS4wMy4xNjktLjA4Mi4yMTItLjIzNC4xNS0uNTI1LS4wNTItLjI0My0uMDQyLS4yOC4wODctLjM1NS4xMzctLjA4LjI4MS0uMjE5LjMyNC0uMzE0YS4zNjUuMzY1IDAgMCAwLS4xNzUtLjQ4LjM5NC4zOTQgMCAwIDAtLjE4MS0uMDMzYy0uMTI2IDAtLjIwNy4wMy0uMzU1LjEyNGwtLjA4NS4wNTMtLjA1My0uMDMyYy0uMjE5LS4xMy0uMjU5LS4xNDUtLjM5MS0uMTQzYS4zOTYuMzk2IDAgMCAwLS4xOTMuMDMyem0uMzktMi4xOTVjLS4zNzMuMDM2LS40NzUuMDUtLjY1NC4wODYtLjI5MS4wNi0uNjguMTk1LS45NTEuMzI4LS45NC40Ni0xLjU4OSAxLjIyNi0xLjc4NyAyLjExNC0uMDQuMTc2LS4wNDUuMjM0LS4wNDUuNTMgMCAuMjk0LjAwNS4zNTcuMDQzLjUyNC4yNjQgMS4xNiAxLjMzMiAyLjAxNyAyLjcxNCAyLjE3My4zLjAzMyAxLjU5Ni4wMzMgMS44OTYgMCAxLjExLS4xMjUgMi4wNjQtLjcyNyAyLjQ5My0xLjU3MS4xMTQtLjIyNi4xNjktLjM3Mi4yMi0uNjAyLjAzOS0uMTY3LjA0NC0uMjMuMDQ0LS41MjMgMC0uMjk3LS4wMDUtLjM1NS0uMDQ1LS41MzEtLjI4OC0xLjI5LTEuNTM5LTIuMzA0LTMuMDcyLTIuNDk3YTYuODczIDYuODczIDAgMCAwLS44NTUtLjAzMXptLjY0NS45MzdhMy4yODMgMy4yODMgMCAwIDEgMS40NC41MTRjLjIyMy4xNDguNTM3LjQ1OC42NzEuNjYyLjE2Ni4yNTEuMjYuNTA4LjMwMy44Mi4wMi4xNDMuMDEuMjUxLS4wNDMuNDgyLS4wOC4zNDUtLjMzMi43MDUtLjY3Mi45NTdhMy4xMTUgMy4xMTUgMCAwIDEtLjY4OS4zNDhjLS4zODIuMTIyLS42MzIuMTQ0LTEuNTI1LjEzOC0uNTgyLS4wMDYtLjY4Ni0uMDEtLjg1My0uMDQyLS41Ny0uMTA3LTEuMDIyLS4zMzQtMS4zNS0uNjgtLjI2NC0uMjgtLjM4NS0uNTM1LS40NS0uOTQ2LS4wMy0uMTkyLjAyNS0uNTA5LjEzNy0uNzc2LjEzNi0uMzI2LjQ4OC0uNzMuODM2LS45NjMuNDAzLS4yNjkuOTM0LS40NiAxLjQyMi0uNTEyLjE4Ny0uMDIuNTg2LS4wMi43NzMtLjAwMnptLTUuNTAzLTExYTEuNjUzIDEuNjUzIDAgMCAwLS42ODMuMjk4QzUuNjE3Ljc0IDUuMTczIDEuNjY2IDQuOTg1IDIuODE5Yy0uMDcuNDM2LS4xMTkgMS4wNC0uMTE5IDEuNTAzIDAgLjU0NC4wNjQgMS4yNC4xNTUgMS43MjEuMDIuMTA3LjAzMS4yMDIuMDIzLjIwOGE4LjEyIDguMTIgMCAwIDEtLjE4Ny4xNTIgNS4zMjQgNS4zMjQgMCAwIDAtLjk0OSAxLjAyIDUuNDkgNS40OSAwIDAgMC0uOTQgMi4zMzkgNi42MjUgNi42MjUgMCAwIDAtLjAyMyAxLjM1N2MuMDkxLjc4LjMyNSAxLjQzOC43MjcgMi4wNGwuMTMuMTk1LS4wMzcuMDY0Yy0uMjY5LjQ1Mi0uNDk4IDEuMTA1LS42MDUgMS43MzItLjA4NC40OTYtLjA5NS42MjktLjA5NSAxLjI5NCAwIC42Ny4wMDkuODAzLjA4OCAxLjI2Ni4wOTUuNTU1LjI4OCAxLjE0My41MDMgMS41MzQuMDcxLjEyOC4yNDMuMzkzLjI2NC40MDcuMDA3LjAwMy0uMDE0LjA2Ny0uMDQ2LjE0MWE3LjQwNSA3LjQwNSAwIDAgMC0uNTQ4IDEuODczYy0uMDYyLjQxNy0uMDcxLjU1Mi0uMDcxLjk5MSAwIC41Ni4wMzEuODMyLjE0OCAxLjI3OUwzLjQyIDI0aDEuNDc4bC0uMDUtLjA5MWMtLjI5Ny0uNTUyLS4zMjUtMS41NzUtLjA2OC0yLjU5Ny4xMTctLjQ3Mi4yNS0uODE5LjQ5OC0xLjI5NmwuMTQ4LS4yOXYtLjE3N2MwLS4xNjUtLjAwMy0uMTg0LS4wNTctLjI5M2EuOTE1LjkxNSAwIDAgMC0uMTk0LS4yNSAxLjc0IDEuNzQgMCAwIDEtLjM4NS0uNTQzYy0uNDI0LS45Mi0uNTA2LTIuMjg2LS4yMDgtMy40NTEuMTI0LS40ODYuMzI5LS45MTguNTQ0LTEuMTU0YS43ODcuNzg3IDAgMCAwIC4yMjMtLjUzMWMwLS4xOTUtLjA3LS4zNTUtLjIyNC0uNTIyYTMuMTM2IDMuMTM2IDAgMCAxLS44MTctMS43MjljLS4xNC0uOTYuMTE0LTIuMDA1LjY5LTIuODM0LjU2My0uODE0IDEuMzUzLTEuMzM2IDIuMjM3LTEuNDc1LjE5OS0uMDMzLjU3LS4wMjguNzc2LjAxLjIyNi4wNC4zNjcuMDI4LjUxMi0uMDQxLjE3OS0uMDg1LjI2OC0uMTkuMzc0LS40MzEuMDkzLS4yMTUuMTY1LS4zMzMuMzYtLjU3Ni4yMzQtLjI5LjQ2LS40ODkuODIyLS43MjkuNDEzLS4yNy44ODQtLjQ2NyAxLjM1Mi0uNTYxLjE3LS4wMzUuMjUtLjA0LjU2OS0uMDQuMzE5IDAgLjM5OC4wMDUuNTY5LjA0YTQuMDcgNC4wNyAwIDAgMSAxLjkxNC45OTdjLjExNy4xMDkuMzk4LjQ1Ny40ODguNjAyLjAzNC4wNTcuMDk1LjE3Ny4xMzIuMjY3LjEwNS4yNDEuMTk1LjM0Ni4zNzQuNDMuMTQuMDY4LjI4Ni4wODIuNTAzLjA0NS4zNDMtLjA1OC42MDctLjA1My45NDMuMDE2IDEuMTQ0LjIzIDIuMTQgMS4xNzMgMi41ODEgMi40MzcuMzg1IDEuMTA4LjI3NiAyLjI2Ny0uMjk2IDMuMTUzLS4wOTcuMTUtLjE5My4yNy0uMzMzLjQxOS0uMzAxLjMyMi0uMzAxLjcyMi0uMDAxIDEuMDUzLjQ5My41MzkuODAxIDEuODY2LjcwOCAzLjAzNi0uMDYyLjc3Mi0uMjYgMS40NjMtLjUzMyAxLjg1NGEyLjA5NiAyLjA5NiAwIDAgMS0uMjI0LjI1OC45MTYuOTE2IDAgMCAwLS4xOTQuMjVjLS4wNTQuMTA5LS4wNTcuMTI4LS4wNTcuMjkzdi4xNzhsLjE0OC4yOWMuMjQ4LjQ3Ni4zOC44MjMuNDk4IDEuMjk1LjI1MyAxLjAwOC4yMzEgMi4wMS0uMDU5IDIuNTgxYS44NDUuODQ1IDAgMCAwLS4wNDQuMDk4YzAgLjAwNi4zMjkuMDA5LjczMi4wMDloLjczbC4wMi0uMDc0LjAzNi0uMTM0Yy4wMTktLjA3Ni4wNTctLjMuMDg4LS41MTYuMDI5LS4yMTcuMDI5LTEuMDE2IDAtMS4yNTgtLjExLS44NzUtLjI5NS0xLjU3LS41OTctMi4yMjYtLjAzMi0uMDc0LS4wNTMtLjEzOC0uMDQ2LS4xNDEuMDA4LS4wMDUuMDU3LS4wNzQuMTA4LS4xNTIuMzc2LS41NjkuNjA3LTEuMjg0LjcyNC0yLjIyOC4wMzEtLjI2LjAzMS0xLjM3OCAwLTEuNjI4LS4wODMtLjY0NS0uMTgyLTEuMDgyLS4zNDgtMS41MjVhNi4wODMgNi4wODMgMCAwIDAtLjMyOS0uN2wtLjAzOC0uMDY0LjEzMS0uMTk0Yy40MDItLjYwNC42MzYtMS4yNjIuNzI3LTIuMDRhNi42MjUgNi42MjUgMCAwIDAtLjAyNC0xLjM1OCA1LjUxMiA1LjUxMiAwIDAgMC0uOTM5LTIuMzM5IDUuMzI1IDUuMzI1IDAgMCAwLS45NS0xLjAyIDguMDk3IDguMDk3IDAgMCAxLS4xODYtLjE1Mi42OTIuNjkyIDAgMCAxIC4wMjMtLjIwOGMuMjA4LTEuMDg3LjIwMS0yLjQ0My0uMDE3LTMuNTAzLS4xOS0uOTI0LS41MzUtMS42NTgtLjk4LTIuMDgyLS4zNTQtLjMzOC0uNzE2LS40ODItMS4xNS0uNDU1LS45OTYuMDU5LTEuOCAxLjIwNS0yLjExNiAzLjAxYTYuODA1IDYuODA1IDAgMCAwLS4wOTcuNzI2YzAgLjAzNi0uMDA3LjA2Ni0uMDE1LjA2NmEuOTYuOTYgMCAwIDEtLjE0OS0uMDc4QTQuODU3IDQuODU3IDAgMCAwIDEyIDMuMDNjLS44MzIgMC0xLjY4Ny4yNDMtMi40NTYuNjk4YS45NTguOTU4IDAgMCAxLS4xNDguMDc4Yy0uMDA4IDAtLjAxNS0uMDMtLjAxNS0uMDY2YTYuNzEgNi43MSAwIDAgMC0uMDk3LS43MjVDOC45OTcgMS4zOTIgOC4zMzcuMzE5IDcuNDYuMDQ4YTIuMDk2IDIuMDk2IDAgMCAwLS41ODUtLjA0MVptLjI5MyAxLjQwMmMuMjQ4LjE5Ny41MjMuNzU5LjY4MiAxLjM4OC4wMy4xMTMuMDYuMjQ0LjA2OS4yOTIuMDA3LjA0Ny4wMjYuMTUyLjA0MS4yMzMuMDY3LjM2NS4wOTguNzYuMTAyIDEuMjRsLjAwMi40NzUtLjEyLjE3NS0uMTE4LjE3OGgtLjI3OGMtLjMyNCAwLS42NDYuMDQxLS45NTQuMTI0bC0uMjM4LjA2Yy0uMDMzLjAwNy0uMDM4LS4wMDMtLjA1Ny0uMTQ0YTguNDM4IDguNDM4IDAgMCAxIC4wMTYtMi4zMjNjLjEyNC0uNzg4LjQxMy0xLjUwMS42OTYtMS43MTEuMDY3LS4wNS4wNzktLjA0OS4xNTcuMDEzem05LjgyNS0uMDEyYy4xNy4xMjYuMzU4LjQ2LjQ5OC44ODguMjguODU0LjM2IDIuMDI4LjIxMiAzLjE0NS0uMDE5LjE0LS4wMjQuMTUxLS4wNTcuMTQ0bC0uMjM4LS4wNmEzLjY5MyAzLjY5MyAwIDAgMC0uOTU0LS4xMjRoLS4yNzhsLS4xMTktLjE3OC0uMTE5LS4xNzUuMDAyLS40NzRjLjAwNC0uNjY5LjA2Ni0xLjE5LjIxNC0xLjc3Mi4xNTctLjYyMy40MzQtMS4xODUuNjgtMS4zODIuMDc4LS4wNjIuMDktLjA2My4xNTktLjAxMnoiLz48L3N2Zz4=" alt="Ollama"></span>
+                <span class="model-tag" data-i18n="tag_airgap">100% Air-Gapped</span>
+              </div>
+              <div>
+                <div class="model-name">Ollama Local</div>
+                <div class="model-sub">127.0.0.1:11434 / Zero Egress</div>
+              </div>
+            </button>
+
+            <button type="button" class="model-card" id="mod-btn-openai" onclick="selectModel('openai')">
+              <div class="model-card-top">
+                <span class="logo-tile"><img data-logo="openai" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjExIiBoZWlnaHQ9IjYxMSIgdmlld0JveD0iMCAwIDYxMSA2MTEiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjUyLjc5NCAxMDguODAyQzI4OS4xOTEgOTkuMDQ4NCAzMjYuMjY1IDExMC4zMDUgMzUxLjE0OCAxMzUuMTM1QzM4NS4xMTMgMTI2LjA3MiA0MjIuODUgMTM0Ljg2MiA0NDkuNDkyIDE2MS41MDVDNDc2LjEzNiAxODguMTQ5IDQ4NC45MjUgMjI1Ljg4OCA0NzUuODYyIDI1OS44NVYyNTkuODU0QzUwMC42OTYgMjg0LjczNSA1MTEuOTUgMzIxLjgxIDUwMi4xOTggMzU4LjIwN0M0OTIuNDQ3IDM5NC42MDIgNDY0LjE2MSA0MjEuMDg0IDQzMC4yMTUgNDMwLjIxN0M0MjEuMDgzIDQ2NC4xNjIgMzk0LjYwMyA0OTIuNDQ4IDM1OC4yMDYgNTAyLjE5OUMzMjEuODEyIDUxMS45NTEgMjg0LjczNCA1MDAuNjkzIDI1OS44NTIgNDc1Ljg2NEMyMjUuODg3IDQ4NC45MjcgMTg4LjE1IDQ3Ni4xMzcgMTYxLjUwNyA0NDkuNDk1QzEzNC44NjQgNDIyLjg1MSAxMjYuMDczIDM4NS4xMTEgMTM1LjEzNiAzNTEuMTQ5QzExMC4zMDQgMzI2LjI2NiA5OS4wNDk2IDI4OS4xOTIgMTA4LjgwMSAyNTIuNzk1QzExOC41NTIgMjE2LjQgMTQ2Ljg0IDE4OS45MTggMTgwLjc4NCAxODAuNzg1QzE4OS45MTcgMTQ2Ljg0MSAyMTYuMzk2IDExOC41NTMgMjUyLjc5NCAxMDguODAyWk0zNzQuMjkyIDQwNy4xNDVDMzc0LjI5MiA0MTEuMjcxIDM3Mi4wOTIgNDE1LjA4NiAzNjguNTE3IDQxNy4xNDhMMjgzLjcyMyA0NjYuMTAyQzMwMi40ODcgNDgwLjU4NSAzMjcuNTU1IDQ4Ni40NTkgMzUyLjIxNyA0NzkuODUyQzM4Ni45OTcgNDcwLjUzMiA0MTAuMDY4IDQzOS4zMTIgNDEwLjU1NSA0MDUuMDA2VjMxNy43MTdDNDEwLjU1NSAzMTUuMDggNDA5LjEyNSAzMTIuNjIxIDQwNi44NDMgMzExLjMwM0wzNzQuMjkyIDI5Mi41MDlWNDA3LjE0NVpNMjUxLjg2OCA0MTUuODk3QzI0OC4yOTYgNDE3Ljk1OSAyNDMuODkzIDQxNy45NTkgMjQwLjMxNyA0MTUuODk3TDE1NS41MjYgMzY2Ljk0MkMxNTIuMzY2IDM5MC40MzYgMTU5LjgxMSA0MTUuMDggMTc3Ljg2NiA0MzMuMTM2SDE3Ny44NjNDMjAzLjMyNSA0NTguNTk0IDI0MS44OTYgNDYyLjk2MiAyNzEuODUgNDQ2LjIzMkwzNDcuNDQ5IDQwMi41ODZDMzQ5LjczNSA0MDEuMjY4IDM1MS4xNDggMzk4LjggMzUxLjE0OCAzOTYuMTYzVjM1OC41NzlMMjUxLjg2OCA0MTUuODk3Wk0zNjguNjAyIDIyMC42MjhDMzY2LjMxOSAyMTkuMzA5IDM2My40NzQgMjE5LjMxOCAzNjEuMTkxIDIyMC42MzdMMzI4LjY0MSAyMzkuNDMxTDQyNy45MjEgMjk2Ljc0OUM0MzEuNDk2IDI5OC44MTEgNDMzLjY5NyAzMDIuNjI3IDQzMy42OTcgMzA2Ljc1MlY0MDQuNjYxQzQ1NS42MjIgMzk1LjY1NCA0NzMuMjQ0IDM3Ni44ODEgNDc5Ljg1MSAzNTIuMjE4QzQ4OS4xNjkgMzE3LjQ0MiA0NzMuNjY4IDI4MS44NSA0NDQuMjAxIDI2NC4yNzRMMzY4LjYwMiAyMjAuNjI4Wk0xNzcuMzAzIDIwNi4zNEMxNTUuMzc3IDIxNS4zNDggMTM3Ljc1NiAyMzQuMTIyIDEzMS4xNDggMjU4Ljc4M0MxMjEuODMyIDI5My41NjEgMTM3LjMzMSAzMjkuMTUzIDE2Ni43OTkgMzQ2LjcyN0wyNDIuMzk4IDM5MC4zNzNDMjQ0LjY4IDM5MS42OTIgMjQ3LjUyNSAzOTEuNjg0IDI0OS44MDcgMzkwLjM2NkwyODIuMzU3IDM3MS41NzJMMTgzLjA3OCAzMTQuMjUzQzE3OS41MDQgMzEyLjE4OSAxNzcuMzAzIDMwOC4zNzUgMTc3LjMwMyAzMDQuMjUxVjIwNi4zNFpNMjU5Ljg0OSAyNzkuMTQ1VjMzMS44NThMMzA1LjUgMzU4LjIxM0wzNTEuMTUgMzMxLjg1OFYyNzkuMTQ1TDMwNS41IDI1Mi43ODlMMjU5Ljg0OSAyNzkuMTQ1Wk0zMjcuMjc2IDE0NC45QzMwOC41MTIgMTMwLjQxOCAyODMuNDQ1IDEyNC41NDMgMjU4Ljc4MiAxMzEuMTVDMjI0LjAwMiAxNDAuNDcxIDIwMC45MzEgMTcxLjY5MSAyMDAuNDQ1IDIwNS45OTVWMjkzLjI4NkMyMDAuNDQ1IDI5NS45MjMgMjAxLjg3NSAyOTguMzgxIDIwNC4xNTggMjk5LjdMMjM2LjcwNyAzMTguNDkzVjIwMy44NTZDMjM2LjcwNyAxOTkuNzMxIDIzOC45MDkgMTk1LjkxNiAyNDIuNDgzIDE5My44NTNMMzI3LjI3NiAxNDQuOVpNNDMzLjEzNyAxNzcuODY3QzQwNy42NzUgMTUyLjQwNyAzNjkuMTAzIDE0OC4wMzggMzM5LjE0OSAxNjQuNzY5TDI2My41NSAyMDguNDE1QzI2MS4yNjUgMjA5LjczNCAyNTkuODUyIDIxMi4yMDIgMjU5Ljg1MiAyMTQuODM4VjI1Mi40MjNMMzU5LjEzMiAxOTUuMTA1QzM2Mi43MDMgMTkzLjA0MSAzNjcuMTA4IDE5My4wNDEgMzcwLjY4MiAxOTUuMTA1TDQ1NS40NzMgMjQ0LjA2QzQ1OC42MzUgMjIwLjU2NyA0NTEuMTg5IDE5NS45MjIgNDMzLjEzNSAxNzcuODY3SDQzMy4xMzdaIiBmaWxsPSJibGFjayIvPgo8L3N2Zz4K" alt="OpenAI"></span>
+                <span class="model-tag">BYOK Cloud</span>
+              </div>
+              <div>
+                <div class="model-name">OpenAI (gpt-4.1)</div>
+                <div class="model-sub" data-i18n="mod_openai_sub">USPTO &amp; EPO specification precision</div>
+              </div>
+            </button>
+
+            <button type="button" class="model-card" id="mod-btn-anthropic" onclick="selectModel('anthropic')">
+              <div class="model-card-top">
+                <span class="logo-tile"><img data-logo="anthropic" src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMTkxOTE5IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QW50aHJvcGljPC90aXRsZT48cGF0aCBkPSJNMTcuMzA0MSAzLjU0MWgtMy42NzE4bDYuNjk2IDE2LjkxOEgyNFptLTEwLjYwODIgMEwwIDIwLjQ1OWgzLjc0NDJsMS4zNjkzLTMuNTUyN2g3LjAwNTJsMS4zNjkzIDMuNTUyOGgzLjc0NDJMMTAuNTM2MyAzLjU0MDlabS0uMzcxMiAxMC4yMjMyIDIuMjkxNC01Ljk0NTYgMi4yOTE0IDUuOTQ1NloiLz48L3N2Zz4=" alt="Anthropic"></span>
+                <span class="model-tag">BYOK Cloud</span>
+              </div>
+              <div>
+                <div class="model-name">Anthropic (claude-sonnet-4)</div>
+                <div class="model-sub" data-i18n="mod_anth_sub">Long-context repository synthesis</div>
+              </div>
+            </button>
+
+            <button type="button" class="model-card" id="mod-btn-deepseek" onclick="selectModel('deepseek')">
+              <div class="model-card-top">
+                <span class="logo-tile"><img data-logo="deepseek" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSIjNEQ2QkZFIiBkPSJNMjMuNzQ4IDQuNDgyYy0uMjU0LS4xMjQtLjM2NC4xMTMtLjUxMi4yMzQtLjA1MS4wMzktLjA5NC4wOS0uMTM3LjEzNi0uMzcyLjM5Ny0uODA2LjY1Ny0xLjM3My42MjYtLjgyOS0uMDQ2LTEuNTM3LjIxNC0yLjE2My44NDgtLjEzMy0uNzgyLS41NzUtMS4yNDgtMS4yNDctMS41NDgtLjM1Mi0uMTU2LS43MDgtLjMxMS0uOTU1LS42NS0uMTcyLS4yNDEtLjIxOS0uNTEtLjMwNS0uNzc0LS4wNTUtLjE2LS4xMS0uMzIzLS4yOTMtLjM1LS4yLS4wMzEtLjI3OC4xMzYtLjM1Ni4yNzYtLjMxMy41NzItLjQzNCAxLjIwMi0uNDIyIDEuODQuMDI3IDEuNDM2LjYzMyAyLjU4IDEuODM4IDMuMzkzLjEzNy4wOTMuMTcyLjE4Ny4xMjkuMzIzLS4wODIuMjgtLjE4LjU1Mi0uMjY2LjgzMy0uMDU1LjE3OS0uMTM3LjIxNy0uMzI5LjE0YTUuNTI2IDUuNTI2IDAgMCAxLTEuNzM2LTEuMThjLS44NTctLjgyOC0xLjYzMS0xLjc0Mi0yLjU5Ny0yLjQ1OGExMS4zNjUgMTEuMzY1IDAgMCAwLS42ODktLjQ3MWMtLjk4NS0uOTU3LjEzLTEuNzQzLjM4OC0xLjgzNi4yNy0uMDk4LjA5My0uNDMyLS43NzktLjQyOC0uODcyLjAwNC0xLjY3LjI5NS0yLjY4Ny42ODRhMy4wNTUgMy4wNTUgMCAwIDEtLjQ2NS4xMzcgOS41OTcgOS41OTcgMCAwIDAtMi44ODMtLjEwMmMtMS44ODUuMjEtMy4zOSAxLjEwMi00LjQ5NyAyLjYyM0MuMDgyIDguNjA2LS4yMzEgMTAuNjg0LjE1MiAxMi44NWMuNDAzIDIuMjg0IDEuNTY5IDQuMTc1IDMuMzYgNS42NTMgMS44NTggMS41MzMgMy45OTcgMi4yODQgNi40MzggMi4xNCAxLjQ4Mi0uMDg1IDMuMTMzLS4yODQgNC45OTQtMS44Ni40Ny4yMzQuOTYyLjMyNyAxLjc4LjM5Ny42My4wNTkgMS4yMzYtLjAzIDEuNzA1LS4xMjguNzM1LS4xNTYuNjg0LS44MzcuNDE5LS45NjEtMi4xNTUtMS4wMDQtMS42ODItLjU5NS0yLjExMy0uOTI2IDEuMDk2LTEuMjk2IDIuNzQ2LTIuNjQyIDMuMzkyLTcuMDAzLjA1LS4zNDcuMDA3LS41NjUgMC0uODQ1LS4wMDQtLjE3LjAzNS0uMjM3LjIzLS4yNTZhNC4xNzMgNC4xNzMgMCAwIDAgMS41NDUtLjQ3NWMxLjM5Ni0uNzYzIDEuOTYtMi4wMTUgMi4wOTMtMy41MTcuMDItLjIzLS4wMDQtLjQ2Ny0uMjQ3LS41ODh6TTExLjU4MSAxOGMtMi4wODktMS42NDItMy4xMDItMi4xODMtMy41Mi0yLjE2LS4zOTIuMDI0LS4zMjEuNDcxLS4yMzUuNzYzLjA5LjI4OC4yMDcuNDg2LjM3MS43MzkuMTE0LjE2Ny4xOTIuNDE2LS4xMTMuNjAzLS42NzMuNDE2LTEuODQyLS4xNC0xLjg5Ny0uMTY3LTEuMzYxLS44MDItMi41LTEuODYtMy4zMDEtMy4zMDctLjc3NC0xLjM5My0xLjIyNC0yLjg4Ny0xLjI5OC00LjQ4Mi0uMDItLjM4Ni4wOTMtLjUyMi40NzctLjU5MmE0LjY5NiA0LjY5NiAwIDAgMSAxLjUyOS0uMDM5YzIuMTMyLjMxMiAzLjk0NiAxLjI2NSA1LjQ2OCAyLjc3NC44NjguODYgMS41MjUgMS44ODcgMi4yMDIgMi44OTEuNzIgMS4wNjYgMS40OTQgMi4wODIgMi40OCAyLjkxNC4zNDguMjkyLjYyNS41MTQuODkxLjY3Ny0uODAyLjA5LTIuMTQuMTEtMy4wNTQtLjYxNHptMS02LjQ0YS4zMDYuMzA2IDAgMCAxIC40MTUtLjI4Ny4zMDIuMzAyIDAgMCAxIC4yLjI4OC4zMDYuMzA2IDAgMCAxLS4zMS4zMDcuMzAzLjMwMyAwIDAgMS0uMzA0LS4zMDh6bTMuMTEgMS41OTZjLS4yLjA4MS0uMzk5LjE1MS0uNTkuMTZhMS4yNDUgMS4yNDUgMCAwIDEtLjc5OC0uMjU0Yy0uMjc0LS4yMy0uNDctLjM1OC0uNTUyLS43NThhMS43MyAxLjczIDAgMCAxIC4wMTYtLjU4OGMuMDctLjMyNy0uMDA4LS41MzctLjIzOS0uNzI3LS4xODctLjE1Ni0uNDI2LS4xOTktLjY4OC0uMTk5YS41NTkuNTU5IDAgMCAxLS4yNTQtLjA3OC4yNTMuMjUzIDAgMCAxLS4xMTQtLjM1OGMuMDI4LS4wNTQuMTYtLjE4Ni4xOTItLjIxLjM1Ni0uMjAyLjc2Ny0uMTM2IDEuMTQ2LjAxNi4zNTIuMTQ0LjYxOC40MDggMS4wMDEuNzgyLjM5MS40NTEuNDYyLjU3Ni42ODUuOTE0LjE3Ni4yNjUuMzM2LjUzNy40NDUuODQ4LjA2Ny4xOTUtLjAxOS4zNTQtLjI1LjQ1MnoiLz48L3N2Zz4=" alt="DeepSeek"></span>
+                <span class="model-tag" data-i18n="tag_cn_global">Bilingual Reasoning</span>
+              </div>
+              <div>
+                <div class="model-name">DeepSeek / GLM / Qwen / Kimi</div>
+                <div class="model-sub" data-i18n="mod_ds_sub">CNIPA &amp; OpenRouter presets built in</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="route-inspector">
+            <div class="runtime-strip">
+              <span class="runtime-chip"><img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMjRDOEQ4IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+VGF1cmk8L3RpdGxlPjxwYXRoIGQ9Ik0xMy45MTIgMGE4LjcyIDguNzIgMCAwIDAtOC4zMDggNi4xMzljMS4wNS0uNTE1IDIuMTgtLjg0NSAzLjM0Mi0uOTc2IDIuNDE1LTMuMzYzIDcuNC0zLjQxMiA5Ljg4LS4wOTcgMi40OCAzLjMxNSAxLjAyNSA4LjA4NC0yLjg4MyA5LjQ1YTYuMTMxIDYuMTMxIDAgMCAxLS4zIDIuNzYyIDguNzIgOC43MiAwIDAgMCAzLjAxLTEuMjI1QTguNzIgOC43MiAwIDAgMCAxMy45MTMgMHptLjA4MiA2LjQ1MWEyLjI4NCAyLjI4NCAwIDEgMC0uMTUgNC41NjYgMi4yODQgMi4yODQgMCAwIDAgLjE1LTQuNTY2em0tNS42MjkuMjdhOC43MiA4LjcyIDAgMCAwLTMuMDMxIDEuMjM1IDguNzIgOC43MiAwIDEgMCAxMy4wNiA5LjkxMzEgMTAuMTczIDEwLjE3NCAwIDAgMS0zLjM0My45NjUgNi4xMjUgNi4xMjUgMCAxIDEtNy4wMjgtOS4zNDMgNi4xMTQgNi4xMTUgMCAwIDEgLjM0Mi0yLjc3MnptMS43MTMgNi4yN2EyLjI4NCAyLjI4NCAwIDAgMC0yLjI4NCAyLjI4MyAyLjI4NCAyLjI4NCAwIDAgMCAyLjI4NCAyLjI4NCAyLjI4NCAyLjI4NCAwIDAgMCAyLjI4NC0yLjI4NCAyLjI4NCAyLjI4NCAwIDAgMC0yLjI4NC0yLjI4NHoiLz48L3N2Zz4=" alt="Tauri"><span>Tauri 2</span></span>
+              <span class="runtime-chip"><img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDAwMDAwIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+UnVzdDwvdGl0bGU+PHBhdGggZD0iTTIzLjgzNDYgMTEuNzAzM2wtMS4wMDczLS42MjM2YTEzLjcyNjggMTMuNzI2OCAwIDAwLS4wMjgzLS4yOTM2bC44NjU2LS44MDY5YS4zNDgzLjM0ODMgMCAwMC0uMTE1NC0uNTc4bC0xLjEwNjYtLjQxNGE4LjQ5NTggOC40OTU4IDAgMDAtLjA4Ny0uMjg1NmwuNjkwNC0uOTU4N2EuMzQ2Mi4zNDYyIDAgMDAtLjIyNTctLjU0NDZsLTEuMTY2My0uMTg5NGE5LjM1NzQgOS4zNTc0IDAgMDAtLjE0MDctLjI2MjJsLjQ5LTEuMDc2MWEuMzQzNy4zNDM3IDAgMDAtLjAyNzQtLjMzNjEuMzQ4Ni4zNDg2IDAgMDAtLjMwMDYtLjE1NGwtMS4xODQ1LjA0MTZhNi43NDQ0IDYuNzQ0NCAwIDAwLS4xODczLS4yMjY4bC4yNzIzLTEuMTUzYS4zNDcyLjM0NzIgMCAwMC0uNDE3LS40MTcybC0xLjE1MzIuMjcyNGExNC4wMTgzIDE0LjAxODMgMCAwMC0uMjI3OC0uMTg3M2wuMDQxNS0xLjE4NDVhLjM0NDIuMzQ0MiAwIDAwLS40OS0uMzI4bC0xLjA3Ni40OTFjLS4wODcyLS4wNDc2LS4xNzQyLS4wOTUyLS4yNjIzLS4xNDA3bC0uMTkwMy0xLjE2NzNBLjM0ODMuMzQ4MyAwIDAwMTYuMjU2Ljk1NWwtLjk1OTcuNjkwNWE4LjQ4NjcgOC40ODY3IDAgMDAtLjI4NTUtLjA4NmwtLjQxNC0xLjEwNjZhLjM0ODMuMzQ4MyAwIDAwLS41NzgxLS4xMTU0bC0uODA2OS44NjY2YTkuMjkzNiA5LjI5MzYgMCAwMC0uMjkzNi0uMDI4NEwxMi4yOTQ2LjE2ODNhLjM0NjIuMzQ2MiAwIDAwLS41ODkyIDBsLS42MjM2IDEuMDA3M2ExMy43MzgzIDEzLjczODMgMCAwMC0uMjkzNi4wMjg0TDkuOTgwMy4zMzc0YS4zNDYyLjM0NjIgMCAwMC0uNTc4LjExNTRsLS40MTQxIDEuMTA2NWMtLjA5NjIuMDI3NC0uMTkwMy4wNTY3LS4yODU1LjA4Nkw3Ljc0NC45NTVhLjM0ODMuMzQ4MyAwIDAwLS41NDQ3LjIyNThMNy4wMDkgMi4zNDhhOS4zNTc0IDkuMzU3NCAwIDAwLS4yNjIyLjE0MDdsLTEuMDc2Mi0uNDkxYS4zNDYyLjM0NjIgMCAwMC0uNDkuMzI4bC4wNDE2IDEuMTg0NWE3Ljk4MjYgNy45ODI2IDAgMDAtLjIyNzguMTg3M0wzLjg0MTMgMy40MjVhLjM0NzIuMzQ3MiAwIDAwLS40MTcxLjQxNzFsLjI3MTMgMS4xNTMxYy0uMDYyOC4wNzUtLjEyNTUuMTUwOS0uMTg2My4yMjY4bC0xLjE4NDUtLjA0MTVhLjM0NjIuMzQ2MiAwIDAwLS4zMjguNDlsLjQ5MSAxLjA3NjFhOS4xNjcgOS4xNjcgMCAwMC0uMTQwNy4yNjIybC0xLjE2NjIuMTg5NGEuMzQ4My4zNDgzIDAgMDAtLjIyNTguNTQ0NmwuNjkwNC45NTg3YTEzLjMwMyAxMy4zMDMgMCAwMC0uMDg3LjI4NTVsLTEuMTA2NS40MTRhLjM0ODMuMzQ4MyAwIDAwLS4xMTU1LjU3ODFsLjg2NTYuODA3YTkuMjkzNiA5LjI5MzYgMCAwMC0uMDI4My4yOTM1bC0xLjAwNzMuNjIzNmEuMzQ0Mi4zNDQyIDAgMDAwIC41ODkybDEuMDA3My42MjM2Yy4wMDguMDk4Mi4wMTgyLjE5NjQuMDI4My4yOTM2bC0uODY1Ni44MDc5YS4zNDYyLjM0NjIgMCAwMC4xMTU1LjU3OGwxLjEwNjUuNDE0MWMuMDI3My4wOTYyLjA1NjcuMTkxNC4wODcuMjg1NWwtLjY5MDQuOTU4N2EuMzQ1Mi4zNDUyIDAgMDAuMjI2OC41NDQ3bDEuMTY2Mi4xODkzYy4wNDU2LjA4OC4wOTIyLjE3NTEuMTQwOC4yNjIybC0uNDkxIDEuMDc2MmEuMzQ2Mi4zNDYyIDAgMDAuMzI4LjQ5bDEuMTgzNC0uMDQxNWMuMDYxOC4wNzY5LjEyMzUuMTUyOC4xODczLjIyNzdsLS4yNzEzIDEuMTU0MWEuMzQ2Mi4zNDYyIDAgMDAuNDE3MS40MTYxbDEuMTUzLS4yNzEzYy4wNzUuMDYzOC4xNTEuMTI1NS4yMjc5LjE4NjNsLS4wNDE1IDEuMTg0NWEuMzQ0Mi4zNDQyIDAgMDAuNDkuMzI3bDEuMDc2MS0uNDljLjA4Ny4wNDg2LjE3NDEuMDk1MS4yNjIyLjE0MDdsLjE5MDMgMS4xNjYyYS4zNDgzLjM0ODMgMCAwMC41NDQ3LjIyNjhsLjk1ODctLjY5MDRhOS4yOTkgOS4yOTkgMCAwMC4yODU1LjA4N2wuNDE0IDEuMTA2NmEuMzQ1Mi4zNDUyIDAgMDAuNTc4MS4xMTU0bC44MDc5LS44NjU2Yy4wOTcyLjAxMTEuMTk1NC4wMjAzLjI5MzYuMDI5NGwuNjIzNiAxLjAwNzNhLjM0NzIuMzQ3MiAwIDAwLjU4OTIgMGwuNjIzNi0xLjAwNzNjLjA5ODItLjAwOTEuMTk2NC0uMDE4My4yOTM2LS4wMjk0bC44MDY5Ljg2NTZhLjM0ODMuMzQ4MyAwIDAwLjU3OC0uMTE1NGwuNDE0MS0xLjEwNjZhOC40NjI2IDguNDYyNiAwIDAwLjI4NTUtLjA4N2wuOTU4Ny42OTA0YS4zNDUyLjM0NTIgMCAwMC41NDQ3LS4yMjY4bC4xOTAzLTEuMTY2MmMuMDg4LS4wNDU2LjE3NTEtLjA5MzEuMjYyMi0uMTQwN2wxLjA3NjIuNDlhLjM0NzIuMzQ3MiAwIDAwLjQ5LS4zMjdsLS4wNDE1LTEuMTg0NWE2LjcyNjcgNi43MjY3IDAgMDAuMjI2Ny0uMTg2M2wxLjE1MzEuMjcxM2EuMzQ3Mi4zNDcyIDAgMDAuNDE3MS0uNDE2bC0uMjcxMy0xLjE1NDJjLjA2MjgtLjA3NDkuMTI1NS0uMTUwOC4xODYzLS4yMjc4bDEuMTg0NS4wNDE1YS4zNDQyLjM0NDIgMCAwMC4zMjgtLjQ5bC0uNDktMS4wNzZjLjA0NzUtLjA4NzIuMDk1MS0uMTc0Mi4xNDA3LS4yNjIzbDEuMTY2Mi0uMTg5M2EuMzQ4My4zNDgzIDAgMDAuMjI1OC0uNTQ0N2wtLjY5MDQtLjk1ODcuMDg3LS4yODU1IDEuMTA2Ni0uNDE0YS4zNDYyLjM0NjIgMCAwMC4xMTU0LS41NzgxbC0uODY1Ni0uODA3OWMuMDEwMS0uMDk3Mi4wMjAyLS4xOTU0LjAyODMtLjI5MzZsMS4wMDczLS42MjM2YS4zNDQyLjM0NDIgMCAwMDAtLjU4OTJ6bS02Ljc0MTMgOC4zNTUxYS43MTM4LjcxMzggMCAwMS4yOTg2LTEuMzk2LjcxNC43MTQgMCAxMS0uMjk5NyAxLjM5NnptLS4zNDIyLTIuMzE0MmEuNjQ5LjY0OSAwIDAwLS43NzE1LjVsLS4zNTczIDEuNjY4NWMtMS4xMDM1LjUwMS0yLjMyODUuNzc5NS0zLjYxOTMuNzc5NWE4LjczNjggOC43MzY4IDAgMDEtMy42OTUxLS44MTRsLS4zNTc0LTEuNjY4NGEuNjQ4LjY0OCAwIDAwLS43NzE0LS40OTlsLTEuNDczLjMxNThhOC43MjE2IDguNzIxNiAwIDAxLS43NjEzLS44OThoNy4xNjc2Yy4wODEgMCAuMTM1Ni0uMDE0MS4xMzU2LS4wODh2LTIuNTM2YzAtLjA3NC0uMDUzNi0uMDg4MS0uMTM1Ni0uMDg4MWgtMi4wOTY2di0xLjYwNzdoMi4yNjc3Yy4yMDY1IDAgMS4xMDY1LjA1ODcgMS4zOTQgMS4yMDg4LjA5MDEuMzUzMy4yODc1IDEuNTA0NC40MjMyIDEuODcyOS4xMzQ2LjQxMy42ODMzIDEuMjM4MSAxLjI2ODUgMS4yMzgxaDMuNTcxNmEuNzQ5Mi43NDkyIDAgMDAuMTI5Ni0uMDEzMSA4Ljc4NzQgOC43ODc0IDAgMDEtLjgxMTkuOTUyNnpNNi44MzY5IDIwLjAyNGEuNzE0LjcxNCAwIDExLS4yOTk3LTEuMzk2LjcxNC43MTQgMCAwMS4yOTk3IDEuMzk2ek00LjExNzcgOC45OTcyYS43MTM3LjcxMzcgMCAxMS0xLjMwNC41NzkxLjcxMzcuNzEzNyAwIDAxMS4zMDQtLjU3OXptLS44MzUyIDEuOTgxM2wxLjUzNDctLjY4MjRhLjY1LjY1IDAgMDAuMzMtLjg1ODVsLS4zMTU4LS43MTQ3aDEuMjQzMnY1LjYwMjVIMy41NjY5YTguNzc1MyA4Ljc3NTMgMCAwMS0uMjgzNC0zLjM0OHptNi43MzQzLS41NDM3VjguNzgzNmgyLjk2MDFjLjE1MyAwIDEuMDc5Mi4xNzcyIDEuMDc5Mi44Njk3IDAgLjU3NS0uNzEwNy43ODE1LTEuMjk0OC43ODE1em0xMC43NTc0IDEuNDg2MmMwIC4yMTg3LS4wMDguNDM2My0uMDI0My42NTFoLS45Yy0uMDkgMC0uMTI2NS4wNTg2LS4xMjY1LjE0Nzd2LjQxM2MwIC45NzMtLjU0ODcgMS4xODQ2LTEuMDI5NiAxLjIzODItLjQ1NzYuMDUxNy0uOTY0OC0uMTkxMy0xLjAyNzUtLjQ3MTctLjI3MDQtMS41MTg2LS43MTk4LTEuODQzNi0xLjQzMDUtMi40MDM0Ljg4MTctLjU1OTkgMS43OTktMS4zODYgMS43OTktMi40OTE1IDAtMS4xOTM2LS44MTktMS45NDU4LTEuMzc2OS0yLjMxNTMtLjc4MjUtLjUxNjMtMS42NDkxLS42MTk1LTEuODgzLS42MTk1SDUuNDY4MmE4Ljc2NTEgOC43NjUxIDAgMDE0LjkwNy0yLjc2OTlsMS4wOTc0IDEuMTUxYS42NDguNjQ4IDAgMDAuOTE4Mi4wMjEzbDEuMjI3LTEuMTc0M2E4Ljc3NTMgOC43NzUzIDAgMDE2LjAwNDQgNC4yNzYybC0uODQwMyAxLjg5ODJhLjY1Mi42NTIgMCAwMC4zMy44NTg1bDEuNjE3OC43MTg4Yy4wMjgzLjI4NzUuMDQyNS41NzcuMDQyNS44NzE3em0tOS4zMDA2LTkuNTk5M2EuNzEyOC43MTI4IDAgMTEuOTg0IDEuMDMxNi43MTM3LjcxMzcgMCAwMS0uOTg0LTEuMDMxNnptOC4zMzg5IDYuNzFhLjcxMDcuNzEwNyAwIDAxLjkzOTUtLjM2MjUuNzEzNy43MTM3IDAgMTEtLjk0MDUuMzYzNXoiLz48L3N2Zz4=" alt="Rust"><span>Rust Runtime</span></span>
+              <span class="runtime-chip"><img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjNDI4NUY0IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R29vZ2xlPC90aXRsZT48cGF0aCBkPSJNMTIuNDggMTAuOTJ2My4yOGg3Ljg0Yy0uMjQgMS44NC0uODUzIDMuMTg3LTEuNzg3IDQuMTMzLTEuMTQ3IDEuMTQ3LTIuOTMzIDIuNC02LjA1MyAyLjQtNC44MjcgMC04LjYtMy44OTMtOC42LTguNzJzMy43NzMtOC43MiA4LjYtOC43MmMyLjYgMCA0LjUwNyAxLjAyNyA1LjkwNyAyLjM0N2wyLjMwNy0yLjMwN0MxOC43NDcgMS40NCAxNi4xMzMgMCAxMi40OCAwIDUuODY3IDAgLjMwNyA1LjM4Ny4zMDcgMTJzNS41NiAxMiAxMi4xNzMgMTJjMy41NzMgMCA2LjI2Ny0xLjE3MyA4LjM3My0zLjM2IDIuMTYtMi4xNiAyLjg0LTUuMjEzIDIuODQtNy42NjcgMC0uNzYtLjA1My0xLjQ2Ny0uMTczLTIuMDUzSDEyLjQ4eiIvPjwvc3ZnPg==" alt="Google Patents"><span data-i18n="chip_gpat">Google Patents Channel</span></span>
+            </div>
+
+            <div>
+              <h3 class="jur-title" style="color: #F4F7F5; font-size: 1.35rem;" id="mod-inspect-title"></h3>
+              <p class="route-policy" id="mod-inspect-desc"></p>
+            </div>
+
+            <div class="route-diagram-wrap">
+              <svg id="route-svg" class="route-svg" viewBox="0 0 480 86" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Model data routing diagram">
+                <g id="route-desk">
+                  <rect x="8" y="18" width="132" height="50" rx="3" fill="#162420" stroke="#6E9487" stroke-width="1.5"/>
+                  <text x="74" y="48" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="15" font-weight="600" fill="#F4F7F5" id="rt-node-1">Local R&amp;D Vault</text>
+                  <path d="M140 43 H174" stroke="#89B4A5" stroke-width="2"/>
+                  <rect x="174" y="18" width="132" height="50" rx="3" fill="#162420" stroke="#6E9487" stroke-width="1.5"/>
+                  <text x="240" y="48" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="15" font-weight="600" fill="#F4F7F5" id="rt-node-2">Rust SHA-256</text>
+                  <path d="M306 43 H340" stroke="#89B4A5" stroke-width="2" stroke-dasharray="4 3" id="rt-egress-line"/>
+                  <rect x="340" y="18" width="132" height="50" rx="3" fill="#274038" stroke="#9ED1BE" stroke-width="1.8"/>
+                  <text x="406" y="48" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="15" font-weight="600" fill="#F4F7F5" id="rt-node-3">127.0.0.1</text>
+                </g>
+                <g id="route-mob" style="display:none">
+                  <rect x="6" y="6" width="248" height="38" rx="3" fill="#162420" stroke="#6E9487" stroke-width="1.5"/>
+                  <text x="130" y="30" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="14" font-weight="600" fill="#F4F7F5" id="rt-mnode-1">Local R&amp;D Vault</text>
+                  <path d="M130 44 V58" stroke="#89B4A5" stroke-width="2"/>
+                  <rect x="6" y="58" width="248" height="38" rx="3" fill="#162420" stroke="#6E9487" stroke-width="1.5"/>
+                  <text x="130" y="82" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="14" font-weight="600" fill="#F4F7F5" id="rt-mnode-2">Rust SHA-256</text>
+                  <path d="M130 96 V110" stroke="#89B4A5" stroke-width="2" stroke-dasharray="4 3" id="rt-megress-line"/>
+                  <rect x="6" y="110" width="248" height="38" rx="3" fill="#274038" stroke="#9ED1BE" stroke-width="1.8"/>
+                  <text x="130" y="134" text-anchor="middle" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="14" font-weight="600" fill="#F4F7F5" id="rt-mnode-3">127.0.0.1</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="route-endpoint-box mono" id="mod-inspect-code"></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    
-    <footer>
-      <div>© 2026 PatentGrow (patentgrow.meloza.app) · Local-First R&amp;D Invention Disclosure &amp; Prior-Art Desktop Client</div>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="./ai-patent-drafting-software-local-first.html">Local-First Patent AI</a>
-        <a href="./patsnap-orbit-prior-art-search-alternative.html">PatSnap Alternative</a>
-        <a href="./invention-disclosure-template-docx-generator.html">DOCX Disclosure Generator</a>
-        <a href="./patent-drawing-generator-drawio-svg.html">Draw.io Patent Figures</a>
-        <a href="./zhuanli-jiaodishu-ai-shengcheng.html">专利技术交底书AI</a>
-        <a href="https://stepcast.meloza.app">StepCast SOP</a>
-        <a href="./terms.html">Terms</a>
-        <a href="./privacy.html">Privacy</a>
-        <a href="./refund.html">Refunds</a>
+    <!-- Screen 5: Editorial Two-Column Specification Pricing + Clean Footer -->
+    <section id="pricing" class="editorial-section">
+      <div class="wrap">
+        <div class="pricing-toolbar">
+          <div>
+            <h2 class="sec-h2" data-i18n="pri_h2">Straightforward desktop licensing for engineers and IP teams.</h2>
+            <p class="sec-sub" style="margin-top: 10px;" data-i18n="pri_sub">Start immediately with the Free Edition, or unlock unlimited repositories and watermark-free counsel exports with PatentGrow Pro.</p>
+          </div>
+          <div class="billing-toggle" role="group" aria-label="Billing period">
+            <button type="button" class="bill-btn active" id="bill-monthly-btn" onclick="setBilling('monthly')" data-i18n="bill_monthly">Monthly</button>
+            <button type="button" class="bill-btn" id="bill-annual-btn" onclick="setBilling('annual')" data-i18n="bill_annual">Annual (Save 35%)</button>
+          </div>
+        </div>
+
+        <div class="pricing-ledger">
+          <div class="plan-col">
+            <div>
+              <h3 class="plan-name" data-i18n="free_title">Free Edition</h3>
+              <div class="plan-price-row">
+                <span class="plan-price">$0</span>
+                <span class="plan-period" data-i18n="free_period">Open-box desktop license</span>
+              </div>
+              <p class="pipe-desc" data-i18n="free_desc">Full local workflow for individual engineers validating their first invention disclosure.</p>
+              <ul class="plan-features">
+                <li data-i18n="free_f1">1 active local R&amp;D project + unlimited Interactive Demo Vault</li>
+                <li data-i18n="free_f2">Full access to Evidence Vault, Prior-Art Matrix, 7-Section Disclosure, and FIG. 1 Editor</li>
+                <li data-i18n="free_f3">Works with offline local Ollama and all BYOK cloud API keys</li>
+                <li data-i18n="free_f4">Exports include a subtle PatentGrow Free Edition footer note</li>
+              </ul>
+            </div>
+            <a id="free-download-btn" href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg" class="cta-outline" data-i18n="free_cta">Download Free Edition</a>
+          </div>
+
+          <div class="plan-col plan-col-pro">
+            <div>
+              <h3 class="plan-name">PatentGrow Pro</h3>
+              <div class="plan-price-row">
+                <span class="plan-price" id="pro-price-val">$19</span>
+                <span class="plan-period" id="pro-price-period">per month</span>
+              </div>
+              <p class="pipe-desc" id="pro-plan-desc"></p>
+              <ul class="plan-features">
+                <li data-i18n="pro_f1">Unlimited local R&amp;D projects and SHA-256 repository vaults</li>
+                <li data-i18n="pro_f2">Clean, watermark-free DOCX, SVG, Draw.io (.drawio), and CSV counsel deliverables</li>
+                <li data-i18n="pro_f3">Instant self-serve PGPRO1-... activation key via Creem checkout</li>
+                <li data-i18n="pro_f4">Annual license supports multi-device IP teams &amp; offline Ed25519 PG1. device keys</li>
+              </ul>
+            </div>
+            <a id="pro-checkout-btn" href="https://www.creem.io/product/prod_3PtNu6GlDdUBUUAtAKs8IT" target="_blank" rel="noopener" class="cta-primary" data-i18n="pro_cta_monthly">Activate PatentGrow Pro ($19/mo)</a>
+          </div>
+        </div>
+
+        <div class="brew-bar">
+          <code class="brew-cmd mono" id="brew-command-text">brew tap zhanghucheng/patentgrow https://github.com/zhanghucheng/patentgrow &amp;&amp; brew install --cask patentgrow</code>
+          <button type="button" class="copy-btn" id="copy-brew-btn" onclick="copyBrew()" data-i18n="copy_brew">Copy Homebrew Command</button>
+        </div>
       </div>
-    </footer>
-    
-  </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-note" data-i18n="footer_copy">PatentGrow v0.6.0 — Native Tauri 2 &amp; Rust Local R&amp;D Patent Engineering Workbench.</p>
+      <div class="footer-links">
+        <a href="https://github.com/zhanghucheng/patentgrow" target="_blank" rel="noopener" class="quiet-link">GitHub</a>
+        <a href="https://patentgrow.meloza.app/web-demo/" target="_blank" rel="noopener" class="quiet-link" data-i18n="dl_demo">Interactive Web Demo</a>
+        <a href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg" class="quiet-link">macOS ARM64</a>
+        <a href="https://github.com/zhanghucheng/patentgrow/releases/tag/v0.6.0" class="quiet-link" data-i18n="dl_win">Windows x64 downloads</a>
+        <a href="./activate.html" class="quiet-link" data-i18n="activate_link">License activation</a>
+        <a href="./terms.html" class="quiet-link" data-i18n="terms_link">Terms</a>
+        <a href="./privacy.html" class="quiet-link" data-i18n="privacy_link">Privacy</a>
+        <a href="./refund.html" class="quiet-link" data-i18n="refund_link">Refunds</a>
+        <a href="./ai-patent-drafting-software-local-first.html" class="quiet-link" data-i18n="guide_link">Patent drafting guide</a>
+        <a href="./invention-disclosure-template-docx-generator.html" class="quiet-link">DOCX</a>
+        <a href="./patent-drawing-generator-drawio-svg.html" class="quiet-link">Draw.io</a>
+        <a href="./ollama-airgapped-patent-copilot.html" class="quiet-link">Ollama</a>
+        <a href="./patsnap-orbit-prior-art-search-alternative.html" class="quiet-link">Prior art</a>
+        <a href="./zhuanli-jiaodishu-ai-shengcheng.html" class="quiet-link">专利交底书</a>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    var SHOTS = [
-      "./assets/inventions.png",
-      "./assets/disclosure.png",
-      "./assets/figures.png",
-      "./assets/projects.png"
-    ];
-    function switchShot(idx, btn) {
-      document.getElementById("showcase-img").src = SHOTS[idx];
-      document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
-      btn.classList.add("active");
-    }
-  </script>
-  
-<script>
-function applySiteLang(lang) {
-  document.documentElement.setAttribute('data-lang', lang);
-  try { localStorage.setItem('pg_site_lang', lang); } catch (e) {}
-  var btn = document.getElementById('lang-toggle');
-  if (btn) btn.textContent = lang === 'en' ? '切换中文' : 'Switch to EN';
-}
-function toggleSiteLang() {
-  var cur = document.documentElement.getAttribute('data-lang') || 'en';
-  applySiteLang(cur === 'en' ? 'zh' : 'en');
-}
-(function() {
-  var q = new URLSearchParams(location.search).get('lang');
-  var saved = '';
-  try { saved = localStorage.getItem('pg_site_lang') || ''; } catch (e) {}
-  var navZh = (navigator.language || '').toLowerCase().indexOf('zh') === 0;
-  var initial = (q === 'zh' || q === 'en') ? q : (saved === 'zh' || saved === 'en') ? saved : (navZh ? 'zh' : 'en');
-  applySiteLang(initial);
-})();
-</script>
+    const OS_ICONS = {
+      apple: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDAwMDAwIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QXBwbGU8L3RpdGxlPjxwYXRoIGQ9Ik0xMi4xNTIgNi44OTZjLS45NDggMC0yLjQxNS0xLjA3OC0zLjk2LTEuMDQtMi4wNC4wMjctMy45MSAxLjE4My00Ljk2MSAzLjAxNC0yLjExNyAzLjY3NS0uNTQ2IDkuMTAzIDEuNTE5IDEyLjA5IDEuMDEzIDEuNDU0IDIuMjA4IDMuMDkgMy43OTIgMy4wMzkgMS41Mi0uMDY1IDIuMDktLjk4NyAzLjkzNS0uOTg3IDEuODMxIDAgMi4zNS45ODcgMy45Ni45NDggMS42MzctLjAyNiAyLjY3Ni0xLjQ4IDMuNjc2LTIuOTQ4IDEuMTU2LTEuNjg4IDEuNjM2LTMuMzI1IDEuNjYyLTMuNDE1LS4wMzktLjAxMy0zLjE4Mi0xLjIyMS0zLjIyLTQuODU3LS4wMjYtMy4wNCAyLjQ4LTQuNDk0IDIuNTk3LTQuNTU5LTEuNDI5LTIuMDktMy42MjMtMi4zMjQtNC4zOS0yLjM3Ni0yLS4xNTYtMy42NzUgMS4wOS00LjYxIDEuMDl6TTE1LjUzIDMuODNjLjg0My0xLjAxMiAxLjQtMi40MjcgMS4yNDUtMy44My0xLjIwNy4wNTItMi42NjIuODA1LTMuNTMyIDEuODE4LS43OC44OTYtMS40NTQgMi4zMzgtMS4yNzMgMy43MTQgMS4zMzguMTA0IDIuNzE1LS42ODggMy41NTktMS43MDEiLz48L3N2Zz4=",
+      windows: "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODggODgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgaGVpZ2h0PSI4OCIgd2lkdGg9Ijg4Ij48cGF0aCBkPSJtMCAxMi40MDIgMzUuNjg3LTQuODYuMDE2IDM0LjQyMy0zNS42Ny4yMDN6bTM1LjY3IDMzLjUyOS4wMjggMzQuNDUzTC4wMjggNzUuNDguMDI2IDQ1Ljd6bTQuMzI2LTM5LjAyNUw4Ny4zMTQgMHY0MS41MjdsLTQ3LjMxOC4zNzZ6bTQ3LjMyOSAzOS4zNDktLjAxMSA0MS4zNC00Ny4zMTgtNi42NzgtLjA2Ni0zNC43Mzl6IiBmaWxsPSIjMDBhZGVmIi8+PC9zdmc+"
+    };
 
-  <script data-meloza-analytics="patentgrow">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='patentgrow',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+    const COPY = {
+      en: {
+        demo_note: "Interactive illustration — synthetic example data; not actual search or benchmark results.", nav_wb: "Workbench", nav_std: "Standards", nav_mod: "Models", nav_pri: "Pricing",
+        hero_kicker: "Local-First Patent Prosecution Workbench / Tauri 2 & Rust Native",
+        hero_h1: "Turn verified engineering repositories into counsel-ready patent disclosures.",
+        hero_lead: "PatentGrow indexes local codebases and lab reports in strict read-only mode with SHA-256 provenance. Mine candidate inventions, benchmark live prior art, and export clean USPTO, EPO, WIPO, or CNIPA 7-section disclosures without fabricating unbuilt parameters.",
+        dl_mac_primary: "Download for macOS (Apple Silicon)", dl_win_primary: "Windows x64 downloads",
+        dl_win: "Windows x64 downloads", dl_intel: "macOS Intel (.dmg)", dl_demo: "Interactive Web Demo",
+        wb_readonly: "Read-Only SHA-256 Vault", std_btn_intl: "USPTO / EPO (EN)", std_btn_cn: "CNIPA (ZH)",
+        tab_1: "1. R&D Evidence Vault", tab_2: "2. Prior-Art Matrix", tab_3: "3. 7-Section Disclosure", tab_4: "4. FIG. 1 Patent Schematic",
+        ev0_meta: "Lab Benchmark / SHA-256: 3a71d90b...e82c41", ev1_meta: "Rust Source / SHA-256: 9f84c2e1...4b18a0", ev2_meta: "1,200-Frame Telemetry / SHA-256: 7c09b54e...19fd03",
+        ev_verified_badge: "Original File Untouched (Read-Only)",
+        mx_col_feat: "Distinguishing Technical Feature",
+        mx_r1_f: "Hardware-latched FPGA monotonic epoch counter (102)", mx_r1_ours: "Grounded in Pipeline_Core_V3.rs (Lines 118-144)", mx_r1_us: "Software NTP host polling (+/- 2.4 ms drift)", mx_r1_ep: "External GPIO cable trigger only", mx_r1_cn: "OS kernel arrival timestamp",
+        mx_r2_f: "Lock-free dual-ring frame alignment queue (106)", mx_r2_ours: "Verified 0.14 ms p99 jitter across 1,200 frames", mx_r2_us: "Single mutex-locked frame buffer", mx_r2_ep: "Blocking FIFO queue", mx_r2_cn: "Not disclosed",
+        mx_r3_f: "Ambient thermal crystal drift LUT calibration", mx_r3_ours: "Marked [TBD] for inventor sign-off; pending verification", mx_r3_us: "Static factory offset", mx_r3_ep: "Not disclosed", mx_r3_cn: "Not disclosed",
+        audit_panel_title: "Separate Internal Trace (85_证据审计/)",
+        audit_panel_desc: "Kept strictly out of the counsel DOCX so prior-art patent numbers and internal repo paths never leak into Background Art.",
+        audit_item_1: "SHA-256 links to Pipeline_Core_V3.rs & CSV telemetry",
+        audit_item_2: "Prior-art IDs (US 2024/0182910 A1, CN115422575A) isolated for attorney reference",
+        audit_item_3: "2 open [TBD] hardware tolerances queued for inventor Q&A",
+        svg_caption: "FIG. 1 — Dual-Buffer Deterministic Frame Sync Architecture",
+        svg_101: "Unified Clock", svg_102: "FPGA Counter", svg_103: "103 Optical Latch", svg_104: "104 IMU Stream", svg_105: "Aligner", svg_106: "Dual Ring",
+        fig_export: "Exports native .drawio XML + monochrome .svg",
+        std_h2: "One local source of truth, cleanly bifurcated for patent counsel.",
+        std_sub: "Patent attorneys spend hours scrubbing LLM-hallucinated metrics and leaked prior-art citations out of engineering drafts. PatentGrow separates external prosecution deliverables from internal SHA-256 audit trails at export time.",
+        pipe_in_title: "Read-Only R&D Folder", pipe_in_desc: "Indexes .rs, .py, .ts, .cpp, .go, .md, .docx, .pdf, and .csv locally with SHA-256 fingerprints. Never mutates engineering files.",
+        pipe_out1_title: "Clean Counsel Disclosure (.docx)", pipe_out1_desc: "7-section USPTO/EPO/WIPO or CNIPA document with zero prior-art number leakage in Background Art and explicit [TBD] flags instead of guessed tolerances.",
+        pipe_out2_title: "Separate Internal Audit File (85_证据审计/*.md)", pipe_out2_desc: "Preserves exact SHA-256 file hashes, source code line anchors, prior-art comparison IDs, and inventor Q&A verification logs.",
+        jur_intl_title: "Global Filing Readiness (USPTO / EPO / WIPO)", jur_intl_desc: "Structured English prosecution format engineered for US provisional/non-provisional, European, and PCT international filings.",
+        jur_intl_1: "<strong>7-Section DOCX Structure:</strong> Title, Technical Field, Background Art, Summary, Detailed Embodiments, Brief Description of Drawings, Technical Effects.",
+        jur_intl_2: "<strong>Registry Handoff:</strong> One-click query handoff to Google Patents, USPTO Public Search, EPO Espacenet, and WIPO PATENTSCOPE.",
+        jur_intl_3: "<strong>Reference Numeral Discipline:</strong> Enforces consistent 101-106 callouts across Detailed Embodiments and monochrome SVG/Draw.io figures.",
+        jur_cn_title: "China Domestic Standard (CNIPA 7-Chapter <span style=\"white-space:nowrap\">技术交底书)</span>", jur_cn_desc: "Native Chinese patent agency format adhering to CNIPA examination guidelines and domestic typography conventions.",
+        jur_cn_1: "<strong>Songti / Heiti OOXML (.docx):</strong> Native 7-chapter 技术交底书 covering 发明名称、技术领域、背景技术、发明内容、附图说明、具体实施方式、有益效果.",
+        jur_cn_2: "<strong>Domestic Prior-Art Channels:</strong> Out-of-the-box 360 CN Patent Index, CNIPA Publication / PSS handoff, and optional Bocha / SerpApi keys.",
+        jur_cn_3: "<strong>Strict 【待补充】 Markers:</strong> Flags unmeasured experimental parameters clearly for domestic patent engineers prior to claim drafting.",
+        mod_h2: "Air-gapped local Ollama or direct BYOK cloud models.",
+        mod_sub: "Unpublished R&D repositories belong on your hardware. Run 100% offline inside air-gapped labs via local Ollama, or connect your enterprise API keys directly from the Tauri 2 + Rust client with zero intermediate proxy.",
+        tag_airgap: "100% Air-Gapped", tag_cn_global: "Bilingual Reasoning",
+        mod_openai_sub: "USPTO & EPO specification precision", mod_anth_sub: "Long-context repository synthesis", mod_ds_sub: "CNIPA & OpenRouter presets built in",
+        chip_gpat: "Google Patents Channel", rt_n1: "Local R&D Vault", rt_n2: "Rust SHA-256",
+        pri_h2: "Straightforward desktop licensing for engineers and IP teams.",
+        pri_sub: "Start immediately with the Free Edition, or unlock unlimited repositories and watermark-free counsel exports with PatentGrow Pro.",
+        bill_monthly: "Monthly", bill_annual: "Annual (Save 35%)",
+        free_title: "Free Edition", free_period: "Open-box desktop license", free_desc: "Full local workflow for individual engineers validating their first invention disclosure.",
+        free_f1: "1 active local R&D project + unlimited Interactive Demo Vault",
+        free_f2: "Full access to Evidence Vault, Prior-Art Matrix, 7-Section Disclosure, and FIG. 1 Editor",
+        free_f3: "Works with offline local Ollama and all BYOK cloud API keys",
+        free_f4: "Exports include a subtle PatentGrow Free Edition footer note",
+        free_cta: "Download Free Edition",
+        pro_f1: "Unlimited local R&D projects and SHA-256 repository vaults",
+        pro_f2: "Clean, watermark-free DOCX, SVG, Draw.io (.drawio), and CSV counsel deliverables",
+        pro_f3: "Instant self-serve PGPRO1-... activation key via Creem checkout",
+        pro_f4: "Annual license supports multi-device IP teams & offline Ed25519 PG1. device keys",
+        copy_brew: "Copy Homebrew Command", copied_brew: "Copied to Clipboard",
+        activate_link: "License activation", terms_link: "Terms", privacy_link: "Privacy", refund_link: "Refunds", guide_link: "Patent drafting guide", footer_copy: "PatentGrow v0.6.0 — Native Tauri 2 & Rust Local R&D Patent Engineering Workbench."
+      },
+      zh: {
+        demo_note: "交互式示意：使用虚构示例数据，不代表实际查新或测试结果。", nav_wb: "工作台示意", nav_std: "双标准体系", nav_mod: "模型矩阵", nav_pri: "授权方案",
+        hero_kicker: "本地优先的研发专利工程工作台 / Tauri 2 与 Rust 原生客户端",
+        hero_h1: "将真实研发代码与实验证据，转化为可直接交付代理人的专利交底书。",
+        hero_lead: "PatentGrow 以 100% 只读模式与 SHA-256 指纹锁死本地代码仓与实验报告，绝不修改原始工程文件。在本地挖掘技术特征、比对全球现有技术，一键导出符合欧美日或国知局规范的七段式交底书与黑白附图。",
+        dl_mac_primary: "下载 macOS 客户端 (Apple Silicon)", dl_win_primary: "查看 Windows x64 下载",
+        dl_win: "Windows x64 下载", dl_intel: "macOS Intel 版本 (.dmg)", dl_demo: "浏览器在线交互预览",
+        wb_readonly: "只读 SHA-256 证据库", std_btn_intl: "欧美国际标准 (USPTO/EPO)", std_btn_cn: "中国国知局标准 (CNIPA)",
+        tab_1: "1. 研发证据保险库", tab_2: "2. 现有技术特征矩阵", tab_3: "3. 七段式交底书与审计", tab_4: "4. FIG. 1 专利黑白附图",
+        ev0_meta: "实验报告 / SHA-256: 3a71d90b...e82c41", ev1_meta: "Rust 源码 / SHA-256: 9f84c2e1...4b18a0", ev2_meta: "1,200 帧实测遥测 / SHA-256: 7c09b54e...19fd03",
+        ev_verified_badge: "原始工程文件零修改 (100% 只读)",
+        mx_col_feat: "核心区别技术特征",
+        mx_r1_f: "硬件锁存 FPGA 单调纪元计数器 (102)", mx_r1_ours: "源码实证：Pipeline_Core_V3.rs (第 118-144 行)", mx_r1_us: "主机软件 NTP 轮询 (±2.4 ms 漂移)", mx_r1_ep: "仅支持外部 GPIO 线缆触发", mx_r1_cn: "操作系统内核到达时间戳",
+        mx_r2_f: "无锁双环帧对齐队列 (106)", mx_r2_ours: "1,200 帧实测 p99 抖动 0.14 ms", mx_r2_us: "单互斥锁帧缓冲区", mx_r2_ep: "阻塞式 FIFO 队列", mx_r2_cn: "未公开",
+        mx_r3_f: "环境温漂晶振查找表补偿曲线", mx_r3_ours: "诚实标记【待补充】交由发明人确认，待人工核验", mx_r3_us: "固定出厂静态偏置", mx_r3_ep: "未公开", mx_r3_cn: "未公开",
+        audit_panel_title: "独立内部证据审计文件 (85_证据审计/)",
+        audit_panel_desc: "与交付给专利代理人的 DOCX 严格物理分离，防止现有技术专利号与内部代码路径混入背景技术。",
+        audit_item_1: "关联 Pipeline_Core_V3.rs 行号与 CSV 原始实验指纹",
+        audit_item_2: "隔离保存对比文献号 (US 2024/0182910 A1, CN115422575A) 供代理人检索",
+        audit_item_3: "2 项【待补充】硬件边界参数进入发明人核对清单",
+        svg_caption: "图 1 — 双缓冲确定性多传感器帧同步架构图",
+        svg_101: "统一时钟源", svg_102: "FPGA 计数器", svg_103: "103 光学锁存", svg_104: "104 惯导流", svg_105: "时间戳对齐", svg_106: "无锁双环队列",
+        fig_export: "原生导出可编辑 .drawio XML 与黑白 .svg 矢量图",
+        std_h2: "同一份本地研发事实，在导出瞬间实现代理交付与内部审计纯净分离。",
+        std_sub: "专利代理人最怕研发初稿里混入大模型编造的实验数据和背景技术专利号。PatentGrow 原生输出零污染的标准交底书，并将 SHA-256 源码溯源独立归档。",
+        pipe_in_title: "只读本地研发目录", pipe_in_desc: "在本地对 .rs, .py, .ts, .cpp, .go, .md, .docx, .pdf, .csv 建立 SHA-256 指纹索引，绝不篡改源文件。",
+        pipe_out1_title: "纯净代理人交付件 (.docx)", pipe_out1_desc: "符合 USPTO/EPO/WIPO 或国知局七段式规范，背景技术零专利号泄露，未测参数严格标注【待补充】。",
+        pipe_out2_title: "独立内部证据审计包 (85_证据审计/*.md)", pipe_out2_desc: "完整保留 SHA-256 文件哈希、代码行锚点、现有技术对比表与发明人问答记录。",
+        jur_intl_title: "全球专利申请就绪 (USPTO / EPO / WIPO)", jur_intl_desc: "面向美国临时与正式申请、欧洲专利局及 PCT 国际阶段的结构化英文披露标准。",
+        jur_intl_1: "<strong>七段式英文 DOCX：</strong> 涵盖 Title, Technical Field, Background Art, Summary, Detailed Embodiments, Brief Description of Drawings, Technical Effects。",
+        jur_intl_2: "<strong>国际检索直达：</strong> 一键跳转 Google Patents、USPTO Public Search、EPO Espacenet 与 WIPO PATENTSCOPE。",
+        jur_intl_3: "<strong>附图标记强一致：</strong> 自动校验说明书实施例与黑白矢量附图中的 101-106 部件编号。",
+        jur_cn_title: "中国国家知识产权局标准 (<span style=\"white-space:nowrap\">七章式技术交底书)</span>", jur_cn_desc: "原生契合国内专利代理所撰稿习惯与国知局审查指南的中文 OOXML 排版。",
+        jur_cn_1: "<strong>宋体/黑体规范 OOXML (.docx)：</strong> 完整输出发明名称、技术领域、背景技术、发明内容、附图说明、具体实施方式、有益效果。",
+        jur_cn_2: "<strong>中文检索通道：</strong> 免配置内置 360 专利检索与国知局 PSS 跳转，支持接入博查与 SerpApi 本地密钥。",
+        jur_cn_3: "<strong>显式【待补充】防幻觉：</strong> 将未实测的工程边界直接标出供发明人确认，杜绝虚假实施例。",
+        mod_h2: "支持物理断网机房本地 Ollama，或直连全球主流云端大模型。",
+        mod_sub: "未公开的核心研发代码无需离开本机。在涉密或内网实验室可通过本地 Ollama 100% 离线运行，也可在 Tauri 2 + Rust 客户端内直连自有 API 密钥，零第三方中转。",
+        tag_airgap: "100% 离线断网", tag_cn_global: "中英双语推理",
+        mod_openai_sub: "适配欧美英文说明书严密表达", mod_anth_sub: "超长研发代码仓跨文件归纳", mod_ds_sub: "内置 DeepSeek / 智谱 / 千问 / Kimi 预设",
+        chip_gpat: "Google Patents 检索通道", rt_n1: "本地研发库", rt_n2: "Rust 只读校验",
+        pri_h2: "清晰诚实的桌面端授权方案，专为工程师与知识产权团队设计。",
+        pri_sub: "免费社区版开箱即用；升级 PatentGrow Pro 即可解锁无限研发项目与纯净无水印交付文档。",
+        bill_monthly: "按月订阅", bill_annual: "按年订阅 (立省 35%)",
+        free_title: "Free 社区免费版", free_period: "开箱即用桌面端授权", free_desc: "适合独立研发工程师在真实本地项目上跑通完整专利挖掘与交底流程。",
+        free_f1: "包含 1 个活跃本地研发项目 + 不限次官方交互式演示库",
+        free_f2: "完整开放证据保险库、现有技术矩阵、七段式交底书与 FIG. 1 附图编辑器",
+        free_f3: "支持完全离线本地 Ollama 与全部自带密钥 (BYOK) 云端模型",
+        free_f4: "导出文档页脚带轻量 PatentGrow Free Edition 标识",
+        free_cta: "免费下载社区版",
+        pro_f1: "不限数量本地研发仓库与 SHA-256 证据库管理",
+        pro_f2: "导出纯净无水印 DOCX、SVG、Draw.io (.drawio) 与 CSV 专业交付件",
+        pro_f3: "通过 Creem 即时自动发放 PGPRO1-... 自助激活码",
+        pro_f4: "年度版支持多设备研发专利团队共享，并兼容企业离线 Ed25519 PG1. 授权文件",
+        copy_brew: "复制 Homebrew 安装命令", copied_brew: "已复制到剪贴板",
+        activate_link: "许可证激活", terms_link: "服务条款", privacy_link: "隐私政策", refund_link: "退款政策", guide_link: "专利撰写指南", footer_copy: "PatentGrow v0.6.0 — 基于 Tauri 2 与 Rust 构建的本地优先研发专利工程工作台。"
+      }
+    };
+
+    const EVIDENCE_DATA = [
+      { hash: "SHA-256: 3a71d90bc4428f01a92e771b5029c64fe82c41", code: "## Section 2.4 — Dual-Ring Deterministic Handoff\nMeasured across 1,200 stereo-inertial bursts: replacing host mutex queues\nwith an FPGA-latched epoch ring reduced frame alignment jitter from 2.41 ms\nto 0.14 ms (p99) without dropping a single optical trigger.", en_feat: "Extracted Candidate Feature (PAT-2026-0012): Lock-free dual-ring buffer indexed by hardware-latched monotonic epoch ticks rather than OS arrival time.", zh_feat: "提取候选技术特征 (PAT-2026-0012)：采用硬件锁存单调纪元节拍索引的无锁双环缓冲区，替代操作系统内核到达时间戳。", en_tbd: "[TBD — Inventor Verification Required]: Thermal crystal drift tolerance (+/- ppm below -10C) is not recorded in Dual_Buffer_Sync_Report.md; held back from claims.", zh_tbd: "【待补充 — 需发明人确认】：Dual_Buffer_Sync_Report.md 未记录 -10C 以下晶振温漂容差 (±ppm)，系统已拦截编造并留空待核。" },
+      { hash: "SHA-256: 9f84c2e17704d319a81f62e3c902a1154b18a0", code: "pub fn latch_frame_epoch(counter: &FpgaEpochReg, ring: &DualRing<FrameSlot>) -> EpochId {\n    let tick = counter.read_monotonic_ns(); // Ref numeral 102\n    ring.commit_lock_free(tick)             // Ref numeral 106\n}", en_feat: "Extracted Candidate Feature (PAT-2026-0012): Atomic non-blocking slot commitment mapping directly to FIG. 1 numerals 102 and 106.", zh_feat: "提取候选技术特征 (PAT-2026-0012)：原子级非阻塞槽位提交机制，直接对应附图 FIG. 1 中的部件标记 102 与 106。", en_tbd: "[TBD — Inventor Verification Required]: Confirm maximum ring depth N under 240 fps burst load for Embodiment 2.", zh_tbd: "【待补充 — 需发明人确认】：请确认实施例二在 240 fps 突发负载下的最大双环槽位深度 N。" },
+      { hash: "SHA-256: 7c09b54e82a104f9d31288c077e14b6a19fd03", code: "burst_id,optical_skew_ms,imu_align_ms,dropped_frames\n1198,0.12,0.09,0\n1199,0.14,0.11,0\n1200,0.13,0.10,0", en_feat: "Extracted Empirical Effect: 0 dropped frames and <= 0.14 ms optical-inertial skew across 1,200 continuous capture bursts.", zh_feat: "提取实证有益效果：连续 1,200 组采集中丢帧数为 0，光学与惯导对齐偏斜稳定在 <= 0.14 ms。", en_tbd: "[TBD — Inventor Verification Required]: Specify exact camera sensor model or generalize as 'global-shutter CMOS sensor' for broader claim scope.", zh_tbd: "【待补充 — 需发明人确认】：确认具体全局快门图像传感器型号，或在权利要求中上位概括为光学图像传感器。" }
+    ];
+
+    const DISCLOSURE_DATA = {
+      intl: { title: "Invention Disclosure Document (USPTO / EPO / WIPO)", format: "OOXML .docx (EN)", sections: [["1. Title of Invention", "Deterministic Multi-Sensor Frame Synchronization System Using Lock-Free Dual-Ring Buffers"], ["2. Technical Field", "Real-time machine vision and hardware-timed sensor fusion pipelines."], ["3. Background Art", "Describes host-OS polling jitter without citing any prior-art patent numbers."], ["4. Summary of Invention", "Pairs FPGA monotonic counter (102) with lock-free dual-ring queue (106)."], ["5. Brief Description of Drawings", "FIG. 1 illustrates hardware clock (101) through dual-ring output (106)."], ["6. Detailed Embodiments", "Walks through Pipeline_Core_V3.rs logic with explicit [TBD] boundary markers."], ["7. Technical Effects", "Reduces p99 alignment jitter from 2.41 ms to 0.14 ms with zero frame loss."]] },
+      cnipa: { title: "专利技术交底书 (CNIPA 国知局七章规范)", format: "宋体/黑体 .docx (ZH)", sections: [["一、发明名称", "一种基于无锁双环缓冲的多传感器确定性帧同步方法及系统"], ["二、技术领域", "涉及机器视觉与多传感器硬件时钟同步技术领域。"], ["三、背景技术", "客观陈述内核轮询抖动缺陷，严格剔除现有技术专利文献号。"], ["四、发明内容", "通过 FPGA 单调计数器 (102) 与无锁双环队列 (106) 消除锁竞争。"], ["五、附图说明", "图 1 为本发明实施例提供的确定性帧同步架构模块示意图。"], ["六、具体实施方式", "结合 101-106 部件展开实施例，未测温漂参数保留【待补充】标记。"], ["七、有益效果", "实测 1,200 帧连续采集中 p99 同步抖动由 2.41 ms 降至 0.14 ms。"]] }
+    };
+
+    const NUMERAL_DATA = {
+      "101": { en: ["101 — Unified Clock Source", "Generates the base reference oscillation distributed to optical and inertial subsystems without host OS scheduling jitter."], zh: ["101 — 统一硬件时钟源", "产生基准参考振荡信号并同步分发至光学与惯导子系统，完全绕开宿主机系统调度抖动。"] },
+      "102": { en: ["102 — FPGA Monotonic Epoch Counter", "Latches 64-bit nanosecond epoch ticks in hardware registers (sourced from Pipeline_Core_V3.rs, lines 118-126)."], zh: ["102 — FPGA 单调纪元计数器", "在硬件寄存器内锁存 64 位纳秒级单调纪元节拍（溯源至 Pipeline_Core_V3.rs 第 118-126 行）。"] },
+      "103": { en: ["103 — Multi-Sensor Optical Frame Latch", "Captures exposure-end strobe pulses from global-shutter imaging channels."], zh: ["103 — 光学帧曝光锁存单元", "捕获全局快门图像通道的曝光结束脉冲，并与硬件纪元节拍即时绑定。"] },
+      "104": { en: ["104 — High-Rate IMU Telemetry Stream", "Feeds 1 kHz inertial angular velocity and acceleration packets into the alignment stage."], zh: ["104 — 高频惯导遥测数据流", "向时间戳对齐模块持续输入 1 kHz 角速度与加速度采样报文。"] },
+      "105": { en: ["105 — Deterministic Timestamp Aligner", "Matches optical latch events (103) with bracketing IMU samples (104) on a shared 102 timebase."], zh: ["105 — 确定性时间戳对齐器", "在共享 102 硬件时基上将光学锁存事件 (103) 与相邻惯导采样 (104) 精确配准。"] },
+      "106": { en: ["106 — Lock-Free Dual-Ring Buffer Queue", "Commits aligned frame bundles with 0.14 ms p99 jitter verified in Camera_Sync_Benchmark.csv."], zh: ["106 — 无锁双环缓冲队列", "以无锁原子指针提交对齐帧包，经 Camera_Sync_Benchmark.csv 实证 p99 抖动低至 0.14 ms。"] }
+    };
+
+    const MODEL_DATA = {
+      ollama: { node: "127.0.0.1", dash: "0", en_t: "Air-Gapped Local Loopback (Ollama)", zh_t: "物理断网本机回环模式 (Ollama)", en_d: "Zero bytes leave the machine. Ideal for defense, semiconductor, and pre-filing R&D labs operating under strict air-gap compliance.", zh_d: "零字节外发。专为涉密院所、半导体产线与立项前核心研发机房打造，在完全断网环境下跑通挖掘与交底书生成。", code: "PROVIDER = \"ollama_local\"\nENDPOINT = \"http://127.0.0.1:11434/v1\"\nEGRESS   = \"0 bytes external network traffic\"" },
+      openai: { node: "api.openai", dash: "5 3", en_t: "Direct Enterprise BYOK — OpenAI (gpt-4.1)", zh_t: "自有密钥直连 — OpenAI (gpt-4.1)", en_d: "Connects directly from your desktop client to api.openai.com using your organization key. No Meloza relay server ever touches your prompts.", zh_d: "桌面端使用您的企业密钥直连 api.openai.com，不经过任何第三方中转服务器，兼顾欧美英文专利撰写精度与合规。", code: "PROVIDER = \"openai_byok\"\nENDPOINT = \"https://api.openai.com/v1/chat/completions\"\nRELAY    = \"None (Direct TLS from local Rust client)\"" },
+      anthropic: { node: "anthropic", dash: "5 3", en_t: "Direct Enterprise BYOK — Anthropic (claude-sonnet-4)", zh_t: "自有密钥直连 — Anthropic (claude-sonnet-4)", en_d: "Excels at synthesizing multi-file Rust/C++/Python architecture relationships and drafting structured 7-section embodiments.", zh_d: "擅长跨多个 Rust/C++/Python 源码文件梳理模块耦合关系，生成逻辑严密的具体实施方式章节。", code: "PROVIDER = \"anthropic_byok\"\nENDPOINT = \"https://api.anthropic.com/v1/messages\"\nRELAY    = \"None (Direct TLS from local Rust client)\"" },
+      deepseek: { node: "deepseek", dash: "5 3", en_t: "Bilingual Presets — DeepSeek / GLM / Kimi / Qwen", zh_t: "双语原生预设 — DeepSeek / 智谱 GLM / Kimi / 千问", en_d: "First-class built-in presets for high-reasoning Chinese and OpenRouter endpoints, tailored for CNIPA 7-chapter disclosures.", zh_d: "内置国内与 OpenRouter 主流推理模型预设，深度契合国知局七章式技术交底书术语规范与跨国团队需求。", code: "PROVIDER = \"deepseek_or_openrouter\"\nENDPOINT = \"https://api.deepseek.com/v1\"\nPRESETS  = \"DeepSeek, Zhipu GLM, Moonshot Kimi, Alibaba Qwen\"" }
+    };
+
+    const state = {
+      lang: new URLSearchParams(window.location.search).get("lang") === "zh" ? "zh" : "en",
+      standard: "intl", tab: 0, evidence: 0, numeral: "101", model: "ollama", billing: "monthly",
+      isWindows: /Win/i.test(navigator.platform || navigator.userAgent || "")
+    };
+
+    function renderAll() {
+      const dict = COPY[state.lang];
+      document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+      document.getElementById("btn-lang-en").classList.toggle("active", state.lang === "en");
+      document.getElementById("btn-lang-zh").classList.toggle("active", state.lang === "zh");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k] !== undefined) el.innerHTML = dict[k];
+      });
+
+      const dlUrl = state.isWindows
+        ? "https://github.com/zhanghucheng/patentgrow/releases/tag/v0.6.0"
+        : "https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg";
+      document.getElementById("primary-download-btn").href = dlUrl;
+      document.getElementById("free-download-btn").href = dlUrl;
+      document.getElementById("primary-os-icon").src = state.isWindows ? OS_ICONS.windows : OS_ICONS.apple;
+      document.getElementById("primary-download-label").textContent = state.isWindows ? dict.dl_win_primary : dict.dl_mac_primary;
+
+      document.getElementById("std-en-btn").classList.toggle("active", state.standard === "intl");
+      document.getElementById("std-zh-btn").classList.toggle("active", state.standard === "cnipa");
+
+      const ev = EVIDENCE_DATA[state.evidence];
+      document.getElementById("ev-hash-display").textContent = ev.hash;
+      document.getElementById("ev-code-display").textContent = ev.code;
+      document.getElementById("ev-feature-display").textContent = state.lang === "zh" ? ev.zh_feat : ev.en_feat;
+      document.getElementById("ev-tbd-display").textContent = state.lang === "zh" ? ev.zh_tbd : ev.en_tbd;
+      const p1 = state.lang === "zh" ? "只读源码 SHA-256" : "Read-Only Source SHA-256";
+      const p2 = state.lang === "zh" ? "技术特征 [102/106]" : "Feature [102/106]";
+      const p3 = state.lang === "zh" ? "纯净交底书 + 独立审计" : "Clean Counsel DOCX + Audit";
+      document.getElementById("prov-d1").textContent = state.lang === "zh" ? "只读源码 SHA-256" : "Read-Only SHA-256";
+      document.getElementById("prov-d2").textContent = p2;
+      document.getElementById("prov-d3").textContent = state.lang === "zh" ? "纯净 DOCX + 审计" : "Clean DOCX + Audit";
+      document.getElementById("prov-m1").textContent = p1;
+      document.getElementById("prov-m2").textContent = p2;
+      document.getElementById("prov-m3").textContent = p3;
+      document.getElementById("jur-svg-intl").textContent = state.lang === "zh" ? "[0001] 欧美日七段式规范" : "[0001] USPTO/EPO · 7 sections";
+      document.getElementById("jur-svg-cn").textContent = state.lang === "zh" ? "CNIPA 七段式交底书 (.docx)" : "CNIPA 七段式交底书";
+
+      const regs = state.standard === "intl"
+        ? [["Google Patents", "https://patents.google.com/"], ["USPTO Public Search", "https://ppubs.uspto.gov/pubwebapp/"], ["EPO Espacenet", "https://worldwide.espacenet.com/"], ["WIPO PATENTSCOPE", "https://patentscope.wipo.int/"]]
+        : [["CNIPA PSS / 国知局检索", "https://pss-system.cponline.cnipa.gov.cn/"], ["360 CN Patent Index", "https://patents.so.com/"], ["Google Patents (CN)", "https://patents.google.com/"]];
+      document.getElementById("mx-std-note").textContent = state.standard === "intl"
+        ? (state.lang === "zh" ? "当前检索移交模式：国际审查局通道" : "Active Registry Handoff: International Prosecution Channels")
+        : (state.lang === "zh" ? "当前检索移交模式：中国国家知识产权局通道" : "Active Registry Handoff: CNIPA Domestic Channels");
+      document.getElementById("mx-reg-links").innerHTML = regs.map(([n, u]) => `<a class="reg-chip" href="${u}" target="_blank" rel="noopener">${n}</a>`).join("");
+
+      const disc = DISCLOSURE_DATA[state.standard];
+      document.getElementById("disc-doc-title").textContent = disc.title;
+      document.getElementById("disc-doc-format").textContent = disc.format;
+      document.getElementById("disc-sec-grid").innerHTML = disc.sections.map(([t, d]) => `<div class="sec-item"><div class="sec-item-title">${t}</div><div class="sec-item-desc">${d}</div></div>`).join("");
+
+      document.getElementById("svg-fig-caption").textContent = dict.svg_caption;
+      ["101", "102", "103", "104", "105", "106"].forEach((id) => {
+        document.getElementById("svg-lbl-" + id).textContent = dict["svg_" + id];
+        document.getElementById("num-btn-" + id).classList.toggle("active", state.numeral === id);
+        document.getElementById("svg-node-" + id).classList.toggle("active", state.numeral === id);
+      });
+      const numInfo = NUMERAL_DATA[state.numeral][state.lang];
+      document.getElementById("fig-num-tag").textContent = (state.lang === "zh" ? "附图标记 " : "Reference Numeral ") + state.numeral;
+      document.getElementById("fig-num-title").textContent = numInfo[0];
+      document.getElementById("fig-num-desc").textContent = numInfo[1];
+      document.getElementById("fig-export-note").textContent = dict.fig_export;
+
+      const mod = MODEL_DATA[state.model];
+      document.getElementById("mod-inspect-title").textContent = state.lang === "zh" ? mod.zh_t : mod.en_t;
+      document.getElementById("mod-inspect-desc").textContent = state.lang === "zh" ? mod.zh_d : mod.en_d;
+      document.getElementById("mod-inspect-code").textContent = mod.code;
+      document.getElementById("rt-node-1").textContent = dict.rt_n1;
+      document.getElementById("rt-node-2").textContent = dict.rt_n2;
+      document.getElementById("rt-node-3").textContent = mod.node;
+      document.getElementById("rt-egress-line").setAttribute("stroke-dasharray", mod.dash);
+      document.getElementById("rt-mnode-1").textContent = dict.rt_n1;
+      document.getElementById("rt-mnode-2").textContent = dict.rt_n2;
+      document.getElementById("rt-mnode-3").textContent = mod.node;
+      document.getElementById("rt-megress-line").setAttribute("stroke-dasharray", mod.dash);
+      syncResponsiveSvgs();
+
+      document.getElementById("bill-monthly-btn").classList.toggle("active", state.billing === "monthly");
+      document.getElementById("bill-annual-btn").classList.toggle("active", state.billing === "annual");
+      const isMo = state.billing === "monthly";
+      document.getElementById("pro-price-val").textContent = isMo ? "$19" : "$149";
+      document.getElementById("pro-price-period").textContent = isMo
+        ? (state.lang === "zh" ? "/ 月 (随时取消)" : "per month")
+        : (state.lang === "zh" ? "/ 年 (折合 $12.4/月，省 35%)" : "per year (save 35%)");
+      document.getElementById("pro-plan-desc").textContent = isMo
+        ? (state.lang === "zh" ? "适合高频产出专利交底书的研发骨干与专利工程师。" : "Ideal for principal engineers and patent practitioners shipping disclosures every month.")
+        : (state.lang === "zh" ? "支持多设备研发团队激活，兼容企业离线 Ed25519 PG1. 设备许可证。" : "Multi-device PGPRO1-... key for R&D leads and IP teams, plus offline Ed25519 PG1. support.");
+      const proBtn = document.getElementById("pro-checkout-btn");
+      proBtn.href = isMo ? "https://www.creem.io/product/prod_3PtNu6GlDdUBUUAtAKs8IT" : "https://www.creem.io/product/prod_2veyBtBsNh2J8F1tVlSgrv";
+      proBtn.textContent = isMo
+        ? (state.lang === "zh" ? "开通 PatentGrow Pro 月度版 ($19/月)" : "Activate PatentGrow Pro ($19/mo)")
+        : (state.lang === "zh" ? "开通 PatentGrow Pro 年度版 ($149/年)" : "Activate PatentGrow Pro ($149/yr)");
+    }
+
+    function setLang(lang) { state.lang = lang; state.standard = lang === "zh" ? "cnipa" : "intl"; renderAll(); }
+    function setStandard(std) { state.standard = std; renderAll(); }
+    function selectTab(idx) {
+      state.tab = idx;
+      for (let i = 0; i < 4; i++) {
+        document.getElementById("tab-btn-" + i).classList.toggle("active", i === idx);
+        document.getElementById("tab-pane-" + i).classList.toggle("active", i === idx);
+      }
+    }
+    function selectEvidence(idx) {
+      state.evidence = idx;
+      for (let i = 0; i < 3; i++) document.getElementById("ev-btn-" + i).classList.toggle("active", i === idx);
+      renderAll();
+    }
+    function selectNumeral(num) { state.numeral = num; renderAll(); }
+    function selectModel(key) {
+      state.model = key;
+      ["ollama", "openai", "anthropic", "deepseek"].forEach((k) => document.getElementById("mod-btn-" + k).classList.toggle("active", k === key));
+      renderAll();
+    }
+    function setBilling(mode) { state.billing = mode; renderAll(); }
+    function copyBrew() {
+      const cmd = "brew tap zhanghucheng/patentgrow https://github.com/zhanghucheng/patentgrow && brew install --cask patentgrow";
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cmd);
+      const btn = document.getElementById("copy-brew-btn");
+      btn.textContent = COPY[state.lang].copied_brew;
+      setTimeout(() => { btn.textContent = COPY[state.lang].copy_brew; }, 1800);
+    }
+
+    function syncResponsiveSvgs() {
+      const mob = window.innerWidth <= 640;
+      document.getElementById("prov-svg").setAttribute("viewBox", mob ? "0 0 260 152" : "0 0 520 58");
+      document.getElementById("prov-desk").style.display = mob ? "none" : "block";
+      document.getElementById("prov-mob").style.display = mob ? "block" : "none";
+      document.getElementById("route-svg").setAttribute("viewBox", mob ? "0 0 260 154" : "0 0 480 86");
+      document.getElementById("route-desk").style.display = mob ? "none" : "block";
+      document.getElementById("route-mob").style.display = mob ? "block" : "none";
+    }
+    window.addEventListener("resize", syncResponsiveSvgs);
+    if (state.lang === "zh") state.standard = "cnipa";
+    renderAll();
+  </script>
 </body>
 </html>

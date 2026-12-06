@@ -33,3 +33,14 @@ node examples/audit_patent_readiness.mjs /path/to/your/repo
 ## Desktop Workbench Preview
 
 [Explore the bilingual interactive workbench illustration](https://patentgrow.meloza.app/#workbench) or [try the live web demo](https://patentgrow.meloza.app/web-demo/).
+
+## High-Intent Patent Engineering & Comparison Guides
+- [Local-First Solve Intelligence, Rowan Patents & Specifio Alternative ($19/mo vs $450+/mo)](https://patentgrow.meloza.app/solve-intelligence-rowan-specifio-alternative.html)
+- [USPTO Provisional Patent & Software Invention Disclosure Workbench for Founders & CTOs](https://patentgrow.meloza.app/uspto-provisional-patent-application-software-developers.html)
+- [Keyless Google Patents Prior-Art Search & Technical Feature Comparison Matrix Tool](https://patentgrow.meloza.app/prior-art-claim-chart-feature-matrix-generator.html)
+- [100% Air-Gapped Local Ollama Patent Disclosure & R&D Mining Client](https://patentgrow.meloza.app/ollama-airgapped-patent-copilot.html)
+- [Lightweight Local-First PatSnap & Questel Orbit Alternative for R&D Teams](https://patentgrow.meloza.app/patsnap-orbit-prior-art-search-alternative.html)
+- [Invention Disclosure Form (IDF) & 7-Chapter DOCX Generator from Source Code](https://patentgrow.meloza.app/invention-disclosure-template-docx-generator.html)
+- [Offline AI Patent Drawing & Block Diagram Generator (Draw.io + SVG)](https://patentgrow.meloza.app/patent-drawing-generator-drawio-svg.html)
+- [专精特新企业与高校课题组本地专利挖掘及七章交底书生成软件](https://patentgrow.meloza.app/gaoxiao-zhuanjingtexin-zhuanli-wajue-gongju.html)
+- [专利技术交底书 AI 自动生成与本地代码挖掘软件（七章标准 Word 导出）](https://patentgrow.meloza.app/zhuanli-jiaodishu-ai-shengcheng.html)

@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>100% Air-Gapped Local Ollama Patent Disclosure & R&D Mining Client — PatentGrow</title>
-  <meta name="description" content="Defense, semiconductor, biotech, and deep-tech teams cannot send R&D specs to cloud LLM APIs. Run PatentGrow v0.5.0 with local Ollama (Qwen 2.5, DeepSeek-R1, Llama) on macOS & Windows." />
+  <title>100% Air-Gapped Local Ollama Patent Disclosure & R&D Mining Client — PatentGrow v0.6.0</title>
+  <meta name="description" content="Defense, semiconductor, biotech, and deep-tech teams cannot send R&D specs to cloud LLM APIs. Run PatentGrow v0.6.0 with local Ollama (Qwen 2.5, DeepSeek-R1, Llama) on macOS & Windows." />
   <link rel="canonical" href="https://patentgrow.meloza.app/ollama-airgapped-patent-copilot.html" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-  <meta property="og:title" content="100% Air-Gapped Local Ollama Patent Disclosure & R&D Mining Client — PatentGrow" />
-  <meta property="og:description" content="Defense, semiconductor, biotech, and deep-tech teams cannot send R&D specs to cloud LLM APIs. Run PatentGrow v0.5.0 with local Ollama (Qwen 2.5, DeepSeek-R1, Llama) on macOS & Windows." />
+  <meta property="og:title" content="100% Air-Gapped Local Ollama Patent Disclosure & R&D Mining Client — PatentGrow v0.6.0" />
+  <meta property="og:description" content="Defense, semiconductor, biotech, and deep-tech teams cannot send R&D specs to cloud LLM APIs. Run PatentGrow v0.6.0 with local Ollama (Qwen 2.5, DeepSeek-R1, Llama) on macOS & Windows." />
   <meta property="og:url" content="https://patentgrow.meloza.app/ollama-airgapped-patent-copilot.html" />
   <meta property="og:image" content="https://patentgrow.meloza.app/assets/social-preview.png" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I enable local Ollama in PatentGrow v0.5.0?", "acceptedAnswer": {"@type": "Answer", "text": "Open PatentGrow → Settings (top right) → Add Model → choose 'Ollama (Local Air-Gapped)' from the provider dropdown and click Save. No API key is required."}}, {"@type": "Question", "name": "Can I switch between local Ollama for sensitive repos and DeepSeek/Claude for public prior-art analysis?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. PatentGrow preserves multiple independent model connections in your local configuration list so you can switch per task in two clicks."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PatentGrow", "softwareVersion": "0.6.0", "operatingSystem": "macOS 11+, Windows 10/11", "applicationCategory": "DeveloperApplication", "url": "https://patentgrow.meloza.app/ollama-airgapped-patent-copilot.html", "downloadUrl": "https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg", "offers": [{"@type": "Offer", "name": "PatentGrow Community Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "PatentGrow Pro Monthly", "price": "19.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_3PtNu6GlDdUBUUAtAKs8IT"}, {"@type": "Offer", "name": "PatentGrow Pro Annual", "price": "149.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_2veyBtBsNh2J8F1tVlSgrv"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I enable local Ollama in PatentGrow v0.6.0?", "acceptedAnswer": {"@type": "Answer", "text": "Open PatentGrow → Settings (top right) → Add Model → choose 'Ollama (Local Air-Gapped)' from the provider dropdown and click Save. No API key is required."}}, {"@type": "Question", "name": "Can I switch between local Ollama for sensitive repos and DeepSeek/Claude for public prior-art analysis?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. PatentGrow preserves multiple independent model connections in your local configuration list so you can switch per task in two clicks."}}]}</script>
   <style>
 :root {
   --bg: #F4F5F2;
@@ -154,11 +155,31 @@ footer {
     <section class="hero">
       <div class="eyebrow">PATENTGROW v0.6.0 · LOCAL-FIRST DESKTOP CLIENT</div>
       <h1>Mine Inventions & Draft Disclosures with Local Ollama — Zero Bytes Leave Your Workstation.</h1>
-      <p class="sub">Strict IP confidentiality and export-control policies forbid uploading pre-filing algorithms, hardware schematics, or lab logs to external cloud APIs. PatentGrow v0.5.0 includes a built-in no-auth Ollama preset (`http://127.0.0.1:11434/v1`) so your entire R&D-to-disclosure pipeline stays on localhost.</p>
+      <p class="sub">Strict IP confidentiality and export-control policies forbid uploading pre-filing algorithms, hardware schematics, or lab logs to external cloud APIs. PatentGrow v0.6.0 includes a built-in no-auth Ollama preset (`http://127.0.0.1:11434/v1`) so your entire R&D-to-disclosure pipeline stays on localhost.</p>
       <div class="btn-row">
         <a class="btn pri" href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg"> Download macOS (.dmg)</a>
         <a class="btn" href="https://github.com/zhanghucheng/patentgrow/releases/tag/v0.6.0">⊞ Download Windows (.exe)</a>
         <a class="btn dark" href="./web-demo/index.html">⚡ Launch Zero-Install Web Demo</a>
+      </div>
+      <div class="brew-box">
+        <span>brew tap zhanghucheng/patentgrow https://github.com/zhanghucheng/patentgrow &amp;&amp; brew install --cask patentgrow</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Side-by-Side: Cloud Patent SaaS vs PatentGrow v0.6.0</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Dimension</th><th>Cloud Legal AI SaaS ($350–$650/mo)</th><th>PatentGrow v0.6.0 Desktop</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Unpublished Code Privacy</strong></td><td>Uploads source &amp; specs to vendor cloud</td><td class="win">Read-only local Rust SHA-256 vault + Air-Gapped Ollama</td></tr>
+            <tr><td><strong>Prior-Art Verification</strong></td><td>Paid database add-ons or hallucinated citations</td><td class="win">Keyless Google Patents &amp; CNIPA channels + verified matrix</td></tr>
+            <tr><td><strong>Disclosure &amp; Figure Handoff</strong></td><td>Locked web editor or unformatted Markdown</td><td class="win">Clean 7-chapter OOXML .docx + offline .drawio &amp; .svg figures</td></tr>
+            <tr><td><strong>Pricing &amp; Seat Model</strong></td><td>$4,200–$10,000+/yr sales-gated contracts</td><td class="win">$0 Free Edition · $19/mo or $149/yr instant self-serve Pro</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -196,17 +217,21 @@ footer {
 
     <section class="section">
       <h2>Technical FAQ</h2>
-      <div class="faq-item"><h3>How do I enable local Ollama in PatentGrow v0.5.0?</h3><p>Open PatentGrow → Settings (top right) → Add Model → choose 'Ollama (Local Air-Gapped)' from the provider dropdown and click Save. No API key is required.</p></div><div class="faq-item"><h3>Can I switch between local Ollama for sensitive repos and DeepSeek/Claude for public prior-art analysis?</h3><p>Yes. PatentGrow preserves multiple independent model connections in your local configuration list so you can switch per task in two clicks.</p></div>
+      <div class="faq-item"><h3>How do I enable local Ollama in PatentGrow v0.6.0?</h3><p>Open PatentGrow → Settings (top right) → Add Model → choose 'Ollama (Local Air-Gapped)' from the provider dropdown and click Save. No API key is required.</p></div><div class="faq-item"><h3>Can I switch between local Ollama for sensitive repos and DeepSeek/Claude for public prior-art analysis?</h3><p>Yes. PatentGrow preserves multiple independent model connections in your local configuration list so you can switch per task in two clicks.</p></div>
     </section>
     
     <footer>
       <div>© 2026 PatentGrow (patentgrow.meloza.app) · Local-First R&amp;D Invention Disclosure &amp; Prior-Art Desktop Client</div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;">
         <a href="./ai-patent-drafting-software-local-first.html">Local-First Patent AI</a>
+        <a href="./solve-intelligence-rowan-specifio-alternative.html">Solve Intelligence Alternative</a>
         <a href="./patsnap-orbit-prior-art-search-alternative.html">PatSnap Alternative</a>
+        <a href="./uspto-provisional-patent-application-software-developers.html">USPTO Provisional Guide</a>
+        <a href="./prior-art-claim-chart-feature-matrix-generator.html">Prior-Art Matrix</a>
         <a href="./invention-disclosure-template-docx-generator.html">DOCX Disclosure Generator</a>
         <a href="./patent-drawing-generator-drawio-svg.html">Draw.io Patent Figures</a>
         <a href="./zhuanli-jiaodishu-ai-shengcheng.html">专利技术交底书AI</a>
+        <a href="./gaoxiao-zhuanjingtexin-zhuanli-wajue-gongju.html">专精特新/高校专利挖掘</a>
         <a href="https://stepcast.meloza.app">StepCast SOP</a>
         <a href="./terms.html">Terms</a>
         <a href="./privacy.html">Privacy</a>

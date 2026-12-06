@@ -179,10 +179,14 @@ def footer_html() -> str:
       <div>© {date.today().year} PatentGrow (patentgrow.meloza.app) · Local-First R&amp;D Invention Disclosure &amp; Prior-Art Desktop Client</div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;">
         <a href="./ai-patent-drafting-software-local-first.html">Local-First Patent AI</a>
+        <a href="./solve-intelligence-rowan-specifio-alternative.html">Solve Intelligence Alternative</a>
         <a href="./patsnap-orbit-prior-art-search-alternative.html">PatSnap Alternative</a>
+        <a href="./uspto-provisional-patent-application-software-developers.html">USPTO Provisional Guide</a>
+        <a href="./prior-art-claim-chart-feature-matrix-generator.html">Prior-Art Matrix</a>
         <a href="./invention-disclosure-template-docx-generator.html">DOCX Disclosure Generator</a>
         <a href="./patent-drawing-generator-drawio-svg.html">Draw.io Patent Figures</a>
         <a href="./zhuanli-jiaodishu-ai-shengcheng.html">专利技术交底书AI</a>
+        <a href="./gaoxiao-zhuanjingtexin-zhuanli-wajue-gongju.html">专精特新/高校专利挖掘</a>
         <a href="https://stepcast.meloza.app">StepCast SOP</a>
         <a href="./terms.html">Terms</a>
         <a href="./privacy.html">Privacy</a>
@@ -370,20 +374,84 @@ SEO_PAGES = [
     },
     {
         "slug": "ollama-airgapped-patent-copilot",
-        "title": "100% Air-Gapped Local Ollama Patent Disclosure & R&D Mining Client — PatentGrow",
+        "title": f"100% Air-Gapped Local Ollama Patent Disclosure & R&D Mining Client — PatentGrow v{VERSION}",
         "h1": "Mine Inventions & Draft Disclosures with Local Ollama — Zero Bytes Leave Your Workstation.",
-        "desc": "Defense, semiconductor, biotech, and deep-tech teams cannot send R&D specs to cloud LLM APIs. Run PatentGrow v0.5.0 with local Ollama (Qwen 2.5, DeepSeek-R1, Llama) on macOS & Windows.",
-        "pain": "Strict IP confidentiality and export-control policies forbid uploading pre-filing algorithms, hardware schematics, or lab logs to external cloud APIs. PatentGrow v0.5.0 includes a built-in no-auth Ollama preset (`http://127.0.0.1:11434/v1`) so your entire R&D-to-disclosure pipeline stays on localhost.",
+        "desc": f"Defense, semiconductor, biotech, and deep-tech teams cannot send R&D specs to cloud LLM APIs. Run PatentGrow v{VERSION} with local Ollama (Qwen 2.5, DeepSeek-R1, Llama) on macOS & Windows.",
+        "pain": f"Strict IP confidentiality and export-control policies forbid uploading pre-filing algorithms, hardware schematics, or lab logs to external cloud APIs. PatentGrow v{VERSION} includes a built-in no-auth Ollama preset (`http://127.0.0.1:11434/v1`) so your entire R&D-to-disclosure pipeline stays on localhost.",
         "shot": "./assets/projects.png",
         "faqs": [
-            ("How do I enable local Ollama in PatentGrow v0.5.0?", "Open PatentGrow → Settings (top right) → Add Model → choose 'Ollama (Local Air-Gapped)' from the provider dropdown and click Save. No API key is required."),
+            (f"How do I enable local Ollama in PatentGrow v{VERSION}?", "Open PatentGrow → Settings (top right) → Add Model → choose 'Ollama (Local Air-Gapped)' from the provider dropdown and click Save. No API key is required."),
             ("Can I switch between local Ollama for sensitive repos and DeepSeek/Claude for public prior-art analysis?", "Yes. PatentGrow preserves multiple independent model connections in your local configuration list so you can switch per task in two clicks."),
+        ],
+    },
+    {
+        "slug": "solve-intelligence-rowan-specifio-alternative",
+        "title": f"Best Local-First Solve Intelligence, Rowan Patents & Specifio Alternative ($19/mo) — PatentGrow v{VERSION}",
+        "h1": "Replace $450/Seat Cloud Patent AI With a Local-First R&D Disclosure Workbench.",
+        "desc": f"Compare Solve Intelligence, Rowan Patents, Edge, and Specifio vs PatentGrow v{VERSION}: keep unpublished source code on localhost, run keyless prior-art checks, and export 7-chapter DOCX disclosures + Draw.io figures for $0 Free or $19/mo Pro.",
+        "pain": "Cloud patent drafting suites like Solve Intelligence, Rowan Patents, Edge, and Specifio target law firms at $350–$650/seat/month with annual contracts and require uploading pre-filing engineering files to remote servers. PatentGrow runs natively on macOS and Windows with read-only SHA-256 local evidence vaults, air-gapped Ollama or direct BYOK APIs, and $19/mo ($149/yr) self-serve licensing.",
+        "shot": "./assets/disclosure.png",
+        "faqs": [
+            ("How is PatentGrow different from Solve Intelligence or Rowan Patents?", "Solve Intelligence and Rowan are cloud prosecution suites priced for outside law firms ($4,000–$7,500/yr). PatentGrow is built for R&D teams, CTOs, and in-house IP engineers to mine local repositories read-only, audit novelty against Google Patents without paid search keys, and hand outside counsel a clean 7-chapter DOCX + editable Draw.io figures."),
+            ("Do I need to book a sales demo or sign an annual enterprise contract?", "Zero sales calls. Download the Free Community Edition (.dmg / .exe / Homebrew) immediately, or unlock unlimited local R&D vaults and watermark-free exports anytime via self-serve Creem checkout ($19/mo or $149/yr)."),
+        ],
+    },
+    {
+        "slug": "uspto-provisional-patent-application-software-developers",
+        "title": f"USPTO Provisional Patent & Software Invention Disclosure Workbench for Founders & CTOs — PatentGrow v{VERSION}",
+        "h1": "Turn Your Startup's Git Repo Into an Attorney-Ready USPTO Provisional Disclosure Before Launch.",
+        "desc": f"Shipping an AI, robotics, or systems startup? Use PatentGrow v{VERSION} on macOS & Windows to mine patentable mechanisms from Rust/Python/TS/C++ code, verify prior art, and export 7-section DOCX disclosures + black-and-white figures.",
+        "pain": "Founders often publish papers, ship open-source releases, or pitch demo day before securing a priority filing date because drafting an invention disclosure takes weeks. Point PatentGrow at your local repo: its Rust scanner hashes source evidence, isolates claimable system flows (101–106), flags unmeasured bounds as [TBD] instead of hallucinating, and exports structured Word specs + SVG/Draw.io figures in under an hour.",
+        "shot": "./assets/figures.png",
+        "faqs": [
+            ("Can I attach PatentGrow's DOCX and SVG/Draw.io figures to a USPTO provisional preparation package?", "Yes. PatentGrow generates structured 7-section technical disclosures (Field, Background without prior-art admissions, Summary, Brief Description of Drawings, Detailed Embodiments with reference numerals, and Empirical Effects) plus crisp black-and-white line drawings ready for your patent attorney or provisional filing review."),
+            ("Does PatentGrow modify or upload my private startup repository?", "Never. The Rust evidence engine opens your project folder strictly read-only, stores SHA-256 snapshots on your local disk, and supports 100% offline Ollama inference."),
+        ],
+    },
+    {
+        "slug": "prior-art-claim-chart-feature-matrix-generator",
+        "title": f"Keyless Google Patents Prior-Art Search & Technical Feature Comparison Matrix Tool — PatentGrow v{VERSION}",
+        "h1": "Build Verified Prior-Art Feature Comparison Matrices Before Paying $5,000 in Legal Fees.",
+        "desc": f"Run structured multi-query Google Patents & public patent retrieval, inspect full-text claims, and generate side-by-side feature comparison matrices locally with PatentGrow v{VERSION}.",
+        "pain": "Submitting an unvetted invention idea to outside patent counsel often burns thousands of dollars only to hit an obvious prior-art blocker. PatentGrow decomposes your candidate invention into discrete technical features, runs keyless multi-channel patent retrieval, verifies full patent texts, and builds an honest X-vs-Ours comparison matrix with CSV & DOCX export.",
+        "shot": "./assets/inventions.png",
+        "faqs": [
+            ("Does PatentGrow invent fake patent numbers in the comparison matrix?", "No. PatentGrow strictly separates verified retrieved publications from unverified search leads, logs any blocked network channels transparently, and strips prior-art publication numbers from your formal Background Art section to avoid prosecution estoppel."),
+            ("Can I export the prior-art matrix for internal IP committee review?", "Yes — export structured CSV tables, Markdown audit trails, and DOCX reports directly from your local workspace."),
+        ],
+    },
+    {
+        "slug": "gaoxiao-zhuanjingtexin-zhuanli-wajue-gongju",
+        "title": f"专精特新企业与高校课题组本地专利挖掘及七章交底书生成软件（支持离线 Ollama / DeepSeek）— PatentGrow v{VERSION}",
+        "h1": "代码与实验数据零上云：专为专精特新研发团队、涉密院所与高校实验室打造的本地专利工程台。",
+        "desc": "不把未公开算法、硬件原理图或课题实验表发往外部 SaaS。PatentGrow 桌面客户端支持本机断网 Ollama 与自有 DeepSeek/千问/GLM 密钥，从代码仓一键挖掘高价值发明点并直出国知局七章标准 Word 交底书与黑白附图。",
+        "pain": "专精特新申报、高企复审与高校结题往往面临密集发明专利指标，但一线研发博士与工程师既没时间手写几千字交底书，又严禁将涉密源码上传云端专利网站。PatentGrow 采用 Tauri 2 + Rust 本机只读扫描架构，支持物理断网连接本机 Ollama 大模型，自动完成发明点拆分、360/Google Patents 查新比对、宋体/黑体标准七章 `.docx` 交底书生成与可编辑 `.drawio` / `.svg` 附图绘制。",
+        "shot": "./assets/projects.png",
+        "faqs": [
+            ("实验室或涉密内网完全断网时可以使用吗？", "完全支持。在客户端右上角模型设置中选择内置的「Ollama (本机离线)」预设，即可通过 127.0.0.1:11434 调用本机部署的 Qwen 2.5、DeepSeek-R1 等开源模型，实现零外网字节传输的发明点挖掘与交底书撰写；同时企业年度版兼容离线 Ed25519 设备授权码。"),
+            ("团队有多名研发人员与多个课题仓库，如何购买授权？", "免费社区版支持单活跃项目全流程体验；升级 PatentGrow Pro 年度版（$149/年，折合每月仅 $12.4，支持支付宝/信用卡通过 Creem 自动结账秒发激活码）即可解锁无限本地研发仓库、多设备团队激活与 100% 纯净无水印 Word/Draw.io 导出。"),
         ],
     },
 ]
 
 
 def build_seo_page(p: dict) -> str:
+    canonical = f"{SITE_URL}/{p['slug']}.html"
+    sw_ld = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "PatentGrow",
+        "softwareVersion": VERSION,
+        "operatingSystem": "macOS 11+, Windows 10/11",
+        "applicationCategory": "DeveloperApplication",
+        "url": canonical,
+        "downloadUrl": DMG_ARM64,
+        "offers": [
+            {"@type": "Offer", "name": "PatentGrow Community Free", "price": "0", "priceCurrency": "USD"},
+            {"@type": "Offer", "name": "PatentGrow Pro Monthly", "price": "19.00", "priceCurrency": "USD", "url": CREEM_MONTHLY},
+            {"@type": "Offer", "name": "PatentGrow Pro Annual", "price": "149.00", "priceCurrency": "USD", "url": CREEM_ANNUAL},
+        ],
+    }
     faq_ld = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -400,12 +468,13 @@ def build_seo_page(p: dict) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{p["title"]}</title>
   <meta name="description" content="{p["desc"]}" />
-  <link rel="canonical" href="{SITE_URL}/{p["slug"]}.html" />
+  <link rel="canonical" href="{canonical}" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <meta property="og:title" content="{p["title"]}" />
   <meta property="og:description" content="{p["desc"]}" />
-  <meta property="og:url" content="{SITE_URL}/{p["slug"]}.html" />
+  <meta property="og:url" content="{canonical}" />
   <meta property="og:image" content="{SITE_URL}/assets/social-preview.png" />
+  <script type="application/ld+json">{json.dumps(sw_ld, ensure_ascii=False)}</script>
   <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
   <style>{CSS}</style>
 </head>
@@ -420,6 +489,26 @@ def build_seo_page(p: dict) -> str:
         <a class="btn pri" href="{DMG_ARM64}"> Download macOS (.dmg)</a>
         <a class="btn" href="{WIN_EXE}">⊞ Download Windows (.exe)</a>
         <a class="btn dark" href="./web-demo/index.html">⚡ Launch Zero-Install Web Demo</a>
+      </div>
+      <div class="brew-box">
+        <span>brew tap zhanghucheng/patentgrow https://github.com/zhanghucheng/patentgrow &amp;&amp; brew install --cask patentgrow</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Side-by-Side: Cloud Patent SaaS vs PatentGrow v{VERSION}</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Dimension</th><th>Cloud Legal AI SaaS ($350–$650/mo)</th><th>PatentGrow v{VERSION} Desktop</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Unpublished Code Privacy</strong></td><td>Uploads source &amp; specs to vendor cloud</td><td class="win">Read-only local Rust SHA-256 vault + Air-Gapped Ollama</td></tr>
+            <tr><td><strong>Prior-Art Verification</strong></td><td>Paid database add-ons or hallucinated citations</td><td class="win">Keyless Google Patents &amp; CNIPA channels + verified matrix</td></tr>
+            <tr><td><strong>Disclosure &amp; Figure Handoff</strong></td><td>Locked web editor or unformatted Markdown</td><td class="win">Clean 7-chapter OOXML .docx + offline .drawio &amp; .svg figures</td></tr>
+            <tr><td><strong>Pricing &amp; Seat Model</strong></td><td>$4,200–$10,000+/yr sales-gated contracts</td><td class="win">$0 Free Edition · $19/mo or $149/yr instant self-serve Pro</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 

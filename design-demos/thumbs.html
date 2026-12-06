@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PatentGrow — Six Design Candidates Overview (Huashu Three-Directions Gate)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #141619;
+      color: #F2F4F7;
+      font-family: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+      padding: 36px 40px 48px;
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #2A2F37;
+    }
+    .sheet-head h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .sheet-head p {
+      font-size: 14px;
+      color: #9AA3B2;
+      margin-top: 6px;
+    }
+    .sheet-legend {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: #A7F3D0;
+      background: #064E3B;
+      padding: 6px 12px;
+      border-radius: 4px;
+    }
+    .thumbs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .thumb-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .thumb-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+    .thumb-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: #262B35;
+      color: #94A3B8;
+    }
+    .thumb-badge.selected {
+      background: #10B981;
+      color: #051B14;
+      font-weight: 600;
+    }
+    .thumb-frame {
+      width: 100%;
+      height: 300px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid #2E3440;
+    }
+
+    /* Candidate 1: Harvey Editorial Serif + Slate Workbench */
+    .c1 {
+      background: #FFFFFF;
+      color: #111615;
+      padding: 18px 20px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .c1-nav {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #434E4B;
+      border-bottom: 1px solid #E2E7E5;
+      padding-bottom: 8px;
+    }
+    .c1-hero {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 14px;
+      padding: 12px 0;
+      align-items: end;
+    }
+    .c1-hero h2 {
+      font-family: "Newsreader", serif;
+      font-size: 27px;
+      line-height: 1.08;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .c1-cta-col p {
+      font-size: 11px;
+      color: #434E4B;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .c1-btn {
+      display: inline-block;
+      background: #162420;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 12px;
+    }
+    .c1-mat {
+      background: #162420;
+      padding: 12px 12px 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .c1-wb {
+      background: #FAFBF9;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 110px 1fr 125px;
+      border: 1px solid #2B3D38;
+      color: #141A18;
+      font-size: 10px;
+    }
+    .c1-wb-side {
+      background: #1E2E29;
+      color: #D7E2DF;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .c1-wb-doc {
+      padding: 8px 10px;
+      background: #FFFFFF;
+    }
+    .c1-wb-trace {
+      padding: 8px;
+      border-left: 1px solid #E3E8E6;
+      background: #F4F7F5;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9px;
+    }
+
+    /* Candidate 2: Obsidian Dark Evidence Graph Vault */
+    .c2 {
+      background: #0B0C10;
+      color: #F3F5F8;
+      padding: 18px 20px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .c2-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #9CA3AF;
+    }
+    .c2-hero {
+      padding: 10px 0 12px;
+    }
+    .c2-hero h2 {
+      font-family: "Schibsted Grotesk", sans-serif;
+      font-size: 24px;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+    .c2-sub {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .c2-btn {
+      background: #10B981;
+      color: #06130E;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 5px;
+    }
+    .c2-win {
+      background: #13151C;
+      border: 1px solid #262B38;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 112px 1fr 120px;
+      overflow: hidden;
+      font-size: 10px;
+    }
+    .c2-files {
+      background: #0F1117;
+      border-right: 1px solid #222734;
+      padding: 8px;
+      color: #94A3B8;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .c2-files .act { color: #10B981; background: #152521; padding: 3px 5px; border-radius: 3px; }
+    .c2-doc {
+      border-left: 1px solid #222734;
+      padding: 8px;
+      color: #CBD5E1;
+      font-size: 9.5px;
+    }
+
+    /* Candidate 3: Prussian Cyanotype Blueprint & FIG. 1 Gazette */
+    .c3 {
+      background: #0E3460;
+      color: #F4F8FD;
+      display: grid;
+      grid-template-rows: 30px 1fr;
+    }
+    .c3-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 14px;
+      border-bottom: 1px solid rgba(148, 197, 255, 0.25);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      color: #D2E4FA;
+    }
+    .c3-body {
+      display: grid;
+      grid-template-columns: 48% 52%;
+    }
+    .c3-left {
+      padding: 14px;
+      border-right: 1px solid rgba(148, 197, 255, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .c3-left h2 {
+      font-family: "Archivo", sans-serif;
+      font-size: 22px;
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 4px;
+      color: #FFFFFF;
+    }
+    .c3-left p {
+      font-size: 11px;
+      color: #C4D9F2;
+      line-height: 1.4;
+    }
+    .c3-btn {
+      background: #FFFFFF;
+      color: #0B1F3A;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 12px;
+      align-self: flex-start;
+    }
+    .c3-right {
+      background: #FFFFFF;
+      color: #0B1F3A;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Candidate 4: Scholarly Twin-Page Monograph (Backup) */
+    .c4 {
+      background: #EDE8DE;
+      color: #182232;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .c4-spread {
+      width: 100%;
+      height: 100%;
+      background: #FAF7F0;
+      border: 1px solid #D3CBBF;
+      box-shadow: 0 8px 20px rgba(24,34,50,0.08);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .c4-page {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .c4-page:first-child {
+      border-right: 1px solid #DDD5C7;
+      background: linear-gradient(90deg, #FAF7F0 92%, #EFE9DC 100%);
+    }
+    .c4-page h2 {
+      font-family: "Newsreader", serif;
+      font-size: 21px;
+      line-height: 1.15;
+    }
+
+    /* Candidate 5: Indigo Luminous Bento (Backup) */
+    .c5 {
+      background: #08090D;
+      color: #F4F5F8;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .c5-head {
+      text-align: center;
+    }
+    .c5-head h2 {
+      font-family: "Schibsted Grotesk", sans-serif;
+      font-size: 21px;
+      letter-spacing: -0.02em;
+    }
+    .c5-bento {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 8px;
+    }
+    .c5-card {
+      background: linear-gradient(180deg, #141622 0%, #0E1018 100%);
+      border: 1px solid #282D46;
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .c5-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #7C86FF;
+    }
+
+    /* Candidate 6: Experimental Structural Glyph Poster (Backup) */
+    .c6 {
+      background: #ECE9E2;
+      color: #151515;
+      display: grid;
+      grid-template-columns: 46% 54%;
+      padding: 16px;
+      gap: 14px;
+    }
+    .c6-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .c6-right h2 {
+      font-family: "Archivo", "Noto Sans SC", sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.08;
+    }
+    .c6-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      border-top: 2px solid #151515;
+      padding-top: 8px;
+      font-size: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="sheet-head">
+    <div>
+      <h1>PatentGrow v0.6.0 — Six Website Candidates (Huashu 3-Directions Gate)</h1>
+      <p>All candidates default strictly to English (EN / 中文 live switch) and replace static screenshots with live vector workbench components.</p>
+    </div>
+    <span class="sheet-legend">SELECTED: #1 (dir-1) / #2 (dir-2) / #3 (dir-3)</span>
+  </header>
+
+  <section class="thumbs-grid">
+    <!-- Thumb 1 -->
+    <div class="thumb-wrap">
+      <div class="thumb-meta">
+        <strong>1. Frontier IP Counsel Editorial (harvey.ai)</strong>
+        <span class="thumb-badge selected">SELECTED → dir-1.html</span>
+      </div>
+      <div class="thumb-frame c1" data-thumb="1">
+        <div class="c1-nav">
+          <strong>[§] PatentGrow</strong>
+          <span>Workbench &nbsp; Standards &nbsp; Pricing &nbsp; [EN | 中文]</span>
+        </div>
+        <div class="c1-hero">
+          <h2>Turn Local R&amp;D Repositories into Counsel-Ready Disclosures</h2>
+          <div class="c1-cta-col">
+            <p>Read-only SHA-256 vault, USPTO/EPO &amp; CNIPA DOCX, and native monochrome figures.</p>
+            <span class="c1-btn">Download for macOS</span>
+          </div>
+        </div>
+        <div class="c1-mat">
+          <div class="c1-wb">
+            <div class="c1-wb-side">
+              <strong style="color:#fff">PAT-2026-0012</strong>
+              <span>1. Evidence Vault</span>
+              <span>2. Prior-Art Matrix</span>
+              <span style="color:#86EFAC">3. 7-Sec Disclosure</span>
+              <span>4. FIG. 1 Canvas</span>
+            </div>
+            <div class="c1-wb-doc">
+              <div style="font-size:9px;color:#184E3B;font-weight:700">USPTO / EPO DISCLOSURE DRAFT</div>
+              <strong style="font-size:11px;display:block;margin:3px 0">Multi-Sensor Hardware Clock Alignment</strong>
+              <p style="color:#4B5563;line-height:1.35">1. Technical Field: Unified FPGA clock latch &amp; lock-free dual-buffer pairing across heterogeneous sensors.</p>
+              <svg viewBox="0 0 220 48" width="100%" height="44" style="margin-top:5px">
+                <rect x="4" y="10" width="54" height="28" fill="#fff" stroke="#111" stroke-width="1.2"/>
+                <text x="31" y="27" font-size="8" text-anchor="middle" fill="#111">Clock 101</text>
+                <line x1="58" y1="24" x2="84" y2="24" stroke="#111" stroke-width="1.2"/>
+                <rect x="84" y="10" width="60" height="28" fill="#fff" stroke="#111" stroke-width="1.2"/>
+                <text x="114" y="27" font-size="8" text-anchor="middle" fill="#111">FPGA 102</text>
+                <line x1="144" y1="24" x2="168" y2="24" stroke="#111" stroke-width="1.2"/>
+                <rect x="168" y="10" width="48" height="28" fill="#fff" stroke="#111" stroke-width="1.2"/>
+                <text x="192" y="27" font-size="8" text-anchor="middle" fill="#111">Buf 106</text>
+              </svg>
+            </div>
+            <div class="c1-wb-trace">
+              <div style="color:#184E3B;font-weight:700">SHA-256 TRACE</div>
+              <div style="margin-top:4px">Dual_Buffer.md<br/>#8f3c...91a2</div>
+              <div style="margin-top:4px">Pipeline_V3.rs<br/>#4b10...e704</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thumb 2 -->
+    <div class="thumb-wrap">
+      <div class="thumb-meta">
+        <strong>2. Local-First Evidence Vault Dark (obsidian.md)</strong>
+        <span class="thumb-badge selected">SELECTED → dir-2.html</span>
+      </div>
+      <div class="thumb-frame c2" data-thumb="2">
+        <div class="c2-top">
+          <strong style="color:#F3F5F8">[§] PatentGrow</strong>
+          <span>Vault &nbsp; Prior Art &nbsp; Air-Gapped LLMs &nbsp; [EN / 中文]</span>
+        </div>
+        <div class="c2-hero">
+          <h2>Your Private R&amp;D Vault for Traceable Patent Disclosures.</h2>
+          <div class="c2-sub">
+            <span class="c2-btn">Download for macOS</span>
+            <span style="font-size:11px;color:#94A3B8">Windows x64 / Web Demo</span>
+          </div>
+        </div>
+        <div class="c2-win">
+          <div class="c2-files">
+            <div class="act">Pipeline_V3.rs</div>
+            <div>Dual_Buffer.md</div>
+            <div>Benchmark.csv</div>
+            <div style="margin-top:6px;color:#64748B">60_Disclosure/</div>
+            <div>PAT-2026-0012</div>
+          </div>
+          <svg viewBox="0 0 230 140" width="100%" height="100%" style="background:#11131A">
+            <line x1="48" y1="36" x2="115" y2="68" stroke="#10B981" stroke-width="1.5"/>
+            <line x1="48" y1="98" x2="115" y2="68" stroke="#8B7CFF" stroke-width="1.2"/>
+            <line x1="115" y1="68" x2="186" y2="42" stroke="#10B981" stroke-width="1.5"/>
+            <line x1="115" y1="68" x2="186" y2="102" stroke="#10B981" stroke-width="1.5"/>
+            <circle cx="48" cy="36" r="8" fill="#10B981"/>
+            <text x="48" y="54" font-size="8" fill="#CBD5E1" text-anchor="middle">.rs SHA256</text>
+            <circle cx="48" cy="98" r="7" fill="#8B7CFF"/>
+            <text x="48" y="115" font-size="8" fill="#94A3B8" text-anchor="middle">Sync.md</text>
+            <rect x="86" y="54" width="58" height="28" rx="5" fill="#182B26" stroke="#10B981" stroke-width="1.4"/>
+            <text x="115" y="71" font-size="8.5" fill="#A7F3D0" text-anchor="middle">PAT-0012</text>
+            <circle cx="186" cy="42" r="8" fill="#F3F5F8"/>
+            <text x="186" y="60" font-size="8" fill="#CBD5E1" text-anchor="middle">USPTO DOCX</text>
+            <circle cx="186" cy="102" r="8" fill="#10B981"/>
+            <text x="186" y="120" font-size="8" fill="#CBD5E1" text-anchor="middle">FIG.1 SVG</text>
+          </svg>
+          <div class="c2-doc">
+            <strong style="color:#10B981;display:block">AI READY · OLLAMA</strong>
+            <p style="margin-top:4px;line-height:1.35">7/7 Sections mapped to local source hashes. Zero cloud lock-in.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thumb 3 -->
+    <div class="thumb-wrap">
+      <div class="thumb-meta">
+        <strong>3. Swiss Patent Gazette &amp; FIG. 1 Blueprint</strong>
+        <span class="thumb-badge selected">SELECTED → dir-3.html</span>
+      </div>
+      <div class="thumb-frame c3" data-thumb="3">
+        <div class="c3-bar">
+          <strong>[§] PATENTGROW · SPEC V0.6.0</strong>
+          <span>USPTO / EPO / CNIPA &nbsp; [EN | 中文]</span>
+        </div>
+        <div class="c3-body">
+          <div class="c3-left">
+            <div>
+              <span style="font-family:monospace;font-size:10px;color:#93C5FD">[54] INVENTION WORKBENCH</span>
+              <h2>From Source Code to Patent Specification.</h2>
+            </div>
+            <p>[57] Click any numeral on FIG. 1 to inspect its hardware claim element and SHA-256 R&amp;D source proof.</p>
+            <span class="c3-btn">Download for macOS</span>
+          </div>
+          <div class="c3-right">
+            <div style="display:flex;justify-content:space-between;font-family:monospace;font-size:9.5px;color:#334760">
+              <span>SHEET 1 OF 3</span>
+              <span style="color:#0050C8;font-weight:700">ACTIVE: 102 FPGA</span>
+            </div>
+            <svg viewBox="0 0 210 175" width="100%" height="185">
+              <rect x="8" y="60" width="52" height="44" fill="#fff" stroke="#0B1F3A" stroke-width="1.5"/>
+              <text x="34" y="80" font-size="8.5" text-anchor="middle" fill="#0B1F3A">Clock</text>
+              <text x="34" y="93" font-size="9" font-family="monospace" font-weight="700" text-anchor="middle" fill="#0050C8">101</text>
+              <line x1="60" y1="82" x2="82" y2="82" stroke="#0B1F3A" stroke-width="1.5"/>
+              <rect x="82" y="38" width="62" height="88" fill="#EBF3FF" stroke="#0050C8" stroke-width="2"/>
+              <text x="113" y="68" font-size="9" font-weight="700" text-anchor="middle" fill="#0B1F3A">HW Counter</text>
+              <text x="113" y="84" font-size="9.5" font-family="monospace" font-weight="700" text-anchor="middle" fill="#0050C8">102 · FPGA</text>
+              <text x="113" y="106" font-size="7.5" text-anchor="middle" fill="#334760">Latch &amp; Pair</text>
+              <line x1="144" y1="58" x2="162" y2="34" stroke="#0B1F3A" stroke-width="1.4"/>
+              <line x1="144" y1="106" x2="162" y2="128" stroke="#0B1F3A" stroke-width="1.4"/>
+              <rect x="162" y="16" width="44" height="36" fill="#fff" stroke="#0B1F3A" stroke-width="1.4"/>
+              <text x="184" y="37" font-size="8" text-anchor="middle" fill="#0B1F3A">Sensor 103</text>
+              <rect x="162" y="110" width="44" height="36" fill="#fff" stroke="#0B1F3A" stroke-width="1.4"/>
+              <text x="184" y="131" font-size="8" text-anchor="middle" fill="#0B1F3A">Buffer 106</text>
+            </svg>
+            <div style="font-family:monospace;font-size:9px;color:#334760;text-align:center">FIG. 1 — Interactive Patent Block Schematic</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thumb 4 (Backup) -->
+    <div class="thumb-wrap">
+      <div class="thumb-meta">
+        <strong>4. Scholarly Twin-Page Monograph (Lü Jingren × Stripe Press)</strong>
+        <span class="thumb-badge">BACKUP CANDIDATE</span>
+      </div>
+      <div class="thumb-frame c4" data-thumb="4">
+        <div class="c4-spread">
+          <div class="c4-page">
+            <span style="font-family:monospace;font-size:9.5px;color:#6B7280">VERSO · LOCAL R&amp;D EVIDENCE</span>
+            <pre style="font-family:monospace;font-size:9.5px;background:#F2EDE2;padding:8px;color:#182232;line-height:1.45">// Pipeline_Core_V3.rs
+pub fn latch_clock(pulse: u64) {
+  dual_buf.swap_atomic(pulse);
+}</pre>
+            <div style="font-size:10px;color:#525866">SHA-256 Verified · Read-Only Disk</div>
+          </div>
+          <div class="c4-page">
+            <span style="font-family:monospace;font-size:9.5px;color:#991B1B">RECTO · INVENTION DISCLOSURE</span>
+            <h2>From Engineering Code to Counsel-Ready Folio.</h2>
+            <p style="font-size:10.5px;color:#475569;line-height:1.4">Dual-standard USPTO/EPO &amp; CNIPA 7-section disclosures compiled on your machine.</p>
+            <span style="background:#182232;color:#fff;font-size:10.5px;padding:6px 10px;align-self:flex-start">Download PatentGrow v0.6</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thumb 5 (Backup) -->
+    <div class="thumb-wrap">
+      <div class="thumb-meta">
+        <strong>5. Luminous Indigo Bento Stage (Roulette Web #13)</strong>
+        <span class="thumb-badge">BACKUP CANDIDATE</span>
+      </div>
+      <div class="thumb-frame c5" data-thumb="5">
+        <div class="c5-head">
+          <h2>Local-First AI Patent Engineering Workbench</h2>
+          <p style="font-size:11px;color:#94A3B8;margin-top:4px">Mine candidates, verify prior art, and export DOCX + Draw.io figures.</p>
+        </div>
+        <div class="c5-bento">
+          <div class="c5-card">
+            <span style="font-size:10px;color:#94A3B8">CANDIDATE READINESS</span>
+            <span class="c5-num">88%</span>
+            <span style="font-size:10px;color:#CBD5E1">PAT-2026-0012 · 7/7 Sections</span>
+          </div>
+          <div class="c5-card">
+            <span style="font-size:10px;color:#94A3B8">PRIOR ART</span>
+            <svg viewBox="0 0 100 50" width="100%" height="46">
+              <rect x="6" y="24" width="16" height="22" fill="#3B426E"/>
+              <rect x="30" y="14" width="16" height="32" fill="#5E6AD2"/>
+              <rect x="54" y="6" width="16" height="40" fill="#7C86FF"/>
+              <rect x="78" y="18" width="16" height="28" fill="#4F589E"/>
+            </svg>
+            <span style="font-size:10px;color:#CBD5E1">USPTO / EPO / CNIPA</span>
+          </div>
+          <div class="c5-card">
+            <span style="font-size:10px;color:#94A3B8">AIR-GAPPED</span>
+            <strong style="font-size:13px;color:#E2E8F0">Ollama + BYOK</strong>
+            <span style="background:#5E6AD2;color:#fff;font-size:10px;padding:5px 8px;border-radius:4px;text-align:center">Download macOS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thumb 6 (Backup) -->
+    <div class="thumb-wrap">
+      <div class="thumb-meta">
+        <strong>6. Structural Patent Glyph Poster (Roulette East #5)</strong>
+        <span class="thumb-badge">BACKUP CANDIDATE</span>
+      </div>
+      <div class="thumb-frame c6" data-thumb="6">
+        <svg viewBox="0 0 180 240" width="100%" height="100%">
+          <rect x="18" y="18" width="26" height="204" fill="#151515"/>
+          <rect x="18" y="18" width="76" height="24" fill="#151515"/>
+          <rect x="18" y="198" width="76" height="24" fill="#151515"/>
+          <rect x="78" y="58" width="28" height="124" fill="#D9381E"/>
+          <rect x="122" y="42" width="42" height="42" fill="none" stroke="#151515" stroke-width="8"/>
+          <line x1="106" y1="120" x2="144" y2="120" stroke="#D9381E" stroke-width="8"/>
+          <rect x="122" y="156" width="42" height="42" fill="#151515"/>
+        </svg>
+        <div class="c6-right">
+          <div>
+            <span style="font-family:monospace;font-size:10px;color:#D9381E">PATENTGROW · 4 STRUCTURAL STROKES</span>
+            <h2 style="margin-top:6px">Deconstruct Code into Patent Claims.</h2>
+            <p style="font-size:11px;color:#3F3F46;margin-top:6px;line-height:1.4">Every claim traced to a local SHA-256 source block. English &amp; Chinese dual-norm DOCX.</p>
+          </div>
+          <div>
+            <div class="c6-steps">
+              <div><strong>1</strong><br/>Vault</div>
+              <div><strong>2</strong><br/>Search</div>
+              <div><strong style="color:#D9381E">3</strong><br/>Draft</div>
+              <div><strong>4</strong><br/>Figure</div>
+            </div>
+            <span style="display:inline-block;margin-top:10px;background:#151515;color:#fff;font-size:10.5px;font-weight:700;padding:6px 12px">Download v0.6.0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

@@ -10,7 +10,7 @@
   <meta property="og:title" content="专利技术交底书 AI 自动生成与本地代码挖掘软件（七章标准 Word 导出）— PatentGrow v0.6.0" />
   <meta property="og:description" content="面向国内研发工程师、专精特新企业与高校课题组的本地专利自生长桌面客户端：Rust 只读解析代码/PDF/Word，内置 DeepSeek/GLM/Kimi/通义千问与免 Key 查新，直出代理师交接级 DOCX 与黑白专利附图。" />
   <meta property="og:url" content="https://patentgrow.meloza.app/zhuanli-jiaodishu-ai-shengcheng.html" />
-  <meta property="og:image" content="https://patentgrow.meloza.app/assets/social-preview.png" />
+
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PatentGrow", "softwareVersion": "0.6.0", "operatingSystem": "macOS 11+, Windows 10/11", "applicationCategory": "DeveloperApplication", "url": "https://patentgrow.meloza.app/zhuanli-jiaodishu-ai-shengcheng.html", "downloadUrl": "https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg", "offers": [{"@type": "Offer", "name": "PatentGrow Community Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "PatentGrow Pro Monthly", "price": "19.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_3PtNu6GlDdUBUUAtAKs8IT"}, {"@type": "Offer", "name": "PatentGrow Pro Annual", "price": "149.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_2veyBtBsNh2J8F1tVlSgrv"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "导出的 Word 技术交底书符合国内专利代理所交接规范吗？", "acceptedAnswer": {"@type": "Answer", "text": "完全对齐。系统内置真实交底书 OOXML 样式模板（宋体/黑体标准字号、首行缩进与行距），自动剔除内部命名说明与现有专利号引用，并将内部证据溯源表与正文分开导出，可直接发给专利代理师撰写正式申请文件。"}}, {"@type": "Question", "name": "国内网络环境下如何配置大模型与专利检索？", "acceptedAnswer": {"@type": "Answer", "text": "客户端内置 DeepSeek、智谱 GLM、Kimi（月之暗面）、阿里云百炼通义千问一键预设（仅填 API Key 即可），同时支持 Ollama 本机纯离线模型；专利查新无需配置搜索 Key 即可自动调用多路公开检索与国内公开号核验通道。"}}]}</script>
   <style>
@@ -184,10 +184,9 @@ footer {
     </section>
 
     <section class="section">
-      <h2>Real Desktop Workbench Preview</h2>
-      <div class="shot-frame">
-        <img src="./assets/disclosure.png" alt="不上传核心代码，从本地研发文件夹一键挖掘发明点并生成标准七章《技术交底书》。" />
-      </div>
+      <h2>Explore the Interactive Workbench</h2>
+      <p>Follow the evidence-to-disclosure workflow through an interactive illustration with sample data. Switch between English and Chinese on the main page.</p>
+      <div class="btn-row"><a class="btn pri" href="./index.html#workbench">Explore the illustrated workflow</a><a class="btn" href="./git-invention-evidence-guide.html">Read the Git evidence guide</a></div>
     </section>
 
     <section class="section">
@@ -240,6 +239,6 @@ footer {
     </footer>
     
   </div>
-  <script data-meloza-analytics="patentgrow">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='patentgrow',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+<script data-meloza-analytics="patentgrow">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='patentgrow',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
 </body>
 </html>

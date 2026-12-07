@@ -473,7 +473,7 @@ def build_seo_page(p: dict) -> str:
   <meta property="og:title" content="{p["title"]}" />
   <meta property="og:description" content="{p["desc"]}" />
   <meta property="og:url" content="{canonical}" />
-  <meta property="og:image" content="{SITE_URL}/assets/social-preview.png" />
+
   <script type="application/ld+json">{json.dumps(sw_ld, ensure_ascii=False)}</script>
   <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
   <style>{CSS}</style>
@@ -513,10 +513,9 @@ def build_seo_page(p: dict) -> str:
     </section>
 
     <section class="section">
-      <h2>Real Desktop Workbench Preview</h2>
-      <div class="shot-frame">
-        <img src="{p["shot"]}" alt="{p["h1"]}" />
-      </div>
+      <h2>Explore the Interactive Workbench</h2>
+      <p>Follow the evidence-to-disclosure workflow through an interactive illustration with sample data. Switch between English and Chinese on the main page.</p>
+      <div class="btn-row"><a class="btn pri" href="./index.html#workbench">Explore the illustrated workflow</a><a class="btn" href="./git-invention-evidence-guide.html">Read the Git evidence guide</a></div>
     </section>
 
     <section class="section">
@@ -636,9 +635,12 @@ def main() -> None:
         encoding="utf-8",
     )
 
+    (DOCS / "git-invention-evidence-guide.html").write_text((ROOT / "templates" / "git-evidence-guide.html").read_text(encoding="utf-8"), encoding="utf-8")
+
     indexed_urls = [
         f"{SITE_URL}/",
         f"{SITE_URL}/web-demo/index.html",
+        f"{SITE_URL}/git-invention-evidence-guide.html",
         *[f'{SITE_URL}/{p["slug"]}.html' for p in SEO_PAGES],
     ]
     today = date.today().isoformat()
@@ -677,6 +679,7 @@ def main() -> None:
 - **PatentGrow Pro Annual ($149/yr — Save 35%)**: {CREEM_ANNUAL}
 
 ## Core Guides & Comparisons
+- [Git commits to invention evidence]({SITE_URL}/git-invention-evidence-guide.html): Bilingual evidence-first engineering review guide.
 {seo_bullets}
 
 ## Sister Meloza Products
@@ -687,6 +690,12 @@ def main() -> None:
 """,
         encoding="utf-8",
     )
+    # Preserve the established aggregate visitor beacon on every generated HTML page.
+    beacon = (ROOT / "templates" / "analytics.html").read_text(encoding="utf-8").strip()
+    for page in DOCS.glob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        if 'data-meloza-analytics="patentgrow"' not in html and "</body>" in html:
+            page.write_text(html.replace("</body>", beacon + "\n</body>"), encoding="utf-8")
     print(json.dumps({"ok": True, "indexedUrls": len(indexed_urls)}))
 
 

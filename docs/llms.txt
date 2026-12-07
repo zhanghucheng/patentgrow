@@ -17,6 +17,7 @@
 - **PatentGrow Pro Annual ($149/yr — Save 35%)**: https://www.creem.io/product/prod_2veyBtBsNh2J8F1tVlSgrv
 
 ## Core Guides & Comparisons
+- [Git commits to invention evidence](https://patentgrow.meloza.app/git-invention-evidence-guide.html): Bilingual evidence-first engineering review guide.
 - [Best Local-First AI Patent Drafting & Invention Disclosure Software (2026) — PatentGrow v0.6.0](https://patentgrow.meloza.app/ai-patent-drafting-software-local-first.html): Compare cloud AI patent drafting tools ($300+/mo) vs PatentGrow: local-first Tauri + Rust R&D repo scanner, keyless prior-art search, 7-chapter DOCX invention disclosures, and offline Draw.io figures.
 - [Lightweight Local-First PatSnap & Questel Orbit Alternative for R&D Teams — PatentGrow](https://patentgrow.meloza.app/patsnap-orbit-prior-art-search-alternative.html): Need a practical PatSnap or Orbit alternative for engineering teams? PatentGrow runs keyless Google Patents & public patent retrieval, builds feature comparison matrices, and exports 7-section search reports.
 - [Invention Disclosure Form (IDF) & 7-Chapter DOCX Generator from Source Code — PatentGrow](https://patentgrow.meloza.app/invention-disclosure-template-docx-generator.html): Stop staring at blank Invention Disclosure Forms. Point PatentGrow at your local project folder to extract technical problems, step-by-step embodiments (S101/S102), and export styled DOCX files.

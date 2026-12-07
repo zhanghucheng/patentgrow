@@ -35,6 +35,7 @@ node examples/audit_patent_readiness.mjs /path/to/your/repo
 [Explore the bilingual interactive workbench illustration](https://patentgrow.meloza.app/#workbench) or [try the live web demo](https://patentgrow.meloza.app/web-demo/).
 
 ## High-Intent Patent Engineering & Comparison Guides
+- [Git commits to invention evidence (EN / 中文)](https://patentgrow.meloza.app/git-invention-evidence-guide.html)
 - [Local-First Solve Intelligence, Rowan Patents & Specifio Alternative ($19/mo vs $450+/mo)](https://patentgrow.meloza.app/solve-intelligence-rowan-specifio-alternative.html)
 - [USPTO Provisional Patent & Software Invention Disclosure Workbench for Founders & CTOs](https://patentgrow.meloza.app/uspto-provisional-patent-application-software-developers.html)
 - [Keyless Google Patents Prior-Art Search & Technical Feature Comparison Matrix Tool](https://patentgrow.meloza.app/prior-art-claim-chart-feature-matrix-generator.html)

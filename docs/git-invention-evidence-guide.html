@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git commits to invention disclosure: an evidence-first R&D guide | PatentGrow</title>
+<meta name="description" content="A practical bilingual guide to turning committed engineering changes into verifiable invention disclosure evidence, without confusing a code diff with patentability.">
+<link rel="canonical" href="https://patentgrow.meloza.app/git-invention-evidence-guide.html">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17241e;background:#fff;font:16px/1.7 system-ui,sans-serif}a{color:#184e3b}header,main,footer{max-width:1040px;margin:auto;padding:24px 32px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dce4df;gap:16px}header a{display:flex;align-items:center;gap:9px;font-weight:700;text-decoration:none;color:#17241e}header img{width:30px}button{font:inherit;background:#fff;border:1px solid #aab9b0;padding:7px 13px;border-radius:3px;cursor:pointer}button[aria-pressed=true]{background:#184e3b;color:white}main{padding-top:64px;padding-bottom:80px}h1,h2{font-family:Georgia,"Songti SC",serif;font-weight:500;line-height:1.17}h1{font-size:clamp(35px,6vw,63px);max-width:880px;margin:0 0 24px}h2{font-size:31px;margin-top:54px}p,li{max-width:76ch} .lede{font-size:21px;color:#506058}.flow{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #aab9b0;margin:36px 0}.flow div{padding:20px;border-right:1px solid #aab9b0}.flow div:last-child{border:none}.flow strong{display:block}.flow span{font-size:14px;color:#506058}.callout{border-left:4px solid #184e3b;background:#f1f5f2;padding:18px 22px}.cta{display:inline-block;background:#184e3b;color:white;padding:12px 20px;text-decoration:none;font-weight:650;margin-top:20px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checks li{padding:12px 18px;border:1px solid #cfdad3;list-style:none}footer{border-top:1px solid #dce4df;color:#506058}@media(max-width:620px){header,main,footer{padding-left:20px;padding-right:20px}.flow,.checks{grid-template-columns:1fr}.flow div{border-right:0;border-bottom:1px solid #aab9b0}.checks{padding:0}}
+</style>
+</head>
+<body>
+<header><a href="./"><img src="./assets/favicon.svg" alt="">PatentGrow</a><div><button id="en" aria-pressed="true">EN</button> <button id="zh" aria-pressed="false">中文</button></div></header>
+<main id="content-en">
+<h1>From Git commits to invention evidence.</h1>
+<p class="lede">A code change is a useful starting point, not an invention verdict. Build a reviewable trail from engineering history before you write an invention disclosure.</p>
+<div class="flow"><div><strong>Baseline → target</strong><span>Two immutable commit IDs</span></div><div><strong>Evidence review</strong><span>Changed files, mechanisms and tests</span></div><div><strong>Disclosure draft</strong><span>Technical problem, solution and effect</span></div></div>
+<h2>1. Pin the engineering change</h2><p>Select two meaningful local revisions, such as a release before and after a performance improvement. Record their full commit IDs and which files changed. Separate committed changes from pending work; a commit subject alone is not proof of the underlying behavior.</p>
+<h2>2. Separate engineering facts from hypotheses</h2><p>For each promising change, answer four questions and link the supporting material.</p>
+<ul class="checks"><li><strong>Problem</strong><br>What limitation in the previous implementation is observable?</li><li><strong>Mechanism</strong><br>What technical steps or structures address it?</li><li><strong>Effect</strong><br>What test, measurement or reproducible observation supports the result?</li><li><strong>Unknowns</strong><br>What assumptions still need inventor confirmation?</li></ul>
+<h2>3. Prepare the handoff</h2><p>Use a read-only source workspace to collect relevant implementation excerpts, test reports and design notes. Draft the disclosure around the technical problem, mechanism and effects; perform independent prior-art research before making novelty claims. Keep internal evidence paths separate from the counsel-facing draft.</p>
+<div class="callout"><strong>Confidentiality note.</strong> Do not submit unpublished source or confidential keywords to an external model or search service unless authorized. Local inference can keep model inputs on the workstation; public prior-art search requires network access.</div>
+<h2>Try the evidence-first workflow</h2><p>PatentGrow is a local-first desktop workspace for invention candidates, prior-art comparison and editable disclosure drafts. Explore its sample workflow without importing private material.</p><a class="cta" href="./#workbench">Explore the interactive illustration</a>
+</main>
+<main id="content-zh" hidden>
+<h1>从 Git 提交记录，到可核验的发明证据。</h1>
+<p class="lede">代码改动是研发线索，不是发明结论。在撰写技术交底书之前，先把研发演进整理为能够复核的证据链。</p>
+<div class="flow"><div><strong>基线 → 目标</strong><span>两个不可变的提交哈希</span></div><div><strong>证据复核</strong><span>变更文件、技术机制与测试</span></div><div><strong>交底书草稿</strong><span>技术问题、方案与效果</span></div></div>
+<h2>1. 固定研发变化的范围</h2><p>选择两个有意义的本地版本，例如一次性能优化前后的发布标签。记录完整提交哈希和变化文件，区分已提交内容与尚未提交的工作。提交说明本身不能证明技术实现。</p>
+<h2>2. 区分技术事实与待验证假设</h2><p>针对值得深入复核的变更，逐一回答四个问题，并记录支撑材料。</p>
+<ul class="checks"><li><strong>技术问题</strong><br>原有实现存在什么可以观察或验证的限制？</li><li><strong>技术机制</strong><br>哪些步骤或结构针对该限制进行了改进？</li><li><strong>技术效果</strong><br>哪些实验、测量或可复现观察支撑改进效果？</li><li><strong>待确认事项</strong><br>哪些假设需要发明人核实或补测？</li></ul>
+<h2>3. 准备代理师交接</h2><p>在只读材料库中整理相关实现摘录、测试报告和设计说明，围绕技术问题、技术机制与效果形成交底书草稿。对新颖性判断需独立查新，内部证据路径与交给代理师的正文分开存放。</p>
+<div class="callout"><strong>保密提醒：</strong>未经授权，不向外部模型或检索服务提交未公开源码或涉密关键词。使用本地模型可将推理输入保留在工作站；公开专利检索仍需要联网。</div>
+<h2>体验证据驱动工作流</h2><p>PatentGrow 是本地优先的发明点整理、查新对比与交底书工作台。无需导入私密材料，也可以探索示例流程。</p><a class="cta" href="./?lang=zh#workbench">体验交互式工作台示意</a>
+</main>
+<footer><a href="./">PatentGrow</a> · <a href="./privacy.html">Privacy / 隐私</a></footer>
+<script>
+function lang(value){const zh=value==='zh';document.documentElement.lang=zh?'zh-CN':'en';document.getElementById('content-en').hidden=zh;document.getElementById('content-zh').hidden=!zh;document.getElementById('en').setAttribute('aria-pressed',String(!zh));document.getElementById('zh').setAttribute('aria-pressed',String(zh));}document.getElementById('en').onclick=()=>lang('en');document.getElementById('zh').onclick=()=>lang('zh');lang(new URLSearchParams(location.search).get('lang')==='zh'?'zh':'en');
+</script>
+<script data-meloza-analytics="patentgrow">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='patentgrow',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>

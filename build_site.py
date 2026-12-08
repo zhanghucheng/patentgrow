@@ -187,6 +187,8 @@ def footer_html() -> str:
         <a href="./patent-drawing-generator-drawio-svg.html">Draw.io Patent Figures</a>
         <a href="./zhuanli-jiaodishu-ai-shengcheng.html">专利技术交底书AI</a>
         <a href="./gaoxiao-zhuanjingtexin-zhuanli-wajue-gongju.html">专精特新/高校专利挖掘</a>
+        <a href="./chatgpt-claude-patent-drafting-confidentiality-risks.html">ChatGPT Patent Privacy Risks</a>
+        <a href="./powerpatent-ip-com-patent-disclosure-alternative.html">PowerPatent Alternative</a>
         <a href="https://stepcast.meloza.app">StepCast SOP</a>
         <a href="./terms.html">Terms</a>
         <a href="./privacy.html">Privacy</a>
@@ -430,6 +432,30 @@ SEO_PAGES = [
         "faqs": [
             ("实验室或涉密内网完全断网时可以使用吗？", "完全支持。在客户端右上角模型设置中选择内置的「Ollama (本机离线)」预设，即可通过 127.0.0.1:11434 调用本机部署的 Qwen 2.5、DeepSeek-R1 等开源模型，实现零外网字节传输的发明点挖掘与交底书撰写；同时企业年度版兼容离线 Ed25519 设备授权码。"),
             ("团队有多名研发人员与多个课题仓库，如何购买授权？", "免费社区版支持单活跃项目全流程体验；升级 PatentGrow Pro 年度版（$149/年，折合每月仅 $12.4，支持支付宝/信用卡通过 Creem 自动结账秒发激活码）即可解锁无限本地研发仓库、多设备团队激活与 100% 纯净无水印 Word/Draw.io 导出。"),
+        ],
+    },
+    {
+        "slug": "chatgpt-claude-patent-drafting-confidentiality-risks",
+        "title": f"Why Pasting Unpublished Code Into ChatGPT/Claude Risks Patent Novelty — Local Ollama Alternative (PatentGrow v{VERSION})",
+        "h1": "Don't Risk Public Disclosure or IP Leakage by Pasting Unpublished Inventions Into Cloud Chatbots.",
+        "desc": f"Understand the novelty & confidentiality risks of cloud LLMs for pre-filing invention disclosures, and how PatentGrow v{VERSION} runs 100% locally with Ollama + Rust SHA-256 evidence hashing.",
+        "pain": "Many engineers copy unpublished algorithms, system architectures, or experimental benchmarks into consumer ChatGPT/Claude web chats to draft patent disclosures — risking corporate IP policy violations, third-party retention, and hallucinated prior-art citations. PatentGrow keeps your source files strictly local with read-only Rust scanning and built-in localhost Ollama support.",
+        "shot": "./assets/projects.png",
+        "faqs": [
+            ("Can pasting an unpublished invention into a public AI chatbot hurt patentability?", "Using consumer cloud chat tools without zero-retention enterprise agreements can violate corporate NDA/IP policies and create confidentiality disputes before your priority filing date. Running a local desktop client with Ollama (`127.0.0.1:11434`) ensures zero bytes of unpublished R&D data leave your machine."),
+            ("Does PatentGrow still give me structured 7-chapter DOCX disclosures and patent figures offline?", "Yes. PatentGrow v0.6.0 orchestrates 17 specialized patent skills over local Ollama or your own zero-retention API endpoint, exporting attorney-ready 7-chapter OOXML `.docx` files and editable `.drawio` / `.svg` black-and-white drawings."),
+        ],
+    },
+    {
+        "slug": "powerpatent-ip-com-patent-disclosure-alternative",
+        "title": f"Local-First PowerPatent & IP.com Invention Disclosure Alternative ($0 Free / $19/mo) — PatentGrow v{VERSION}",
+        "h1": "Attorney-Ready Invention Disclosures & Prior-Art Matrices Without $5,000/yr Enterprise Portals.",
+        "desc": f"Compare PowerPatent & IP.com vs PatentGrow v{VERSION}: mine inventions straight from local Git repos, run keyless Google Patents prior-art checks, and export 7-chapter DOCX + Draw.io figures for $19/mo or $149/yr.",
+        "pain": "Legacy IP portals like PowerPatent and IP.com lock R&D teams into cloud web forms, manual copy-pasting from engineering repos, and sales-gated enterprise contracts. PatentGrow reads your local code & design docs read-only, links every technical feature to SHA-256 evidence, and delivers clean Word disclosures and editable vector figures in minutes.",
+        "shot": "./assets/disclosure.png",
+        "faqs": [
+            ("How does PatentGrow compare to PowerPatent or IP.com for engineering teams?", "Instead of asking engineers to fill out blank web questionnaires, PatentGrow scans local repositories and technical specs read-only, runs keyless multi-channel prior-art searches, and outputs clean 7-chapter DOCX disclosures + Draw.io/SVG drawings ready for outside patent counsel."),
+            ("What does PatentGrow Pro ($19/mo or $149/yr) include?", "Pro unlocks unlimited local R&D project vaults, 100% watermark-free attorney-ready DOCX and Draw.io/SVG exports, and instant self-serve multi-device activation via Creem."),
         ],
     },
 ]
@@ -683,7 +709,7 @@ def main() -> None:
 {seo_bullets}
 
 ## Sister Meloza Products
-- [StepCast](https://stepcast.meloza.app): 1-Click Auto-Zoom Interactive SOP, Poster PNG, WebM & Dev Bug-Repro Client ($0 Free / $9 Pro).
+- [StepCast](https://stepcast.meloza.app): 1-Click Auto-Zoom Interactive SOP, Poster PNG, Offline GIF89a, WebM & Dev Bug-Repro Client ($0 Free / $29 Lifetime or $9/mo Pro).
 - [MarginKit](https://marginkit.meloza.app): SaaS Payment Fee & LLM API Margin Calculators.
 - [MCPKit](https://mcpkit.meloza.app): Visual MCP Server Config & AI Security Guardrails.
 - [Meloza Studio](https://studio.meloza.app): 24-Hour Productized Landing Page, Prototype & MCP Delivery.

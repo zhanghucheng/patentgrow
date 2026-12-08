@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Pasting Unpublished Code Into ChatGPT/Claude Risks Patent Novelty — Local Ollama Alternative (PatentGrow v0.6.0)</title>
+  <meta name="description" content="Understand the novelty & confidentiality risks of cloud LLMs for pre-filing invention disclosures, and how PatentGrow v0.6.0 runs 100% locally with Ollama + Rust SHA-256 evidence hashing." />
+  <link rel="canonical" href="https://patentgrow.meloza.app/chatgpt-claude-patent-drafting-confidentiality-risks.html" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <meta property="og:title" content="Why Pasting Unpublished Code Into ChatGPT/Claude Risks Patent Novelty — Local Ollama Alternative (PatentGrow v0.6.0)" />
+  <meta property="og:description" content="Understand the novelty & confidentiality risks of cloud LLMs for pre-filing invention disclosures, and how PatentGrow v0.6.0 runs 100% locally with Ollama + Rust SHA-256 evidence hashing." />
+  <meta property="og:url" content="https://patentgrow.meloza.app/chatgpt-claude-patent-drafting-confidentiality-risks.html" />
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PatentGrow", "softwareVersion": "0.6.0", "operatingSystem": "macOS 11+, Windows 10/11", "applicationCategory": "DeveloperApplication", "url": "https://patentgrow.meloza.app/chatgpt-claude-patent-drafting-confidentiality-risks.html", "downloadUrl": "https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg", "offers": [{"@type": "Offer", "name": "PatentGrow Community Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "PatentGrow Pro Monthly", "price": "19.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_3PtNu6GlDdUBUUAtAKs8IT"}, {"@type": "Offer", "name": "PatentGrow Pro Annual", "price": "149.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_2veyBtBsNh2J8F1tVlSgrv"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can pasting an unpublished invention into a public AI chatbot hurt patentability?", "acceptedAnswer": {"@type": "Answer", "text": "Using consumer cloud chat tools without zero-retention enterprise agreements can violate corporate NDA/IP policies and create confidentiality disputes before your priority filing date. Running a local desktop client with Ollama (`127.0.0.1:11434`) ensures zero bytes of unpublished R&D data leave your machine."}}, {"@type": "Question", "name": "Does PatentGrow still give me structured 7-chapter DOCX disclosures and patent figures offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. PatentGrow v0.6.0 orchestrates 17 specialized patent skills over local Ollama or your own zero-retention API endpoint, exporting attorney-ready 7-chapter OOXML `.docx` files and editable `.drawio` / `.svg` black-and-white drawings."}}]}</script>
+  <style>
+:root {
+  --bg: #F4F5F2;
+  --panel: #FFFFFF;
+  --recess: #EAECE6;
+  --ink: #111613;
+  --muted: #4C5650;
+  --border: #C9CFC8;
+  --accent: #184E36;
+  --accent-h: #103826;
+  --accent-soft: #E8F2EC;
+  --amber: #B45309;
+  --mono: "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 20px 20px 80px; }
+header.topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 14px 20px; background: var(--panel); border: 1px solid var(--ink); margin-bottom: 28px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem;
+  color: var(--ink); letter-spacing: -0.02em;
+}
+.brand:hover { text-decoration: none; }
+.badge-ver {
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 700; padding: 2px 7px;
+  border: 1px solid var(--border); background: var(--recess); color: var(--muted);
+}
+nav.navlinks { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; font-size: 0.9rem; font-weight: 600; }
+nav.navlinks a { color: var(--muted); }
+nav.navlinks a:hover { color: var(--ink); text-decoration: none; }
+.lang-btn {
+  font-family: var(--mono); font-size: 0.78rem; font-weight: 700; padding: 6px 11px;
+  border: 1px solid var(--ink); background: var(--recess); color: var(--ink); cursor: pointer;
+}
+.hero {
+  background: var(--panel); border: 1px solid var(--ink); padding: 40px 34px; margin-bottom: 26px;
+}
+.eyebrow {
+  display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 10px;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); margin-bottom: 14px;
+}
+h1 {
+  font-size: clamp(1.95rem, 3.9vw, 2.95rem); line-height: 1.13; letter-spacing: -0.028em;
+  margin-bottom: 14px; max-width: 880px;
+}
+.sub { color: var(--muted); font-size: 1.06rem; max-width: 820px; margin-bottom: 24px; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px;
+  font-weight: 700; font-size: 0.93rem; border: 1px solid var(--ink);
+  background: var(--panel); color: var(--ink); cursor: pointer; border-radius: 3px;
+}
+.btn:hover { background: var(--recess); text-decoration: none; }
+.btn.pri { background: var(--accent); color: #fff; border-color: var(--ink); }
+.btn.pri:hover { background: var(--accent-h); }
+.btn.dark { background: var(--ink); color: #fff; }
+.brew-box {
+  font-family: var(--mono); font-size: 0.82rem; background: #131715; color: #D9F2E4;
+  padding: 11px 14px; border-radius: 3px; display: inline-flex; align-items: center; gap: 12px;
+  flex-wrap: wrap; max-width: 100%; overflow-x: auto; margin-top: 6px;
+}
+.brew-box button {
+  font-family: var(--mono); font-size: 0.75rem; padding: 4px 9px; background: #26332C;
+  color: #fff; border: 1px solid #455B4E; cursor: pointer;
+}
+.trust-row {
+  display: flex; gap: 18px; flex-wrap: wrap; margin-top: 16px; font-size: 0.86rem; color: var(--muted); font-weight: 600;
+}
+.section { background: var(--panel); border: 1px solid var(--border); padding: 30px; margin-bottom: 24px; }
+.section h2 { font-size: 1.45rem; letter-spacing: -0.02em; margin-bottom: 12px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+.tab-btn {
+  padding: 9px 15px; border: 1px solid var(--border); background: var(--recess);
+  font-weight: 700; font-size: 0.88rem; cursor: pointer; color: var(--ink);
+}
+.tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.shot-frame {
+  border: 1px solid var(--ink); background: #fff; overflow: hidden; border-radius: 3px;
+}
+.shot-frame img, .shot-frame video { width: 100%; height: auto; display: block; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 18px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; margin-top: 18px; }
+.card { background: var(--bg); border: 1px solid var(--border); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+.card.featured { background: #fff; border: 2px solid var(--accent); position: relative; }
+.card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+.card p, .card li { font-size: 0.92rem; color: var(--muted); }
+.card ul { padding-left: 18px; margin: 12px 0 18px; display: flex; flex-direction: column; gap: 6px; }
+.price-big { font-size: 2.15rem; font-weight: 800; color: var(--ink); margin: 6px 0; }
+.price-big span { font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-top: 12px; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; background: var(--recess); }
+.win { color: var(--accent); font-weight: 700; }
+.faq-item { border-top: 1px solid var(--border); padding: 15px 0; }
+.faq-item h3 { font-size: 1.02rem; margin-bottom: 6px; }
+.faq-item p { color: var(--muted); font-size: 0.93rem; }
+footer {
+  margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+  font-size: 0.85rem; color: var(--muted);
+}
+[data-lang="zh"] .en-only { display: none !important; }
+[data-lang="en"] .zh-only { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <img src="./assets/favicon.svg" width="26" height="26" alt="PatentGrow" />
+        <span>PatentGrow</span>
+        <span class="badge-ver">v0.6.0</span>
+      </a>
+      <nav class="navlinks">
+        <a href="./web-demo/index.html"><span class="en-only">Live Web Demo</span><span class="zh-only">在线交互工作台</span></a>
+        <a href="./index.html#workflow"><span class="en-only">Workflow</span><span class="zh-only">四步流程</span></a>
+        <a href="./ai-patent-drafting-software-local-first.html"><span class="en-only">vs Cloud AI SaaS</span><span class="zh-only">对比云端AI专利</span></a>
+        <a href="./zhuanli-jiaodishu-ai-shengcheng.html"><span class="en-only">CN Disclosure Guide</span><span class="zh-only">七章交底书指南</span></a>
+        <a href="./index.html#pricing"><span class="en-only">Pricing ($19/mo)</span><span class="zh-only">订阅授权 ($19/月)</span></a>
+        <a class="btn pri" style="padding:7px 13px;font-size:0.84rem;" href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg">
+          <span class="en-only">Download Free</span><span class="zh-only">免费下载客户端</span>
+        </a>
+        <a class="lang-btn" href="./index.html">Home / 首页</a>
+      </nav>
+    </header>
+    
+    <section class="hero">
+      <div class="eyebrow">PATENTGROW v0.6.0 · LOCAL-FIRST DESKTOP CLIENT</div>
+      <h1>Don't Risk Public Disclosure or IP Leakage by Pasting Unpublished Inventions Into Cloud Chatbots.</h1>
+      <p class="sub">Many engineers copy unpublished algorithms, system architectures, or experimental benchmarks into consumer ChatGPT/Claude web chats to draft patent disclosures — risking corporate IP policy violations, third-party retention, and hallucinated prior-art citations. PatentGrow keeps your source files strictly local with read-only Rust scanning and built-in localhost Ollama support.</p>
+      <div class="btn-row">
+        <a class="btn pri" href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg"> Download macOS (.dmg)</a>
+        <a class="btn" href="https://github.com/zhanghucheng/patentgrow/releases/tag/v0.6.0">⊞ Download Windows (.exe)</a>
+        <a class="btn dark" href="./web-demo/index.html">⚡ Launch Zero-Install Web Demo</a>
+      </div>
+      <div class="brew-box">
+        <span>brew tap zhanghucheng/patentgrow https://github.com/zhanghucheng/patentgrow &amp;&amp; brew install --cask patentgrow</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Side-by-Side: Cloud Patent SaaS vs PatentGrow v0.6.0</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Dimension</th><th>Cloud Legal AI SaaS ($350–$650/mo)</th><th>PatentGrow v0.6.0 Desktop</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Unpublished Code Privacy</strong></td><td>Uploads source &amp; specs to vendor cloud</td><td class="win">Read-only local Rust SHA-256 vault + Air-Gapped Ollama</td></tr>
+            <tr><td><strong>Prior-Art Verification</strong></td><td>Paid database add-ons or hallucinated citations</td><td class="win">Keyless Google Patents &amp; CNIPA channels + verified matrix</td></tr>
+            <tr><td><strong>Disclosure &amp; Figure Handoff</strong></td><td>Locked web editor or unformatted Markdown</td><td class="win">Clean 7-chapter OOXML .docx + offline .drawio &amp; .svg figures</td></tr>
+            <tr><td><strong>Pricing &amp; Seat Model</strong></td><td>$4,200–$10,000+/yr sales-gated contracts</td><td class="win">$0 Free Edition · $19/mo or $149/yr instant self-serve Pro</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Explore the Interactive Workbench</h2>
+      <p>Follow the evidence-to-disclosure workflow through an interactive illustration with sample data. Switch between English and Chinese on the main page.</p>
+      <div class="btn-row"><a class="btn pri" href="./index.html#workbench">Explore the illustrated workflow</a><a class="btn" href="./git-invention-evidence-guide.html">Read the Git evidence guide</a></div>
+    </section>
+
+    <section class="section">
+      <h2>Start Free Today — Upgrade Only When You Need Unlimited Vaults</h2>
+      <div class="grid2">
+        <div class="card">
+          <div>
+            <h3>Community Free ($0)</h3>
+            <div class="price-big">$0</div>
+            <p>1 active local R&amp;D project + unlimited Demo Vault + full 17 PI patent skills + DOCX/SVG export with PatentGrow footer.</p>
+          </div>
+          <a class="btn" style="margin-top:16px;justify-content:center;" href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg">Download Free v0.6.0</a>
+        </div>
+        <div class="card featured">
+          <div>
+            <h3>PatentGrow Pro ($19/mo or $149/yr)</h3>
+            <div class="price-big">$149 <span>/ yr (Save 35%)</span></div>
+            <p>Unlimited local R&amp;D vaults, 100% watermark-free attorney-ready DOCX &amp; Draw.io/SVG exports, and instant self-serve multi-device key.</p>
+          </div>
+          <div class="btn-row" style="margin-top:16px;margin-bottom:0;">
+            <a class="btn pri" href="https://www.creem.io/product/prod_2veyBtBsNh2J8F1tVlSgrv">Annual Pro ($149/yr)</a>
+            <a class="btn" href="https://www.creem.io/product/prod_3PtNu6GlDdUBUUAtAKs8IT">Monthly ($19/mo)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Technical FAQ</h2>
+      <div class="faq-item"><h3>Can pasting an unpublished invention into a public AI chatbot hurt patentability?</h3><p>Using consumer cloud chat tools without zero-retention enterprise agreements can violate corporate NDA/IP policies and create confidentiality disputes before your priority filing date. Running a local desktop client with Ollama (`127.0.0.1:11434`) ensures zero bytes of unpublished R&D data leave your machine.</p></div><div class="faq-item"><h3>Does PatentGrow still give me structured 7-chapter DOCX disclosures and patent figures offline?</h3><p>Yes. PatentGrow v0.6.0 orchestrates 17 specialized patent skills over local Ollama or your own zero-retention API endpoint, exporting attorney-ready 7-chapter OOXML `.docx` files and editable `.drawio` / `.svg` black-and-white drawings.</p></div>
+    </section>
+    
+    <footer>
+      <div>© 2026 PatentGrow (patentgrow.meloza.app) · Local-First R&amp;D Invention Disclosure &amp; Prior-Art Desktop Client</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="./ai-patent-drafting-software-local-first.html">Local-First Patent AI</a>
+        <a href="./solve-intelligence-rowan-specifio-alternative.html">Solve Intelligence Alternative</a>
+        <a href="./patsnap-orbit-prior-art-search-alternative.html">PatSnap Alternative</a>
+        <a href="./uspto-provisional-patent-application-software-developers.html">USPTO Provisional Guide</a>
+        <a href="./prior-art-claim-chart-feature-matrix-generator.html">Prior-Art Matrix</a>
+        <a href="./invention-disclosure-template-docx-generator.html">DOCX Disclosure Generator</a>
+        <a href="./patent-drawing-generator-drawio-svg.html">Draw.io Patent Figures</a>
+        <a href="./zhuanli-jiaodishu-ai-shengcheng.html">专利技术交底书AI</a>
+        <a href="./gaoxiao-zhuanjingtexin-zhuanli-wajue-gongju.html">专精特新/高校专利挖掘</a>
+        <a href="./chatgpt-claude-patent-drafting-confidentiality-risks.html">ChatGPT Patent Privacy Risks</a>
+        <a href="./powerpatent-ip-com-patent-disclosure-alternative.html">PowerPatent Alternative</a>
+        <a href="https://stepcast.meloza.app">StepCast SOP</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./refund.html">Refunds</a>
+      </div>
+    </footer>
+    
+  </div>
+<script data-meloza-analytics="patentgrow">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='patentgrow',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>

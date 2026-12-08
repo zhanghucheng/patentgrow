@@ -28,9 +28,11 @@
 - [USPTO Provisional Patent & Software Invention Disclosure Workbench for Founders & CTOs — PatentGrow v0.6.0](https://patentgrow.meloza.app/uspto-provisional-patent-application-software-developers.html): Shipping an AI, robotics, or systems startup? Use PatentGrow v0.6.0 on macOS & Windows to mine patentable mechanisms from Rust/Python/TS/C++ code, verify prior art, and export 7-section DOCX disclosures + black-and-white figures.
 - [Keyless Google Patents Prior-Art Search & Technical Feature Comparison Matrix Tool — PatentGrow v0.6.0](https://patentgrow.meloza.app/prior-art-claim-chart-feature-matrix-generator.html): Run structured multi-query Google Patents & public patent retrieval, inspect full-text claims, and generate side-by-side feature comparison matrices locally with PatentGrow v0.6.0.
 - [专精特新企业与高校课题组本地专利挖掘及七章交底书生成软件（支持离线 Ollama / DeepSeek）— PatentGrow v0.6.0](https://patentgrow.meloza.app/gaoxiao-zhuanjingtexin-zhuanli-wajue-gongju.html): 不把未公开算法、硬件原理图或课题实验表发往外部 SaaS。PatentGrow 桌面客户端支持本机断网 Ollama 与自有 DeepSeek/千问/GLM 密钥，从代码仓一键挖掘高价值发明点并直出国知局七章标准 Word 交底书与黑白附图。
+- [Why Pasting Unpublished Code Into ChatGPT/Claude Risks Patent Novelty — Local Ollama Alternative (PatentGrow v0.6.0)](https://patentgrow.meloza.app/chatgpt-claude-patent-drafting-confidentiality-risks.html): Understand the novelty & confidentiality risks of cloud LLMs for pre-filing invention disclosures, and how PatentGrow v0.6.0 runs 100% locally with Ollama + Rust SHA-256 evidence hashing.
+- [Local-First PowerPatent & IP.com Invention Disclosure Alternative ($0 Free / $19/mo) — PatentGrow v0.6.0](https://patentgrow.meloza.app/powerpatent-ip-com-patent-disclosure-alternative.html): Compare PowerPatent & IP.com vs PatentGrow v0.6.0: mine inventions straight from local Git repos, run keyless Google Patents prior-art checks, and export 7-chapter DOCX + Draw.io figures for $19/mo or $149/yr.
 
 ## Sister Meloza Products
-- [StepCast](https://stepcast.meloza.app): 1-Click Auto-Zoom Interactive SOP, Poster PNG, WebM & Dev Bug-Repro Client ($0 Free / $9 Pro).
+- [StepCast](https://stepcast.meloza.app): 1-Click Auto-Zoom Interactive SOP, Poster PNG, Offline GIF89a, WebM & Dev Bug-Repro Client ($0 Free / $29 Lifetime or $9/mo Pro).
 - [MarginKit](https://marginkit.meloza.app): SaaS Payment Fee & LLM API Margin Calculators.
 - [MCPKit](https://mcpkit.meloza.app): Visual MCP Server Config & AI Security Guardrails.
 - [Meloza Studio](https://studio.meloza.app): 24-Hour Productized Landing Page, Prototype & MCP Delivery.

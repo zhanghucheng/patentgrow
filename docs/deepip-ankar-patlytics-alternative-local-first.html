@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepIP, Ankar &amp; Patlytics Alternative — Local-First Patent Disclosure Workbench | PatentGrow v0.6.0</title>
+  <meta name="description" content="Compare enterprise cloud patent SaaS (DeepIP, Ankar, Patlytics) vs PatentGrow v0.6.0: scan local Git repos with air-gapped Ollama, verify prior art, and export 7-chapter CNIPA/USPTO DOCX disclosures &amp; Draw.io/SVG figures for $19/mo or $149/yr." />
+  <link rel="canonical" href="https://patentgrow.meloza.app/deepip-ankar-patlytics-alternative-local-first.html" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <meta property="og:title" content="DeepIP, Ankar &amp; Patlytics Alternative — Local-First Patent Disclosure Workbench | PatentGrow v0.6.0" />
+  <meta property="og:description" content="Zero cloud source upload, zero enterprise sales calls. Local Tauri 2 + Rust + Ollama patent invention mining and 7-chapter DOCX + SVG disclosure workbench for $19/mo." />
+  <meta property="og:url" content="https://patentgrow.meloza.app/deepip-ankar-patlytics-alternative-local-first.html" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PatentGrow", "softwareVersion": "0.6.0", "operatingSystem": "macOS 11+, Windows 10/11", "applicationCategory": "DeveloperApplication", "url": "https://patentgrow.meloza.app/deepip-ankar-patlytics-alternative-local-first.html", "downloadUrl": "https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg", "offers": [{"@type": "Offer", "name": "PatentGrow Community Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "PatentGrow Pro Monthly", "price": "19.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_3PtNu6GlDdUBUUAtAKs8IT"}, {"@type": "Offer", "name": "PatentGrow Pro Annual", "price": "149.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_2veyBtBsNh2J8F1tVlSgrv"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why choose PatentGrow over DeepIP, Ankar, or Patlytics for R&D teams and startups?", "acceptedAnswer": {"@type": "Answer", "text": "DeepIP, Ankar, and Patlytics target AmLaw 100 firms and Fortune 500 IP departments with cloud-hosted workspaces and custom enterprise contracts. PatentGrow v0.6.0 is a self-serve, local-first desktop app (Tauri 2 + Rust + local Ollama) that reads your local Git repositories without uploading proprietary code, verifies prior art, and exports 7-chapter CNIPA/USPTO DOCX disclosures and SVG figures starting at $0 free or $19/mo ($149/yr)."}}, {"@type": "Question", "name": "Does PatentGrow support air-gapped local models with no API keys?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. PatentGrow ships with built-in local Ollama presets alongside optional BYOK OpenAI, Anthropic, and OpenRouter endpoints, so sensitive pre-filing inventions stay 100% on your machine."}}]}</script>
+  <style>
+:root {
+  --bg: #F4F5F2;
+  --panel: #FFFFFF;
+  --recess: #EAECE6;
+  --ink: #111613;
+  --muted: #4C5650;
+  --border: #C9CFC8;
+  --accent: #184E36;
+  --accent-h: #103826;
+  --accent-soft: #E8F2EC;
+  --mono: "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 20px 20px 80px; }
+header.topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 14px 20px; background: var(--panel); border: 1px solid var(--ink); margin-bottom: 28px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem;
+  color: var(--ink); letter-spacing: -0.02em;
+}
+.brand:hover { text-decoration: none; }
+.badge-ver {
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 700; padding: 2px 7px;
+  border: 1px solid var(--border); background: var(--recess); color: var(--muted);
+}
+nav.navlinks { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; font-size: 0.9rem; font-weight: 600; }
+nav.navlinks a { color: var(--muted); }
+nav.navlinks a:hover { color: var(--ink); text-decoration: none; }
+.lang-btn {
+  font-family: var(--mono); font-size: 0.78rem; font-weight: 700; padding: 6px 11px;
+  border: 1px solid var(--ink); background: var(--recess); color: var(--ink); cursor: pointer;
+}
+.hero {
+  background: var(--panel); border: 1px solid var(--ink); padding: 40px 34px; margin-bottom: 26px;
+}
+.eyebrow {
+  display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 10px;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); margin-bottom: 14px;
+}
+h1 {
+  font-size: clamp(1.95rem, 3.9vw, 2.95rem); line-height: 1.13; letter-spacing: -0.028em;
+  margin-bottom: 14px; max-width: 900px;
+}
+.sub { color: var(--muted); font-size: 1.06rem; max-width: 840px; margin-bottom: 24px; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px;
+  font-weight: 700; font-size: 0.93rem; border: 1px solid var(--ink);
+  background: var(--panel); color: var(--ink); cursor: pointer; border-radius: 3px;
+}
+.btn:hover { background: var(--recess); text-decoration: none; }
+.btn.pri { background: var(--accent); color: #fff; border-color: var(--ink); }
+.btn.pri:hover { background: var(--accent-h); }
+.btn.dark { background: var(--ink); color: #fff; }
+.brew-box {
+  font-family: var(--mono); font-size: 0.82rem; background: #131715; color: #D9F2E4;
+  padding: 11px 14px; border-radius: 3px; display: inline-flex; align-items: center; gap: 12px;
+  flex-wrap: wrap; max-width: 100%; overflow-x: auto; margin-top: 6px;
+}
+.section { background: var(--panel); border: 1px solid var(--border); padding: 30px; margin-bottom: 24px; }
+.section h2 { font-size: 1.45rem; letter-spacing: -0.02em; margin-bottom: 12px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; margin-top: 18px; }
+.card { background: var(--bg); border: 1px solid var(--border); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+.card.featured { background: #fff; border: 2px solid var(--accent); position: relative; }
+.card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+.card p { font-size: 0.92rem; color: var(--muted); }
+.price-big { font-size: 2.15rem; font-weight: 800; color: var(--ink); margin: 6px 0; }
+.price-big span { font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-top: 12px; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; background: var(--recess); }
+.win { color: var(--accent); font-weight: 700; }
+.faq-item { border-top: 1px solid var(--border); padding: 15px 0; }
+.faq-item h3 { font-size: 1.02rem; margin-bottom: 6px; }
+.faq-item p { color: var(--muted); font-size: 0.93rem; }
+footer {
+  margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+  font-size: 0.85rem; color: var(--muted);
+}
+[data-lang="zh"] .en-only { display: none !important; }
+[data-lang="en"] .zh-only { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <img src="./assets/favicon.svg" width="26" height="26" alt="PatentGrow" />
+        <span>PatentGrow</span>
+        <span class="badge-ver">v0.6.0</span>
+      </a>
+      <nav class="navlinks">
+        <a href="./web-demo/index.html"><span class="en-only">Live Web Demo</span><span class="zh-only">在线交互工作台</span></a>
+        <a href="./solve-intelligence-rowan-specifio-alternative.html">vs Solve / Rowan</a>
+        <a href="./patentpal-claimmaster-alternative-local-first.html">vs PatentPal</a>
+        <a href="./zhuanli-jiaodishu-ai-shengcheng.html">CN Disclosure Guide</a>
+        <a href="./index.html#pricing">Pricing ($19/mo)</a>
+        <a class="btn pri" style="padding:7px 13px;font-size:0.84rem;" href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg">Download Free</a>
+        <a class="lang-btn" href="./index.html">Home / 首页</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">PATENTGROW v0.6.0 · DEEPIP, ANKAR &amp; PATLYTICS ALTERNATIVE</div>
+      <h1>The Local-First Alternative to DeepIP, Ankar &amp; Patlytics — Built for R&amp;D Teams That Cannot Upload Source Code to Cloud Patent SaaS.</h1>
+      <p class="sub">Enterprise cloud patent platforms like DeepIP, Ankar, and Patlytics are built for AmLaw 100 procurement cycles, opaque multi-thousand-dollar contracts, and cloud-hosted document processing. PatentGrow v0.6.0 runs natively on your macOS or Windows workstation (Tauri 2 + Rust + local Ollama), scans your Git repositories read-only to mine patentable inventions, verifies prior art across Google Patents &amp; CNIPA, and exports structured 7-chapter DOCX disclosures plus editable Draw.io &amp; SVG diagrams — self-serve from $0 Free or $19/mo ($149/yr).</p>
+      <div class="btn-row">
+        <a class="btn pri" href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg"> Download macOS (.dmg)</a>
+        <a class="btn" href="https://github.com/zhanghucheng/patentgrow/releases/tag/v0.6.0">⊞ Download Windows (.exe)</a>
+        <a class="btn dark" href="./web-demo/index.html">⚡ Launch Zero-Install Web Demo</a>
+      </div>
+      <div class="brew-box">
+        <span>brew tap zhanghucheng/patentgrow https://github.com/zhanghucheng/patentgrow &amp;&amp; brew install --cask patentgrow</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Side-by-Side: DeepIP / Ankar / Patlytics vs PatentGrow v0.6.0</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Capability</th><th>DeepIP / Ankar / Patlytics</th><th>PatentGrow v0.6.0 Desktop</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Source Code &amp; Pre-Filing Privacy</strong></td><td>Cloud-hosted multi-tenant SaaS; requires uploading disclosures to external servers</td><td class="win">100% Local-First Rust Vault + Air-Gapped Ollama (zero source upload)</td></tr>
+            <tr><td><strong>Codebase-to-Disclosure Mining</strong></td><td>Starts from attorney notes, Word docs, or existing claims</td><td class="win">Scans local Git repos (Rust/Python/TS/C++/Go) read-only with SHA-256 evidence hashes</td></tr>
+            <tr><td><strong>Jurisdiction &amp; Bilingual Output</strong></td><td>Primarily US/EU enterprise prosecution workflows</td><td class="win">Native English (USPTO Provisional/Utility) &amp; Chinese (CNIPA 7-Chapter Disclosure)</td></tr>
+            <tr><td><strong>Editable Patent Drawings</strong></td><td>Manual drawing tools or separate illustrator handoff</td><td class="win">Auto-generated black-and-white .drawio &amp; .svg figures with synchronized reference numerals</td></tr>
+            <tr><td><strong>Onboarding &amp; Procurement</strong></td><td>Book-a-demo sales calls, annual enterprise contracts ($5,000–$25,000+/yr)</td><td class="win">Download in 10 seconds · $0 Free Forever (1 vault) · $19/mo or $149/yr self-serve Pro</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Start Mining Patentable Inventions Locally Today</h2>
+      <div class="grid2">
+        <div class="card">
+          <div>
+            <h3>Community Free ($0)</h3>
+            <div class="price-big">$0</div>
+            <p>1 active local R&amp;D project + unlimited Demo Vault + 17 PI patent skills + local Ollama support + DOCX/Markdown/SVG export.</p>
+          </div>
+          <a class="btn" style="margin-top:16px;justify-content:center;" href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg">Download Free v0.6.0</a>
+        </div>
+        <div class="card featured">
+          <div>
+            <h3>PatentGrow Pro ($19/mo or $149/yr)</h3>
+            <div class="price-big">$149 <span>/ yr (Save 35%)</span></div>
+            <p>Unlimited local R&amp;D vaults, 100% watermark-free attorney-ready 7-chapter DOCX &amp; Draw.io/SVG exports, and instant self-serve Creem license key.</p>
+          </div>
+          <div class="btn-row" style="margin-top:16px;margin-bottom:0;">
+            <a class="btn pri" href="https://www.creem.io/product/prod_2veyBtBsNh2J8F1tVlSgrv">Annual Pro ($149/yr)</a>
+            <a class="btn" href="https://www.creem.io/product/prod_3PtNu6GlDdUBUUAtAKs8IT">Monthly ($19/mo)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Technical FAQ</h2>
+      <div class="faq-item"><h3>Why choose PatentGrow over DeepIP, Ankar, or Patlytics for R&amp;D teams and startups?</h3><p>DeepIP, Ankar, and Patlytics target AmLaw 100 firms and Fortune 500 IP departments with cloud-hosted workspaces and custom enterprise contracts. PatentGrow v0.6.0 is a self-serve, local-first desktop app (Tauri 2 + Rust + local Ollama) that reads your local Git repositories without uploading proprietary code, verifies prior art, and exports 7-chapter CNIPA/USPTO DOCX disclosures and SVG figures starting at $0 free or $19/mo ($149/yr).</p></div>
+      <div class="faq-item"><h3>Does PatentGrow support air-gapped local models with no API keys?</h3><p>Yes. PatentGrow ships with built-in local Ollama presets alongside optional BYOK OpenAI, Anthropic, and OpenRouter endpoints, so sensitive pre-filing inventions stay 100% on your machine.</p></div>
+    </section>
+
+    <footer>
+      <div>© 2026 PatentGrow (patentgrow.meloza.app) · Local-First R&amp;D Invention Disclosure &amp; Prior-Art Desktop Client</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="./ai-patent-drafting-software-local-first.html">Local-First Patent AI</a>
+        <a href="./solve-intelligence-rowan-specifio-alternative.html">Solve Intelligence Alternative</a>
+        <a href="./patentpal-claimmaster-alternative-local-first.html">PatentPal Alternative</a>
+        <a href="./patsnap-orbit-prior-art-search-alternative.html">PatSnap Alternative</a>
+        <a href="./uspto-provisional-patent-application-software-developers.html">USPTO Provisional Guide</a>
+        <a href="./prior-art-claim-chart-feature-matrix-generator.html">Prior-Art Matrix</a>
+        <a href="./invention-disclosure-template-docx-generator.html">DOCX Disclosure Generator</a>
+        <a href="./patent-drawing-generator-drawio-svg.html">Draw.io Patent Figures</a>
+        <a href="./zhuanli-jiaodishu-ai-shengcheng.html">专利技术交底书AI</a>
+        <a href="./gaoxiao-zhuanjingtexin-zhuanli-wajue-gongju.html">专精特新/高校专利挖掘</a>
+        <a href="https://stepcast.meloza.app">StepCast SOP</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./refund.html">Refunds</a>
+      </div>
+    </footer>
+  </div>
+  <script data-meloza-analytics="patentgrow">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='patentgrow',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>

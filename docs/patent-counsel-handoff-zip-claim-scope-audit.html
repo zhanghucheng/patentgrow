@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patent counsel handoff ZIP &amp; claim scope design-around audit | PatentGrow</title>
+<meta name="description" content="A bilingual engineering guide to auditing claim scope breadth, catching hardcoded design-around risks, and packaging a clean counsel handoff ZIP with separate SHA-256 evidence traceability.">
+<link rel="canonical" href="https://patentgrow.meloza.app/patent-counsel-handoff-zip-claim-scope-audit.html">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17241e;background:#fff;font:16px/1.7 system-ui,sans-serif}a{color:#184e3b}header,main,footer{max-width:1040px;margin:auto;padding:24px 32px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dce4df;gap:16px}header a{display:flex;align-items:center;gap:9px;font-weight:700;text-decoration:none;color:#17241e}header img{width:30px}button{font:inherit;background:#fff;border:1px solid #aab9b0;padding:7px 13px;border-radius:3px;cursor:pointer}button[aria-pressed=true]{background:#184e3b;color:white}main{padding-top:64px;padding-bottom:80px}h1,h2{font-family:Georgia,"Songti SC",serif;font-weight:500;line-height:1.17}h1{font-size:clamp(35px,6vw,60px);max-width:880px;margin:0 0 24px}h2{font-size:31px;margin-top:54px}p,li{max-width:76ch}.lede{font-size:21px;color:#506058}.bundle{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #aab9b0;margin:36px 0}.bundle div{padding:20px;border-right:1px solid #aab9b0}.bundle div:last-child{border:none}.bundle strong{display:block;font-family:ui-monospace,monospace;font-size:14px;color:#184e3b}.bundle span{font-size:14px;color:#506058}.diagram{border:1px solid #cfdad3;background:#fafcfb;padding:20px;margin:28px 0}.diagram svg{width:100%;height:auto;display:block}.callout{border-left:4px solid #184e3b;background:#f1f5f2;padding:18px 22px;margin:28px 0}.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.cta{display:inline-block;background:#184e3b;color:white;padding:12px 20px;text-decoration:none;font-weight:650}.cta.ghost{background:#fff;color:#184e3b;border:1px solid #184e3b}.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0}.checks li{padding:14px 18px;border:1px solid #cfdad3;list-style:none}footer{border-top:1px solid #dce4df;color:#506058}@media(max-width:640px){header,main,footer{padding-left:20px;padding-right:20px}.bundle,.checks{grid-template-columns:1fr}.bundle div{border-right:0;border-bottom:1px solid #aab9b0}}
+</style>
+</head>
+<body>
+<header><a href="./"><img src="./assets/favicon.svg" alt="">PatentGrow</a><div><button id="en" aria-pressed="true">EN</button> <button id="zh" aria-pressed="false">中文</button></div></header>
+<main id="content-en">
+<h1>Clean counsel handoff, audited for design-around risks.</h1>
+<p class="lede">Most engineering disclosures fail patent counsel not because the invention is weak, but because hardcoded constants narrow Claim 1 and internal evidence notes get mixed into the draft prose.</p>
+<div class="bundle">
+  <div><strong>01_Invention_Disclosure.docx</strong><span>Clean 7-section USPTO/EPO/WIPO or CNIPA prose ready for counsel</span></div>
+  <div><strong>02_Internal_Evidence_Trace.md</strong><span>SHA-256 source hashes &amp; open inventor questions kept strictly separate</span></div>
+  <div><strong>03_Claim_Scope_Audit.md</strong><span>Independent vs. dependent feature tree + hardcoded parameter audit</span></div>
+</div>
+<div class="diagram">
+  <svg viewBox="0 0 760 190" role="img" aria-label="Claim Scope Tree and Counsel Handoff Separation Diagram">
+    <g fill="none" stroke="#184e3b" stroke-width="1.4">
+      <rect x="16" y="24" width="210" height="58" rx="3" fill="#edf4f0"/>
+      <rect x="16" y="108" width="210" height="58" rx="3" fill="#fff"/>
+      <rect x="275" y="42" width="210" height="106" rx="3" fill="#fff"/>
+      <rect x="534" y="24" width="210" height="58" rx="3" fill="#184e3b"/>
+      <rect x="534" y="108" width="210" height="58" rx="3" fill="#f5f8f6"/>
+      <path d="M226 53H275M226 137H275M485 75L534 53M485 115L534 137"/>
+    </g>
+    <g font-family="system-ui,sans-serif" font-size="13" fill="#17241e">
+      <text x="32" y="49" font-weight="700">Claim 1 Core Feature</text>
+      <text x="32" y="69" fill="#506058" font-size="11.5">Minimum essential mechanism</text>
+      <text x="32" y="133" font-weight="700">Dependent Fallbacks</text>
+      <text x="32" y="153" fill="#506058" font-size="11.5">Ranges, variants &amp; error paths</text>
+      <text x="292" y="70" font-weight="700">Offline Scope Audit</text>
+      <text x="292" y="92" fill="#506058" font-size="11.5">• Flags bare numeric constants</text>
+      <text x="292" y="110" fill="#506058" font-size="11.5">• Checks fallback embodiments</text>
+      <text x="292" y="128" fill="#506058" font-size="11.5">• Catches D1/D2 prose leaks</text>
+      <text x="550" y="49" font-weight="700" fill="#fff">Counsel-Facing DOCX</text>
+      <text x="550" y="69" fill="#d7e8df" font-size="11.5">Clean 7-section draft + figures</text>
+      <text x="550" y="133" font-weight="700">Internal R&amp;D Archive</text>
+      <text x="550" y="153" fill="#506058" font-size="11.5">SHA-256 trace + audit memo</text>
+    </g>
+  </svg>
+</div>
+<h2>1. Five deterministic checks before emailing counsel</h2>
+<ul class="checks">
+  <li><strong>Independent vs. dependent hierarchy</strong><br>Separates the minimum core mechanism from optional refinement features so Claim 1 stays broad.</li>
+  <li><strong>Hardcoded parameter lock-in</strong><br>Flags exact constants (such as <code>120 Hz</code> or <code>8 ms</code>) that lack operational ranges or illustrative qualifiers.</li>
+  <li><strong>Alternative embodiments</strong><br>Checks whether Section 5 documents engineering variants or fallback branches to resist structural design-arounds.</li>
+  <li><strong>Prose hygiene &amp; evidence links</strong><br>Verifies zero remaining <code>[TBD]</code> gaps and ensures prior-art labels (D1/D2) stay isolated from the clean disclosure body.</li>
+</ul>
+<h2>2. One-click Counsel Handoff ZIP</h2>
+<p>Instead of manually zipping scattered Word files, Draw.io diagrams, and search notes, PatentGrow packages the clean 7-section DOCX, separate SHA-256 trace log, claim-scope audit report, prior-art summary, and editable figure sources into a single archive with a clear handoff README.</p>
+<div class="callout"><strong>Engineering review aid only.</strong> Deterministic offline checks catch structural handoff gaps before attorney review, but do not constitute legal advice or a patentability opinion.</div>
+<h2>Test the audit &amp; ZIP pack in your browser</h2>
+<p>Open the zero-install interactive web workbench, switch to the Disclosure tab, run Claim Scope Audit, and download a sample Counsel Handoff ZIP without uploading private code.</p>
+<div class="cta-row">
+  <a class="cta" href="./web-demo/index.html?lang=en">Try Claim Scope Audit &amp; ZIP Demo</a>
+  <a class="cta ghost" href="./#downloads">Download Desktop Client</a>
+</div>
+</main>
+<main id="content-zh" hidden>
+<h1>交接给代理师前，先完成保护范围与规避设计自检。</h1>
+<p class="lede">许多研发交底书在代理师阶段返工，并不是技术不够硬，而是正文中写死了孤立参数导致独权过窄，或者把内部检索编号与溯源笔记混进了交底书正文。</p>
+<div class="bundle">
+  <div><strong>01_技术交底书.docx</strong><span>七章洁净版正文（符合 CNIPA 宋体/黑体或 USPTO/EPO 格式）</span></div>
+  <div><strong>02_内部证据溯源.md</strong><span>源码 SHA-256 哈希与待核实清单，与交底书正文严格分离</span></div>
+  <div><strong>03_保护范围与规避设计自检.md</strong><span>独权/从权候选特征层次树 + 孤立固定参数与替代方案检查</span></div>
+</div>
+<div class="diagram">
+  <svg viewBox="0 0 760 190" role="img" aria-label="权利要求范围层次与代理师一键交接分离示意图">
+    <g fill="none" stroke="#184e3b" stroke-width="1.4">
+      <rect x="16" y="24" width="210" height="58" rx="3" fill="#edf4f0"/>
+      <rect x="16" y="108" width="210" height="58" rx="3" fill="#fff"/>
+      <rect x="275" y="42" width="210" height="106" rx="3" fill="#fff"/>
+      <rect x="534" y="24" width="210" height="58" rx="3" fill="#184e3b"/>
+      <rect x="534" y="108" width="210" height="58" rx="3" fill="#f5f8f6"/>
+      <path d="M226 53H275M226 137H275M485 75L534 53M485 115L534 137"/>
+    </g>
+    <g font-family="system-ui,sans-serif" font-size="13" fill="#17241e">
+      <text x="32" y="49" font-weight="700">独权核心特征候选</text>
+      <text x="32" y="69" fill="#506058" font-size="11.5">解决技术问题的最少必要特征</text>
+      <text x="32" y="133" font-weight="700">从权防御变体候选</text>
+      <text x="32" y="153" fill="#506058" font-size="11.5">参数范围、替代实现与异常分支</text>
+      <text x="292" y="70" font-weight="700">本地离线确定性自检</text>
+      <text x="292" y="92" fill="#506058" font-size="11.5">• 检出无范围限定的固定数值</text>
+      <text x="292" y="110" fill="#506058" font-size="11.5">• 核查替代实施例与容错分支</text>
+      <text x="292" y="128" fill="#506058" font-size="11.5">• 拦截混入正文的 D1/D2 编号</text>
+      <text x="550" y="49" font-weight="700" fill="#fff">直接交付代理师文件</text>
+      <text x="550" y="69" fill="#d7e8df" font-size="11.5">洁净版七章 DOCX + 附图源文件</text>
+      <text x="550" y="133" font-weight="700">研发内部留档材料</text>
+      <text x="550" y="153" fill="#506058" font-size="11.5">SHA-256 溯源记录 + 自检报告</text>
+    </g>
+  </svg>
+</div>
+<h2>1. 移交代理师前的五项确定性自检</h2>
+<ul class="checks">
+  <li><strong>独权与从权特征分层</strong><br>区分最少必要核心特征与优选防御特征，避免在交底书阶段把非必要实现细节写死。</li>
+  <li><strong>固定参数规避风险</strong><br>自动识别缺少范围或“例如/可选”限定的孤立常量（如 <code>120 Hz</code>、<code>8 ms</code>），提醒补充工程可用区间。</li>
+  <li><strong>替代实施例与容错路径</strong><br>核查具体实施方式是否涵盖替代架构、等效数据结构或异常降级分支，提高等同保护能力。</li>
+  <li><strong>正文洁净与证据闭环</strong><br>确认七章无残留待补项，同时避免把查新对比文献编号（D1/D2）直接混入交底书正文。</li>
+</ul>
+<h2>2. 一键导出代理师交接 ZIP 包</h2>
+<p>无需手动整理零散的 Word 文档、Draw.io 附图和查新笔记。PatentGrow 一键将七章洁净版 DOCX、独立 SHA-256 溯源文档、保护范围自检报告、查新对比摘要和可编辑附图源文件打包为结构化 ZIP，并附带清晰的文件交接说明。</p>
+<div class="callout"><strong>工程交接辅助声明：</strong>本功能为本地离线确定性检查，用于在交付代理师前发现结构性短板，不构成法律意见或授权前景保证。</div>
+<h2>在线体验自检与一键打包</h2>
+<p>无需安装或上传私密代码，直接在浏览器交互工作台切换到「技术交底书」，体验保护范围自检并导出示例交接 ZIP 包。</p>
+<div class="cta-row">
+  <a class="cta" href="./web-demo/index.html?lang=zh">在线体验保护范围自检与 ZIP 打包</a>
+  <a class="cta ghost" href="./?lang=zh#downloads">下载桌面客户端</a>
+</div>
+</main>
+<footer><a href="./">PatentGrow</a> · <a href="./git-invention-evidence-guide.html">Git Evidence Guide</a> · <a href="./privacy.html">Privacy / 隐私</a></footer>
+<script>
+function lang(value){const zh=value==='zh';document.documentElement.lang=zh?'zh-CN':'en';document.getElementById('content-en').hidden=zh;document.getElementById('content-zh').hidden=!zh;document.getElementById('en').setAttribute('aria-pressed',String(!zh));document.getElementById('zh').setAttribute('aria-pressed',String(zh));}document.getElementById('en').onclick=()=>lang('en');document.getElementById('zh').onclick=()=>lang('zh');lang(new URLSearchParams(location.search).get('lang')==='zh'?'zh':'en');
+</script>
+<script data-meloza-analytics="patentgrow">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='patentgrow',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>

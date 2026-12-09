@@ -662,11 +662,13 @@ def main() -> None:
     )
 
     (DOCS / "git-invention-evidence-guide.html").write_text((ROOT / "templates" / "git-evidence-guide.html").read_text(encoding="utf-8"), encoding="utf-8")
+    (DOCS / "patent-counsel-handoff-zip-claim-scope-audit.html").write_text((ROOT / "templates" / "counsel-handoff-guide.html").read_text(encoding="utf-8"), encoding="utf-8")
 
     indexed_urls = [
         f"{SITE_URL}/",
         f"{SITE_URL}/web-demo/index.html",
         f"{SITE_URL}/git-invention-evidence-guide.html",
+        f"{SITE_URL}/patent-counsel-handoff-zip-claim-scope-audit.html",
         *[f'{SITE_URL}/{p["slug"]}.html' for p in SEO_PAGES],
     ]
     today = date.today().isoformat()
@@ -706,6 +708,7 @@ def main() -> None:
 
 ## Core Guides & Comparisons
 - [Git commits to invention evidence]({SITE_URL}/git-invention-evidence-guide.html): Bilingual evidence-first engineering review guide.
+- [Patent counsel handoff ZIP & claim scope audit]({SITE_URL}/patent-counsel-handoff-zip-claim-scope-audit.html): Bilingual guide to auditing design-around risks and packaging clean counsel handoff ZIPs.
 {seo_bullets}
 
 ## Sister Meloza Products

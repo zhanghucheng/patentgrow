@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilingual PCT, CNIPA &amp; USPTO Patent Disclosure Generator (Local Ollama) | PatentGrow v0.6.0</title>
+  <meta name="description" content="Draft bilingual CN/EN invention disclosures for PCT, CNIPA, and USPTO dual-filing offline with PatentGrow v0.6.0 (Tauri 2 + Rust + Ollama). Export 7-chapter DOCX packages, prior-art claim matrices &amp; Draw.io/SVG figures with zero cloud upload." />
+  <link rel="canonical" href="https://patentgrow.meloza.app/pct-international-patent-disclosure-bilingual-cn-en.html" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <meta property="og:title" content="Bilingual PCT, CNIPA &amp; USPTO Patent Disclosure Generator (Local Ollama) | PatentGrow v0.6.0" />
+  <meta property="og:description" content="Prepare attorney-ready bilingual CNIPA + USPTO / PCT invention disclosures locally with Ollama, SHA-256 Git evidence chains, and editable Draw.io/SVG patent drawings." />
+  <meta property="og:url" content="https://patentgrow.meloza.app/pct-international-patent-disclosure-bilingual-cn-en.html" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PatentGrow", "softwareVersion": "0.6.0", "operatingSystem": "macOS 11+, Windows 10/11", "applicationCategory": "DeveloperApplication", "url": "https://patentgrow.meloza.app/pct-international-patent-disclosure-bilingual-cn-en.html", "downloadUrl": "https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg", "offers": [{"@type": "Offer", "name": "PatentGrow Community Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "PatentGrow Pro Monthly", "price": "19.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_3PtNu6GlDdUBUUAtAKs8IT"}, {"@type": "Offer", "name": "PatentGrow Pro Annual", "price": "149.00", "priceCurrency": "USD", "url": "https://www.creem.io/product/prod_2veyBtBsNh2J8F1tVlSgrv"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does PatentGrow speed up bilingual CNIPA and USPTO / PCT patent disclosures?", "acceptedAnswer": {"@type": "Answer", "text": "PatentGrow v0.6.0 provides a native EN/Chinese bilingual desktop workspace powered by Tauri 2, Rust, and local Ollama. R&D teams extract invention candidates from local codebases and specs once, keep reference numerals synchronized across Draw.io/SVG figures, and export structured 7-chapter DOCX packages tailored for both CNIPA and USPTO/PCT counsel handoff."}}, {"@type": "Question", "name": "Is my unpublished cross-border invention safe from cloud AI training or leakage?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. PatentGrow runs 100% locally on macOS and Windows with an air-gapped Ollama preset and local SHA-256 evidence vaults, ensuring zero unpublished algorithms or technical disclosures are uploaded to external cloud servers before your priority filing date."}}]}</script>
+  <style>
+:root {
+  --bg: #F4F5F2;
+  --panel: #FFFFFF;
+  --recess: #EAECE6;
+  --ink: #111613;
+  --muted: #4C5650;
+  --border: #C9CFC8;
+  --accent: #184E36;
+  --accent-h: #103826;
+  --accent-soft: #E8F2EC;
+  --mono: "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 20px 20px 80px; }
+header.topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 14px 20px; background: var(--panel); border: 1px solid var(--ink); margin-bottom: 28px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem;
+  color: var(--ink); letter-spacing: -0.02em;
+}
+.brand:hover { text-decoration: none; }
+.badge-ver {
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 700; padding: 2px 7px;
+  border: 1px solid var(--border); background: var(--recess); color: var(--muted);
+}
+nav.navlinks { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; font-size: 0.9rem; font-weight: 600; }
+nav.navlinks a { color: var(--muted); }
+nav.navlinks a:hover { color: var(--ink); text-decoration: none; }
+.lang-btn {
+  font-family: var(--mono); font-size: 0.78rem; font-weight: 700; padding: 6px 11px;
+  border: 1px solid var(--ink); background: var(--recess); color: var(--ink); cursor: pointer;
+}
+.hero {
+  background: var(--panel); border: 1px solid var(--ink); padding: 40px 34px; margin-bottom: 26px;
+}
+.eyebrow {
+  display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 10px;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); margin-bottom: 14px;
+}
+h1 {
+  font-size: clamp(1.95rem, 3.9vw, 2.95rem); line-height: 1.13; letter-spacing: -0.028em;
+  margin-bottom: 14px; max-width: 920px;
+}
+.sub { color: var(--muted); font-size: 1.06rem; max-width: 860px; margin-bottom: 24px; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px;
+  font-weight: 700; font-size: 0.93rem; border: 1px solid var(--ink);
+  background: var(--panel); color: var(--ink); cursor: pointer; border-radius: 3px;
+}
+.btn:hover { background: var(--recess); text-decoration: none; }
+.btn.pri { background: var(--accent); color: #fff; border-color: var(--ink); }
+.btn.pri:hover { background: var(--accent-h); }
+.btn.dark { background: var(--ink); color: #fff; }
+.brew-box {
+  font-family: var(--mono); font-size: 0.82rem; background: #131715; color: #D9F2E4;
+  padding: 11px 14px; border-radius: 3px; display: inline-flex; align-items: center; gap: 12px;
+  flex-wrap: wrap; max-width: 100%; overflow-x: auto; margin-top: 6px;
+}
+.section { background: var(--panel); border: 1px solid var(--border); padding: 30px; margin-bottom: 24px; }
+.section h2 { font-size: 1.45rem; letter-spacing: -0.02em; margin-bottom: 12px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; margin-top: 18px; }
+.card { background: var(--bg); border: 1px solid var(--border); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+.card.featured { background: #fff; border: 2px solid var(--accent); position: relative; }
+.card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+.card p { font-size: 0.92rem; color: var(--muted); }
+.price-big { font-size: 2.15rem; font-weight: 800; color: var(--ink); margin: 6px 0; }
+.price-big span { font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-top: 12px; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; background: var(--recess); }
+.win { color: var(--accent); font-weight: 700; }
+.faq-item { border-top: 1px solid var(--border); padding: 15px 0; }
+.faq-item h3 { font-size: 1.02rem; margin-bottom: 6px; }
+.faq-item p { color: var(--muted); font-size: 0.93rem; }
+footer {
+  margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+  font-size: 0.85rem; color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <img src="./assets/favicon.svg" width="26" height="26" alt="PatentGrow" />
+        <span>PatentGrow</span>
+        <span class="badge-ver">v0.6.0</span>
+      </a>
+      <nav class="navlinks">
+        <a href="./web-demo/index.html">Live Web Demo</a>
+        <a href="./uspto-provisional-patent-application-software-developers.html">USPTO Provisional</a>
+        <a href="./zhuanli-jiaodishu-ai-shengcheng.html">中文交底书</a>
+        <a href="./software-patent-invention-mining-git-repo-ai.html">Git Repo Mining</a>
+        <a href="./index.html#pricing">Pricing ($19/mo)</a>
+        <a class="btn pri" style="padding:7px 13px;font-size:0.84rem;" href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg">Download Free</a>
+        <a class="lang-btn" href="./index.html">Home / 首页</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">PATENTGROW v0.6.0 · BILINGUAL PCT · CNIPA + USPTO DUAL-FILING WORKBENCH</div>
+      <h1>Prepare Bilingual PCT, CNIPA &amp; USPTO Invention Disclosures From Local R&amp;D Evidence — 100% Offline.</h1>
+      <p class="sub">Cross-border hardware, AI, and SaaS teams routinely burn $3,000–$8,000 per patent translating scattered Chinese/English engineering specs, aligning reference numerals across diagrams, and rewriting invention disclosures for both CNIPA and USPTO/PCT counsel. PatentGrow v0.6.0 (Tauri 2 + Rust + local Ollama) gives your team a native bilingual EN/中文 desktop workbench that mines local repos, locks SHA-256 evidence chains, compares prior art, and exports 7-chapter DOCX packages plus synchronized Draw.io &amp; SVG patent figures.</p>
+      <div class="btn-row">
+        <a class="btn pri" href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg"> Download macOS (.dmg)</a>
+        <a class="btn" href="https://github.com/zhanghucheng/patentgrow/releases/tag/v0.6.0">⊞ Download Windows (.exe)</a>
+        <a class="btn dark" href="./web-demo/index.html">⚡ Launch Zero-Install Web Demo</a>
+      </div>
+      <div class="brew-box">
+        <span>brew tap zhanghucheng/patentgrow https://github.com/zhanghucheng/patentgrow &amp;&amp; brew install --cask patentgrow</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Cross-Border Agencies &amp; Cloud AI vs PatentGrow v0.6.0 Bilingual Desktop</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>PCT / Dual-Filing Requirement</th><th>Manual Translation &amp; Cloud AI</th><th>PatentGrow v0.6.0 Local Desktop</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Pre-Filing Confidentiality</strong></td><td>Uploading unpublished cross-border algorithms to cloud LLMs risks privilege &amp; trade secrets</td><td class="win">100% air-gapped local Ollama + Rust vault — zero source or disclosure upload</td></tr>
+            <tr><td><strong>CNIPA + USPTO Structure Alignment</strong></td><td>Rewriting background, technical problem, and embodiments separately for each jurisdiction</td><td class="win">Unified 7-chapter disclosure DOCX engine formatted for both CNIPA &amp; USPTO/PCT handoff</td></tr>
+            <tr><td><strong>Reference Numeral Consistency</strong></td><td>Translators break figure labels (`101`, `102`, `S201`) between text and Visio drawings</td><td class="win">Auto-generated black-and-white Draw.io (.drawio) &amp; SVG drawings with locked numeral mapping</td></tr>
+            <tr><td><strong>Prior-Art Distinction Matrix</strong></td><td>Manual spreadsheets with unverified claims and missing commit provenance</td><td class="win">Automated prior-art feature comparison matrix + SHA-256 Git evidence hashes</td></tr>
+            <tr><td><strong>Predictable Self-Serve Pricing</strong></td><td>$3,000+ translation/drafting prep fees or $10k/yr enterprise IP suites</td><td class="win">$0 Community Free Forever · $19/mo or $149/yr Pro (Save 35%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <h2>Self-Serve Licensing for Global R&amp;D Teams &amp; IP Counsel</h2>
+      <div class="grid2">
+        <div class="card">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;">Community Free</span>
+            <div class="price-big">$0 <span>forever</span></div>
+            <p style="margin-bottom:16px;">Native macOS &amp; Windows desktop app, bilingual EN/中文 UI, 1 local R&amp;D evidence vault, air-gapped Ollama preset, and structured disclosure drafting.</p>
+          </div>
+          <a class="btn dark" style="justify-content:center;" href="https://github.com/zhanghucheng/patentgrow/releases/download/v0.6.0/PatentGrow-0.6.0-macOS-arm64.dmg">Download Free Desktop App →</a>
+        </div>
+        <div class="card featured">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;">★ Pro License · Save 35% Annual</span>
+            <div class="price-big">$19<span>/mo · or $149/yr ($12.42/mo)</span></div>
+            <p style="margin-bottom:16px;">Unlimited invention vaults, watermark-free 7-chapter CNIPA &amp; USPTO/PCT DOCX packages, editable Draw.io &amp; SVG figures, prior-art claim matrices, and instant Creem activation.</p>
+          </div>
+          <div class="btn-row" style="margin-bottom:0;">
+            <a class="btn pri" style="flex:1;justify-content:center;" href="https://www.creem.io/product/prod_2veyBtBsNh2J8F1tVlSgrv" rel="noopener">Get Pro Annual — $149/yr →</a>
+            <a class="btn" style="justify-content:center;" href="https://www.creem.io/product/prod_3PtNu6GlDdUBUUAtAKs8IT" rel="noopener">$19/mo Monthly</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item"><h3>How does PatentGrow speed up bilingual CNIPA and USPTO / PCT patent disclosures?</h3><p>PatentGrow v0.6.0 provides a native EN/中文 bilingual desktop workspace powered by Tauri 2, Rust, and local Ollama. R&amp;D teams extract invention candidates from local codebases and specs once, keep reference numerals synchronized across Draw.io/SVG figures, and export structured 7-chapter DOCX packages tailored for both CNIPA and USPTO/PCT counsel handoff.</p></div>
+      <div class="faq-item"><h3>Is my unpublished cross-border invention safe from cloud AI training or leakage?</h3><p>Yes. PatentGrow runs 100% locally on macOS and Windows with an air-gapped Ollama preset and local SHA-256 evidence vaults, ensuring zero unpublished algorithms or technical disclosures are uploaded to external cloud servers before your priority filing date.</p></div>
+    </section>
+
+    <footer>
+      <div>© 2026 PatentGrow (patentgrow.meloza.app) · Local-First Patent Engineering Workbench</div>
+      <div>More guides: <a href="./software-patent-invention-mining-git-repo-ai.html">Git Repo Mining</a> · <a href="./uspto-provisional-patent-application-software-developers.html">USPTO Provisional</a> · <a href="./zhuanli-jiaodishu-ai-shengcheng.html">中文交底书生成</a> · <a href="./ollama-airgapped-patent-copilot.html">Air-Gapped Ollama</a> · <a href="./solve-intelligence-rowan-specifio-alternative.html">vs Solve/Rowan</a> · <a href="./patentpal-claimmaster-alternative-local-first.html">vs PatentPal</a> · <a href="./deepip-ankar-patlytics-alternative-local-first.html">vs DeepIP/Ankar</a> · <a href="./terms.html">Terms</a> · <a href="./privacy.html">Privacy</a> · <a href="./refund.html">Refunds</a></div>
+    </footer>
+  </div>
+  <script data-meloza-analytics="patentgrow">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='patentgrow',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>

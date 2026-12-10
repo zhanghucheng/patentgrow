@@ -458,6 +458,30 @@ SEO_PAGES = [
             ("What does PatentGrow Pro ($19/mo or $149/yr) include?", "Pro unlocks unlimited local R&D project vaults, 100% watermark-free attorney-ready DOCX and Draw.io/SVG exports, and instant self-serve multi-device activation via Creem."),
         ],
     },
+    {
+        "slug": "software-patent-alice-101-eligibility-checklist-ai",
+        "title": f"Software Patent 35 U.S.C. § 101 (Alice) Technical Improvement Disclosure Builder — PatentGrow v{VERSION}",
+        "h1": "Ground Software Patents in Concrete Technical Improvements to Survive Alice § 101 Scrutiny.",
+        "desc": f"Avoid abstract-idea § 101 rejections: PatentGrow v{VERSION} scans your local Git commits & architecture read-only to document concrete system-level improvements, memory/latency mechanisms, and 7-chapter DOCX disclosures.",
+        "pain": "Software patent drafts written from high-level business pitches routinely fail 35 U.S.C. § 101 (Alice) because they lack specific computer-functioning improvements, data-structure mechanics, and technical effect evidence. PatentGrow inspects your actual local codebase read-only (with offline Ollama or BYOK) so every embodiment cites verifiable system steps, architectural constraints, and [TBD] benchmark slots.",
+        "shot": "./assets/inventions.png",
+        "faqs": [
+            ("How does PatentGrow help engineers address 35 U.S.C. § 101 (Alice) before hiring patent counsel?", "PatentGrow extracts concrete algorithmic state transitions, memory/caching architectures, protocol bindings, and error-handling flows directly from your local repository so your patent attorney receives technical-improvement evidence instead of generic abstract-idea prose."),
+            ("Does PatentGrow fabricate benchmark percentages or latency gains?", "Never. PatentGrow explicitly marks unmeasured metrics as [TBD] and separates verified SHA-256 repository evidence from draft text so you never submit hallucinated numbers to counsel."),
+        ],
+    },
+    {
+        "slug": "innography-derwent-lens-prior-art-alternative",
+        "title": f"Local-First Innography, Derwent Innovation & Lens.org Prior-Art Matrix Alternative — PatentGrow v{VERSION}",
+        "h1": "Keyless Prior-Art Screening & Technical Feature Matrices Without $12,000/yr Enterprise Seats.",
+        "desc": f"Compare Clarivate Derwent Innovation, Innography & Lens.org vs PatentGrow v{VERSION}: decompose local R&D inventions into discrete features, run keyless Google Patents & CNIPA retrieval, and export verified CSV/DOCX matrices.",
+        "pain": "Enterprise patent analytics suites like Derwent Innovation and Innography cost $10,000–$25,000+/year per seat, while manual searches in Google Patents or Lens.org still leave engineers copying claims into spreadsheets for days. PatentGrow automates feature decomposition, keyless multi-query patent retrieval, and side-by-side X-vs-Ours comparison matrices right on your desktop.",
+        "shot": "./assets/projects.png",
+        "faqs": [
+            ("Does PatentGrow require paid Derwent, PatSnap, or SerpAPI keys for prior-art search?", "No. PatentGrow includes keyless multi-channel Google Patents and public CNIPA retrieval out of the box, verifying full-text publications before adding them to your feature comparison matrix."),
+            ("Can I export the prior-art matrix and technical disclosure together for outside counsel?", "Yes — PatentGrow packages your verified prior-art feature matrix (CSV/Markdown), 7-chapter OOXML .docx disclosure, and editable .drawio/.svg figures into a clean attorney handoff bundle."),
+        ],
+    },
 ]
 
 

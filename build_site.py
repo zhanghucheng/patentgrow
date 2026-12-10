@@ -671,6 +671,13 @@ def main() -> None:
         f"{SITE_URL}/patent-counsel-handoff-zip-claim-scope-audit.html",
         *[f'{SITE_URL}/{p["slug"]}.html' for p in SEO_PAGES],
     ]
+    exclude_html = {"index.html", "activate.html", "privacy.html", "terms.html", "refund.html"}
+    for extra in sorted(DOCS.glob("*.html")):
+        if extra.name in exclude_html:
+            continue
+        url = f"{SITE_URL}/{extra.name}"
+        if url not in indexed_urls:
+            indexed_urls.append(url)
     today = date.today().isoformat()
     sitemap_items = "\n".join(
         f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in indexed_urls
